@@ -15,22 +15,26 @@
     "@hono/node-server": "^1.19.1",
     "@hono/zod-validator": "^0.7.2",
     "@pothos/core": "^4.9.0",
+    "@pothos/plugin-smart-subscriptions": "^4.1.4",
     "@roundhouse/data": "workspace:*",
     "@roundhouse/db": "workspace:*",
     "@roundhouse/redis": "workspace:*",
     "discord-api-types": "^0.38.22",
     "dotenv": "^17.2.1",
     "graphql": "^16.11.0",
+    "graphql-ws": "^6.0.6",
     "graphql-yoga": "^5.15.1",
     "hono": "^4.9.5",
     "hono-rate-limit": "^1.0.2",
     "openai": "^4.57.0",
     "tsx": "^4.20.5",
+    "ws": "^8.18.3",
     "zod": "4.1.5"
   },
   "devDependencies": {
     "@roundhouse/config": "workspace:*",
     "@types/node": "^24.3.0",
+    "@types/ws": "^8.18.1",
     "typescript": "^5.9.2",
     "vitest": "^3.2.4"
   }

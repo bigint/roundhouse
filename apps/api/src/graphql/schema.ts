@@ -83,6 +83,10 @@ builder.queryFields((t) => ({
       });
       return messages as unknown as AppMessage[];
     },
+    smartSubscription: true,
+    subscribe: (subs, _root, args) => {
+      subs.register(`messages:${String(args.threadId)}`);
+    },
     type: [MessageRef]
   }),
   threads: t.field({
@@ -118,6 +122,10 @@ builder.queryFields((t) => ({
           parentId: parentId ?? undefined
         })) as unknown as AppThread[]
       } as { threads: AppThread[]; nextCursor: string | null };
+    },
+    smartSubscription: true,
+    subscribe: (subs) => {
+      subs.register("threads");
     },
     type: ThreadsPageRef
   })

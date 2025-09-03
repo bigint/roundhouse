@@ -11,7 +11,7 @@ export const useGlobalEvents = (enabled: boolean) => {
       if (!evt) return;
       if (
         evt.__typename === "MessageEvent" &&
-        (evt as any).type === "MESSAGE_CREATE"
+        (evt as any).type === "messageCreate"
       ) {
         const msg = evt.message;
         // Update messages list
@@ -84,7 +84,7 @@ export const useGlobalEvents = (enabled: boolean) => {
         } catch {}
       } else if (
         evt.__typename === "MessageEvent" &&
-        (evt as any).type === "MESSAGE_UPDATE"
+        (evt as any).type === "messageUpdate"
       ) {
         const msg = (evt as any).message;
         try {
