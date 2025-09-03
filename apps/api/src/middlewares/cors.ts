@@ -2,7 +2,7 @@ import { cors as corsMiddleware } from "hono/cors";
 
 const allowedOrigins = [
   "http://localhost:4783",
-  "https://support.up.railway.app"
+  "https://round.up.railway.app"
 ];
 
 const cors = corsMiddleware({
