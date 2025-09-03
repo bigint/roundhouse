@@ -188,16 +188,6 @@ builder.mutationFields((t) => ({
 }));
 
 // Event payloads and subscription
-type TypingPayload = { threadId: string; user: Author; expiresInMs?: number };
-
-const TypingRef = builder.objectRef<TypingPayload>("Typing");
-TypingRef.implement({
-  fields: (t) => ({
-    expiresInMs: t.exposeInt("expiresInMs", { nullable: true }),
-    threadId: t.exposeString("threadId"),
-    user: t.field({ resolve: (r) => r.user, type: AuthorRef })
-  })
-});
 
 const AppEventThreadCreateRef = builder.objectRef<{
   type: DiscordEvent;
@@ -245,17 +235,6 @@ AppEventMessageDeleteRef.implement({
   })
 });
 
-const AppEventTypingRef = builder.objectRef<{
-  type: DiscordEvent;
-  typing: TypingPayload;
-}>("TypingEvent");
-AppEventTypingRef.implement({
-  fields: (t) => ({
-    type: t.field({ resolve: (r) => r.type, type: DiscordEventEnum }),
-    typing: t.field({ resolve: (r) => r.typing, type: TypingRef })
-  })
-});
-
 const AppEventUnion = builder.unionType("AppEvent", {
   resolveType: (value) => {
     switch ((value as any).type) {
@@ -268,8 +247,6 @@ const AppEventUnion = builder.unionType("AppEvent", {
         return AppEventMessageRef;
       case DiscordEvent.MessageDelete:
         return AppEventMessageDeleteRef;
-      case DiscordEvent.TypingStart:
-        return AppEventTypingRef;
       default:
         return null as any;
     }
@@ -278,8 +255,7 @@ const AppEventUnion = builder.unionType("AppEvent", {
     AppEventThreadCreateRef,
     AppEventThreadDeleteRef,
     AppEventMessageRef,
-    AppEventMessageDeleteRef,
-    AppEventTypingRef
+    AppEventMessageDeleteRef
   ] as const
 });
 
@@ -332,8 +308,7 @@ builder.subscriptionFields((t) => ({
             type: DiscordEvent.MessageDelete;
             messageId: string;
             threadId: string;
-          }
-        | { type: DiscordEvent.TypingStart; typing: TypingPayload };
+          };
 
       return createAsyncIterator<Event>(
         (handler) => bus.on("event", handler as any),

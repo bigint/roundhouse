@@ -4,7 +4,7 @@ Real-time support portal that mirrors Discord forum threads into a fast web UI, 
 
 ## What’s Inside
 
-- apps/api: Hono HTTP API + SSE stream
+- apps/api: Hono HTTP API + GraphQL
 - apps/web: Vite + React (TanStack Query, lightweight Tailwind)
 - apps/worker: Discord gateway worker (persist + publish)
 - packages/db: Prisma schema/client for Postgres
@@ -15,19 +15,19 @@ Real-time support portal that mirrors Discord forum threads into a fast web UI, 
 ## Architecture
 
 - Worker: Listens to Discord via `discord.js`, normalizes events, writes to Postgres, and publishes to Redis (`roundhouse:events`).
-- API: Serves REST for reads (threads/messages), exposes `/sse` that relays Redis events to browsers, and posts replies to Discord.
-- Web: Fetches via REST, subscribes to `/sse`, and updates caches in place for message/thread changes.
+- API: Serves GraphQL (queries/mutations) and subscriptions (via SSE/WS), and posts replies to Discord.
+- Web: Uses GraphQL queries and subscriptions to update caches for message/thread changes.
 
 Flow
 
 1) Discord → Worker → Postgres + Redis
-2) Browser → API `/sse` → live UI updates
+2) Browser → GraphQL subscription `/graphql` → live UI updates
 3) Browser → API `POST /threads/:id/messages` → Discord → Worker persists/broadcasts → UI updates
 
 ## Monorepo Structure
 
-- apps/api/src: `routes/threads/*`, `routes/sse/*`, and small services
-- apps/web/src: `components/*`, `hooks/*` (SSE bindings), `utils/*`
+- apps/api/src: `routes/threads/*` and small services
+- apps/web/src: `components/*`, `hooks/*`, `utils/*`
 - apps/worker/src: `services/*`, `handlers/*`, `scripts/*`
 - packages/db: Prisma models (Author, Thread, Message)
 - packages/data: shared types, event constants, adapters
@@ -39,7 +39,7 @@ Flow
 - GET `/threads` → `{ threads: Thread[] }` (with `latestMessage`)
 - GET `/threads/:id/messages` → `{ messages: Message[] }`
 - POST `/threads/:id/messages` body `{ content: string }` → `{ message: Message }`
-- GET `/sse` → Server-Sent Events of `{ type, ...payload }`
+- GraphQL Subscriptions available at `/graphql` (SSE or WS)
 
 Event types: `threadCreate`, `threadDelete`, `messageCreate`, `messageUpdate`, `messageDelete` (see `packages/data/constants.ts`).
 

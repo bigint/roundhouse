@@ -10,8 +10,7 @@ const createDiscordClient = async (): Promise<Client> => {
       GatewayIntentBits.Guilds,
       GatewayIntentBits.GuildMembers,
       GatewayIntentBits.GuildMessages,
-      GatewayIntentBits.MessageContent,
-      GatewayIntentBits.GuildMessageTyping
+      GatewayIntentBits.MessageContent
     ],
     partials: [
       Partials.Channel,

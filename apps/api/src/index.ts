@@ -11,7 +11,6 @@ import infoLogger from "./middlewares/infoLogger";
 import rateLimit from "./middlewares/rateLimit";
 import authRouter from "./routes/auth";
 import ping from "./routes/ping";
-import sseRouter from "./routes/sse";
 import threadsRouter from "./routes/threads";
 import { getSessionUserFromRequest } from "./services/auth";
 import { Status } from "./utils/constants";
@@ -34,7 +33,6 @@ app.all("/graphql", async (c) => yoga.fetch(c.req.raw));
 
 app.get("/ping", ping);
 app.route("/threads", threadsRouter);
-app.route("/sse", sseRouter);
 app.route("/auth", authRouter);
 
 app.notFound((ctx) =>

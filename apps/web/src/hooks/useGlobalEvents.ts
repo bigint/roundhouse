@@ -124,7 +124,7 @@ export const useGlobalEvents = (enabled: boolean) => {
             }
           );
         } catch {}
-      } 
+      }
     },
     skip: !enabled
   });
