@@ -14,6 +14,7 @@ import { Button } from "@/components/atoms/Button";
 import { Spinner } from "@/components/atoms/Spinner";
 import { MessageForm } from "@/components/molecules/MessageForm";
 import { MessageItem } from "@/components/molecules/MessageItem";
+import { TypingIndicator } from "@/components/molecules/TypingIndicator";
 import { useThreadUIStore } from "@/components/stores/thread";
 import { API_URL } from "@/config";
 import { DATE_TIME_FORMAT, formatDate } from "@/utils/date";
@@ -189,6 +190,7 @@ export const MessageModal = () => {
                   </div>
                 ))}
               </Virtualizer>
+              <TypingIndicator threadId={activeThreadId} />
               {isLoading ? (
                 <div className="flex items-center justify-center py-8 text-gray-600">
                   <Spinner className="mr-2" /> Loading messages...

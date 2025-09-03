@@ -9,6 +9,7 @@ import { useEffect } from "react";
 import { API_URL } from "@/config";
 import { useEventSource } from "@/hooks/useEventSource";
 import { useEventsStore } from "@/store/eventsStore";
+import { useTypingStore } from "@/store/typingStore";
 import {
   adjustThreadMessageCount,
   appendMessageToThreadCache,
@@ -28,6 +29,10 @@ export const useGlobalEvents = (enabled: boolean) => {
       appendMessageToThreadCache(queryClient, msg.threadId, msg);
       upsertThreadLatestMessage(queryClient, msg);
       adjustThreadMessageCount(queryClient, msg.threadId, 1);
+      // Stop typing indicator once message is created
+      try {
+        useTypingStore.getState().stopTyping(msg.threadId, msg.author.id);
+      } catch {}
     },
     [DiscordEvent.MessageDelete]: (data: {
       threadId: string;
@@ -51,6 +56,16 @@ export const useGlobalEvents = (enabled: boolean) => {
     },
     [DiscordEvent.ThreadDelete]: (data: { threadId: string }) => {
       removeThreadFromCache(queryClient, data.threadId);
+    },
+    [DiscordEvent.TypingStart]: (data: {
+      typing: {
+        threadId: string;
+        user: { id: string; username: string };
+        expiresInMs?: number;
+      };
+    }) => {
+      const { threadId, user, expiresInMs } = data.typing;
+      useTypingStore.getState().startTyping(threadId, user, expiresInMs);
     }
   });
   const setGlobalConnected = useEventsStore((s) => s.setGlobalConnected);
