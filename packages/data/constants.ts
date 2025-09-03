@@ -1,4 +1,4 @@
-export const DISCORD_PARENT_CHANNEL_ID = "1410138808095084554";
+export const DISCORD_PARENT_CHANNEL_ID = "1412635913837613108";
 
 export enum DiscordEvent {
   ThreadCreate = "threadCreate",
