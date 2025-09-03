@@ -3,7 +3,12 @@ import { DiscordEvent } from "@roundhouse/data/constants";
 import { toMessage } from "@roundhouse/data/discord";
 import { type AppEvent, toThread } from "@roundhouse/data/events";
 import { isAllowedParentId } from "@roundhouse/data/utils";
-import type { Channel, Message as DjsMessage, ThreadChannel } from "discord.js";
+import type {
+  Channel,
+  Message as DjsMessage,
+  ThreadChannel,
+  Typing
+} from "discord.js";
 import { adaptDjsMessage } from "@/services/adaptMessage";
 import { getDiscordClient } from "@/services/discordClient";
 
@@ -126,6 +131,31 @@ const onDiscordMessageUpdate = async (_: any, updatedMessage: DjsMessage) => {
   }
 };
 
+const onDiscordTypingStart = async (typing: Typing) => {
+  try {
+    const channel = typing.channel;
+    if (!channel || !("isThread" in channel) || !(channel as any).isThread())
+      return;
+    const threadId = (channel as ThreadChannel).id;
+    const parentId = (channel as ThreadChannel).parentId ?? null;
+    threadParentIdCache.set(threadId, parentId);
+    if (!isAllowedParentId(parentId)) return;
+
+    const user = typing.user;
+    eventBus.emit("event", {
+      type: DiscordEvent.TypingStart,
+      typing: {
+        expiresInMs: 5000,
+        threadId,
+        user: {
+          id: user.id,
+          username: user.username ?? "Unknown"
+        }
+      }
+    } satisfies AppEvent);
+  } catch {}
+};
+
 const getDiscordEventBus = async (): Promise<EventEmitter> => {
   if (isEventBusInitialized) return eventBus;
   const client = await getDiscordClient();
@@ -134,6 +164,7 @@ const getDiscordEventBus = async (): Promise<EventEmitter> => {
   client.on(DiscordEvent.MessageCreate, onDiscordMessageCreate);
   client.on(DiscordEvent.MessageDelete, onDiscordMessageDelete);
   client.on(DiscordEvent.MessageUpdate, onDiscordMessageUpdate);
+  client.on(DiscordEvent.TypingStart, onDiscordTypingStart);
   isEventBusInitialized = true;
   return eventBus;
 };

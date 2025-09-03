@@ -1,12 +1,16 @@
 import type { DiscordEvent } from "./constants";
-import type { Message, Thread } from "./discord";
+import type { Author, Message, Thread } from "./discord";
 
 export type AppEvent =
   | { type: DiscordEvent.ThreadCreate; thread: Thread }
   | { type: DiscordEvent.ThreadDelete; threadId: string }
   | { type: DiscordEvent.MessageCreate; message: Message }
   | { type: DiscordEvent.MessageUpdate; message: Message }
-  | { type: DiscordEvent.MessageDelete; messageId: string; threadId: string };
+  | { type: DiscordEvent.MessageDelete; messageId: string; threadId: string }
+  | {
+      type: DiscordEvent.TypingStart;
+      typing: { threadId: string; user: Author; expiresInMs?: number };
+    };
 
 type DiscordLikeThreadChannel = {
   id: string;

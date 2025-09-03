@@ -6,6 +6,7 @@ import { handleMessageDelete } from "./handlers/handleMessageDelete";
 import { handleMessageUpsert } from "./handlers/handleMessageUpsert";
 import { handleThreadCreate } from "./handlers/handleThreadCreate";
 import { handleThreadDelete } from "./handlers/handleThreadDelete";
+import { handleTypingStart } from "./handlers/handleTypingStart";
 
 const handleEvent = async (evt: AppEvent) => {
   try {
@@ -22,6 +23,9 @@ const handleEvent = async (evt: AppEvent) => {
       case DiscordEvent.MessageCreate:
       case DiscordEvent.MessageUpdate:
         await handleMessageUpsert(evt);
+        break;
+      case DiscordEvent.TypingStart:
+        await handleTypingStart(evt);
         break;
       default:
         break;
