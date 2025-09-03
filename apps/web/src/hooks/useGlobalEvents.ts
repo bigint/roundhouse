@@ -1,18 +1,33 @@
 import { useSubscription } from "@apollo/client/react";
+import type {
+  Message as AppMessage,
+  Thread as AppThread
+} from "@roundhouse/data/discord";
 import { useEffect } from "react";
 import { APP_EVENT, GET_MESSAGES, GET_THREADS } from "@/graphql/queries";
 import { useEventsStore } from "@/store/eventsStore";
 
+type GqlAppEvent =
+  | { __typename: "ThreadCreateEvent"; type: string; thread: AppThread }
+  | { __typename: "ThreadDeleteEvent"; type: string; threadId: string }
+  | { __typename: "MessageEvent"; type: string; message: AppMessage }
+  | {
+      __typename: "MessageDeleteEvent";
+      type: string;
+      messageId: string;
+      threadId: string;
+    };
+
 export const useGlobalEvents = (enabled: boolean) => {
-  const sub = useSubscription<{ appEvent: any }>(APP_EVENT, {
+  const sub = useSubscription<{ appEvent: GqlAppEvent }>(APP_EVENT, {
     onData: ({ data, client }) => {
       const evt = data.data?.appEvent;
       if (!evt) return;
-      const eventType = String((evt as any).type || "");
+      const eventType = String(evt.type || "");
       const typeLC = eventType.toLowerCase();
       if (evt.__typename === "MessageEvent") {
-        const msg = (evt as any).message;
-        // Update messages list
+        const msg = evt.message;
+
         try {
           let existed = false;
           client.cache.updateQuery(
@@ -31,7 +46,7 @@ export const useGlobalEvents = (enabled: boolean) => {
             }
           );
         } catch {}
-        // Update threads latestPreview and count
+
         try {
           client.cache.updateQuery(
             { query: GET_THREADS, variables: { cursor: null } },
@@ -55,7 +70,6 @@ export const useGlobalEvents = (enabled: boolean) => {
             }
           );
         } catch {}
-        // no typing indicator
       } else if (evt.__typename === "MessageDeleteEvent") {
         const { messageId, threadId } = evt;
         try {

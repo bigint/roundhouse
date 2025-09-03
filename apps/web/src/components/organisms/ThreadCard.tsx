@@ -73,8 +73,6 @@ export const ThreadCard = ({ thread, message }: ThreadCardProps) => {
           </div>
         )}
       </div>
-
-      {/* View details row removed */}
     </button>
   );
 };

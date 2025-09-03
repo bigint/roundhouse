@@ -23,8 +23,8 @@ type DiscordChannel = { id: string; guild_id: string };
 
 const rest = new REST({ version: "10" }).setToken(env.DISCORD_TOKEN);
 
-const restGet = async <T>(route: string): Promise<T> => {
-  const data = (await rest.get(route as any)) as T;
+const restGet = async <T>(route: `/${string}`): Promise<T> => {
+  const data = (await rest.get(route)) as T;
   await new Promise((r) => setTimeout(r, 250));
   return data;
 };

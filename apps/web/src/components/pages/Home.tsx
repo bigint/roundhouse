@@ -45,7 +45,7 @@ const Home = () => {
               nextCursor: fetchMoreResult.threads.nextCursor,
               threads: [...prevThreads, ...newThreads]
             }
-          } as any;
+          } as { threads: ThreadsResponse & { __typename?: string } };
         },
         variables: { cursor: nextCursor }
       });
@@ -99,6 +99,7 @@ const Home = () => {
             <ThreadsSummary
               threadCount={threadsQuery.data?.threads.threads?.length ?? 0}
             />
+
             <ThreadGrid threads={threadsQuery.data?.threads.threads ?? []} />
             <div className="mx-auto max-w-5xl px-6 pb-8">
               {loadMoreError ? (

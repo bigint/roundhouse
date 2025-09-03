@@ -18,14 +18,14 @@ const rest = new REST({ version: "10" }).setToken(env.DISCORD_TOKEN);
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-const restGet = async <T>(route: string): Promise<T> => {
-  const data = (await rest.get(route as any)) as T;
+const restGet = async <T>(route: `/${string}`): Promise<T> => {
+  const data = (await rest.get(route)) as T;
   await sleep(250);
   return data;
 };
 
-const restPost = async <T>(route: string, body: any): Promise<T> => {
-  const data = (await rest.post(route as any, { body })) as T;
+const restPost = async <T>(route: `/${string}`, body: any): Promise<T> => {
+  const data = (await rest.post(route, { body })) as T;
   await sleep(250);
   return data;
 };

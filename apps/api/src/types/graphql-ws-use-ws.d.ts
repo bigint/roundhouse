@@ -1,5 +1,4 @@
 declare module "graphql-ws/use/ws" {
-  // Minimal typing to satisfy TS under Node moduleResolution
   export function useServer(
     options: {
       schema: any;

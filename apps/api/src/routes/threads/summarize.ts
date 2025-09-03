@@ -52,6 +52,7 @@ const summarize = async (ctx: Context) => {
             },
             { content: prompt, role: "user" }
           ],
+
           model: "gpt-4o-mini",
           stream: true,
           temperature: 0.3

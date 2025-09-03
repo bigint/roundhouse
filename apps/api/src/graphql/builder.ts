@@ -28,9 +28,9 @@ const shouldNotify = (name: string, evt: AppEvent): boolean => {
     const threadId = name.slice("messages:".length);
     switch (evt.type) {
       case DiscordEvent.MessageCreate:
-        return (evt as any).message?.threadId === threadId;
+        return evt.message?.threadId === threadId;
       case DiscordEvent.MessageDelete:
-        return (evt as any).threadId === threadId;
+        return evt.threadId === threadId;
       default:
         return false;
     }

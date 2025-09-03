@@ -14,7 +14,6 @@ const httpLink = new HttpLink({
   uri: `${API_URL}/graphql`
 });
 
-// WebSocket link for subscriptions (GraphQL over WS)
 const wsUrl = `${API_URL.replace(/^http/, "ws")}/graphql`;
 const wsClient = createWSClient({ url: wsUrl });
 const wsLink = new GraphQLWsLink(wsClient);

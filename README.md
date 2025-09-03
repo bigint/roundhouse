@@ -22,7 +22,7 @@ Flow
 
 1) Discord → Worker → Postgres + Redis
 2) Browser → GraphQL subscription `/graphql` → live UI updates
-3) Browser → API `POST /threads/:id/messages` → Discord → Worker persists/broadcasts → UI updates
+3) Browser → GraphQL mutation `sendMessage` → Discord → Worker persists/broadcasts → UI updates
 
 ## Monorepo Structure
 
@@ -36,9 +36,11 @@ Flow
 ## API Overview
 
 - GET `/ping` → `{ ping: "pong" }`
-- GET `/threads` → `{ threads: Thread[] }` (with `latestMessage`)
-- GET `/threads/:id/messages` → `{ messages: Message[] }`
-- POST `/threads/:id/messages` body `{ content: string }` → `{ message: Message }`
+- POST `/threads/:id/summarize` → text stream (summarization)
+- GraphQL at `/graphql`:
+  - Queries: `threads`, `messages`
+  - Mutations: `sendMessage`, `deleteMessage`
+  - Subscriptions: `appEvent`
 - GraphQL Subscriptions available at `/graphql` (SSE or WS)
 
 Event types: `threadCreate`, `threadDelete`, `messageCreate`, `messageUpdate`, `messageDelete` (see `packages/data/constants.ts`).

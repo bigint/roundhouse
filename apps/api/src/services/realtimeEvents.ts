@@ -20,16 +20,13 @@ const initRedisListener = async () => {
       try {
         redisBus.emit("event", JSON.parse(message));
       } catch (e) {
-        console.warn("[API] Failed to parse Redis message", e as any);
+        console.warn("[API] Failed to parse Redis message", e);
       }
     });
     redisInitialized = true;
     console.info(`[API] Subscribed to Redis channel: ${redisChannel}`);
-  } catch (e) {
-    console.warn(
-      "[API] Redis subscribe failed; falling back to local bus",
-      e as any
-    );
+  } catch (e: unknown) {
+    console.warn("[API] Redis subscribe failed; falling back to local bus", e);
   }
 };
 

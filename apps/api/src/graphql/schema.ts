@@ -4,18 +4,17 @@ import type {
   Thread as AppThread,
   Author
 } from "@roundhouse/data/discord";
+import type { AppEvent } from "@roundhouse/data/events";
 import { isAllowedParentId } from "@roundhouse/data/utils";
 import { prisma } from "@roundhouse/db";
 import { getDiscordClient } from "@/services/discordClient";
 import getRealtimeEventBus from "@/services/realtimeEvents";
 import { builder } from "./builder";
 
-// Scalars & Enums
 const DiscordEventEnum = builder.enumType(DiscordEvent, {
   name: "DiscordEvent"
 });
 
-// Objects
 const AuthorRef = builder.objectRef<Author>("Author");
 AuthorRef.implement({
   fields: (t) => ({
@@ -64,7 +63,6 @@ ThreadsPageRef.implement({
   })
 });
 
-// Root Query
 builder.queryFields((t) => ({
   me: t.field({
     nullable: true,
@@ -75,13 +73,25 @@ builder.queryFields((t) => ({
     args: { threadId: t.arg.id({ required: true }) },
     resolve: async (_root, args, ctx) => {
       if (!ctx.user) throw new Error("Unauthorized");
-      const messages = await prisma.message.findMany({
+      const rows = await prisma.message.findMany({
         include: { author: true },
         orderBy: { createdAt: "asc" },
         take: 100,
         where: { threadId: String(args.threadId) }
       });
-      return messages as unknown as AppMessage[];
+      const messages: AppMessage[] = rows.map((m) => ({
+        author: {
+          avatarUrl: m.author?.avatarUrl ?? undefined,
+          id: m.author?.id ?? "",
+          username: m.author?.username ?? ""
+        },
+        content: m.content,
+        createdAt: m.createdAt.toISOString(),
+        id: m.id,
+        isBot: Boolean(m.isBot),
+        threadId: m.threadId
+      }));
+      return messages;
     },
     smartSubscription: true,
     subscribe: (subs, _root, args) => {
@@ -110,18 +120,37 @@ builder.queryFields((t) => ({
         take
       });
 
+      const mapped: AppThread[] = threads.map(
+        ({ _count, messages, parentId, ...rest }) => ({
+          createdAt: rest.createdAt.toISOString(),
+          id: rest.id,
+          latestMessage: messages[0]
+            ? {
+                author: {
+                  avatarUrl: messages[0].author?.avatarUrl ?? undefined,
+                  id: messages[0].author?.id ?? "",
+                  username: messages[0].author?.username ?? ""
+                },
+                content: messages[0].content,
+                createdAt: messages[0].createdAt.toISOString(),
+                id: messages[0].id,
+                isBot: Boolean(messages[0].isBot),
+                threadId: messages[0].threadId
+              }
+            : undefined,
+          messageCount: _count.messages ?? 0,
+          parentId: parentId ?? undefined,
+          title: rest.title
+        })
+      );
+
       return {
         nextCursor:
           threads.length === take
             ? (threads[threads.length - 1]?.id ?? null)
             : null,
-        threads: threads.map(({ _count, messages, parentId, ...rest }) => ({
-          ...rest,
-          latestMessage: messages[0] ?? undefined,
-          messageCount: _count.messages ?? 0,
-          parentId: parentId ?? undefined
-        })) as unknown as AppThread[]
-      } as { threads: AppThread[]; nextCursor: string | null };
+        threads: mapped
+      } satisfies { threads: AppThread[]; nextCursor: string | null };
     },
     smartSubscription: true,
     subscribe: (subs) => {
@@ -131,7 +160,6 @@ builder.queryFields((t) => ({
   })
 }));
 
-// Root Mutation
 builder.mutationFields((t) => ({
   deleteMessage: t.field({
     args: {
@@ -159,14 +187,15 @@ builder.mutationFields((t) => ({
       const id = String(args.threadId);
       const content = args.content;
       const client = await getDiscordClient();
-      const channel = (await client.rest.channels.get(id)) as any;
-      const parentId: string | null = channel?.parent_id ?? null;
+      const channel = await client.rest.channels.get(id);
+      const parentId: string | null =
+        "parent_id" in channel && channel.parent_id != null
+          ? String(channel.parent_id)
+          : null;
       if (!isAllowedParentId(parentId)) {
         throw new Error("Thread not in allowed parent");
       }
-      const apiMsg = (await client.rest.channels.createMessage(id, {
-        content
-      })) as any;
+      const apiMsg = await client.rest.channels.createMessage(id, { content });
       const message: AppMessage = {
         author: {
           avatarUrl: apiMsg.author?.avatar
@@ -186,8 +215,6 @@ builder.mutationFields((t) => ({
     type: MessageRef
   })
 }));
-
-// Event payloads and subscription
 
 const AppEventThreadCreateRef = builder.objectRef<{
   type: DiscordEvent;
@@ -236,8 +263,9 @@ AppEventMessageDeleteRef.implement({
 });
 
 const AppEventUnion = builder.unionType("AppEvent", {
-  resolveType: (value) => {
-    switch ((value as any).type) {
+  resolveType: (value: AppEvent | unknown) => {
+    const v = value as AppEvent;
+    switch (v.type) {
       case DiscordEvent.ThreadCreate:
         return AppEventThreadCreateRef;
       case DiscordEvent.ThreadDelete:
@@ -248,7 +276,7 @@ const AppEventUnion = builder.unionType("AppEvent", {
       case DiscordEvent.MessageDelete:
         return AppEventMessageDeleteRef;
       default:
-        return null as any;
+        return null;
     }
   },
   types: [
@@ -285,7 +313,7 @@ function createAsyncIterator<T>(
 
       const returnFn = () => {
         remove(handler);
-        return Promise.resolve({ done: true, value: undefined as any });
+        return Promise.resolve({ done: true } as IteratorReturnResult<T>);
       };
 
       return { next, return: returnFn } as AsyncIterator<T>;
@@ -295,7 +323,18 @@ function createAsyncIterator<T>(
 
 builder.subscriptionFields((t) => ({
   appEvent: t.field({
-    resolve: (payload) => payload as any,
+    resolve: (
+      payload:
+        | { type: DiscordEvent.ThreadCreate; thread: AppThread }
+        | { type: DiscordEvent.ThreadDelete; threadId: string }
+        | { type: DiscordEvent.MessageCreate; message: AppMessage }
+        | { type: DiscordEvent.MessageUpdate; message: AppMessage }
+        | {
+            type: DiscordEvent.MessageDelete;
+            messageId: string;
+            threadId: string;
+          }
+    ) => payload,
     subscribe: async (_root, _args, ctx) => {
       if (!ctx.user) throw new Error("Unauthorized");
       const bus = await getRealtimeEventBus();
@@ -311,8 +350,8 @@ builder.subscriptionFields((t) => ({
           };
 
       return createAsyncIterator<Event>(
-        (handler) => bus.on("event", handler as any),
-        (handler) => bus.off("event", handler as any)
+        (handler) => bus.on("event", handler),
+        (handler) => bus.off("event", handler)
       );
     },
     type: AppEventUnion

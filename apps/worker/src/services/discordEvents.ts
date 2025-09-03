@@ -4,6 +4,7 @@ import { toMessage } from "@roundhouse/data/discord";
 import { type AppEvent, toThread } from "@roundhouse/data/events";
 import { isAllowedParentId } from "@roundhouse/data/utils";
 import type { Channel, Message as DjsMessage, ThreadChannel } from "discord.js";
+import { ChannelType } from "discord.js";
 import { adaptDjsMessage } from "@/services/adaptMessage";
 import { getDiscordClient } from "@/services/discordClient";
 
@@ -23,7 +24,14 @@ const getOrFetchThreadParentId = async (
   try {
     const client = await getDiscordClient();
     const channel = (await client.channels.fetch(threadId)) as Channel | null;
-    if (!channel || !("isThread" in channel) || !(channel as any).isThread()) {
+    if (
+      !channel ||
+      !(
+        channel.type === ChannelType.PublicThread ||
+        channel.type === ChannelType.PrivateThread ||
+        channel.type === ChannelType.AnnouncementThread
+      )
+    ) {
       threadParentIdCache.set(threadId, null);
       return null;
     }
@@ -46,7 +54,7 @@ const onDiscordThreadCreate = async (thread: ThreadChannel) => {
         id: thread.id,
         name: thread.name,
         parentID: parentId
-      } as any),
+      }),
       type: DiscordEvent.ThreadCreate
     } satisfies AppEvent);
   } catch {
@@ -58,7 +66,7 @@ const onDiscordThreadDelete = (
   thread: ThreadChannel | { id: string; parentId?: string | null }
 ) => {
   try {
-    const parentId = (thread as any).parentId ?? null;
+    const parentId = "parentId" in thread ? (thread.parentId ?? null) : null;
     if (!isAllowedParentId(parentId)) return;
     threadParentIdCache.delete(thread.id);
     eventBus.emit("event", {
@@ -66,17 +74,13 @@ const onDiscordThreadDelete = (
       type: DiscordEvent.ThreadDelete
     } satisfies AppEvent);
   } catch {
-    console.error(`[WORKER] Error deleting thread ${(thread as any).id}`);
+    console.error(`[WORKER] Error deleting thread ${thread.id}`);
   }
 };
 
 const onDiscordMessageCreate = async (message: DjsMessage) => {
   try {
-    const channel = message.channel;
-    if (!channel || !("isThread" in channel) || !(channel as any).isThread())
-      return;
-    const parentId = (channel as ThreadChannel).parentId ?? null;
-    threadParentIdCache.set(message.channelId, parentId);
+    const parentId = await getOrFetchThreadParentId(message.channelId);
     if (!isAllowedParentId(parentId)) return;
     const adapted = adaptDjsMessage(message);
     eventBus.emit("event", {
@@ -92,7 +96,7 @@ const onDiscordMessageDelete = async (
   message: DjsMessage | { id: string; channelId?: string }
 ) => {
   try {
-    const channelId = (message as any).channelId as string | undefined;
+    const channelId = "channelId" in message ? message.channelId : undefined;
     if (!channelId) return;
     const threadParentId = await getOrFetchThreadParentId(channelId);
     if (!isAllowedParentId(threadParentId)) return;
@@ -106,9 +110,12 @@ const onDiscordMessageDelete = async (
   }
 };
 
-const onDiscordMessageUpdate = async (_: any, updatedMessage: DjsMessage) => {
+const onDiscordMessageUpdate = async (
+  _: unknown,
+  updatedMessage: DjsMessage
+) => {
   try {
-    const channelId = (updatedMessage as any).channelId as string | undefined;
+    const channelId = updatedMessage.channelId as string | undefined;
     if (!channelId) return;
 
     let threadParentId: string | null | undefined =
@@ -134,7 +141,7 @@ const getDiscordEventBus = async (): Promise<EventEmitter> => {
   client.on(DiscordEvent.MessageCreate, onDiscordMessageCreate);
   client.on(DiscordEvent.MessageDelete, onDiscordMessageDelete);
   client.on(DiscordEvent.MessageUpdate, onDiscordMessageUpdate);
-  // Typing events removed
+
   isEventBusInitialized = true;
   return eventBus;
 };

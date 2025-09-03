@@ -68,10 +68,13 @@ export const MessageModal = () => {
       variables: { threadId: activeThreadId as string }
     }
   );
-  const threadsData = (useQuery as any)(GET_THREADS, {
-    skip: false,
-    variables: { cursor: null }
-  }).data as { threads?: ThreadsResponse } | undefined;
+  const { data: threadsData } = useQuery<{ threads: ThreadsResponse }>(
+    GET_THREADS,
+    {
+      skip: false,
+      variables: { cursor: null }
+    }
+  );
   const threads = threadsData?.threads?.threads;
   const thread = activeThreadId
     ? threads?.find((t) => t.id === activeThreadId) || null
@@ -193,7 +196,7 @@ export const MessageModal = () => {
                   </div>
                 ))}
               </Virtualizer>
-              {/* Typing indicator removed */}
+              {}
               {isLoading ? (
                 <div className="flex items-center justify-center py-8 text-gray-600">
                   <Spinner className="mr-2" /> Loading messages...

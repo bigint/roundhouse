@@ -1,3 +1,4 @@
+import type { Server as HttpServer } from "node:http";
 import { serve } from "@hono/node-server";
 import type { Author } from "@roundhouse/data/discord";
 import { useServer } from "graphql-ws/use/ws";
@@ -45,8 +46,9 @@ const server = serve({ fetch: app.fetch, port: env.PORT }, (info) => {
 
 const wsServer = new WebSocketServer({
   path: "/graphql",
-  server: server as any
+  server: server as unknown as HttpServer
 });
+
 useServer(
   {
     context: async (ctx: any) => {

@@ -1,4 +1,10 @@
 import { REST } from "@discordjs/rest";
+import {
+  type APIChannel,
+  type APIMessage,
+  type RESTPostAPIChannelMessageJSONBody,
+  Routes
+} from "discord-api-types/v10";
 import { env } from "@/env";
 
 let cached: { rest: ReturnType<typeof createRestWrapper>["rest"] } | null =
@@ -9,11 +15,18 @@ const createRestWrapper = () => {
   return {
     rest: {
       channels: {
-        createMessage: async (id: string, body: { content: string }) =>
-          rest.post(`/channels/${id}/messages` as any, { body }),
-        deleteMessage: async (channelId: string, messageId: string) =>
-          rest.delete(`/channels/${channelId}/messages/${messageId}` as any),
-        get: async (id: string) => rest.get(`/channels/${id}` as any)
+        createMessage: async (
+          id: string,
+          body: RESTPostAPIChannelMessageJSONBody
+        ): Promise<APIMessage> =>
+          (await rest.post(Routes.channelMessages(id), { body })) as APIMessage,
+        deleteMessage: async (
+          channelId: string,
+          messageId: string
+        ): Promise<unknown> =>
+          rest.delete(Routes.channelMessage(channelId, messageId)),
+        get: async (id: string): Promise<APIChannel> =>
+          (await rest.get(Routes.channel(id))) as APIChannel
       }
     }
   } as const;

@@ -12,6 +12,7 @@ This guide summarizes how to work in this repository as an automated coding agen
 ## Conventions
 
 - Language: TypeScript (strict). No trailing commas (Biome).
+- Comments: Do not add code comments. Prefer clear naming and small, focused functions. Use types and self-explanatory identifiers instead of comments.
 - Lint/format: `pnpm biome:check` / `pnpm biome:fix`.
 - Types: `pnpm typecheck`.
 - Tests: Vitest; co-locate as `*.test.ts(x)`.
