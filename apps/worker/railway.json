@@ -13,7 +13,7 @@
     },
     "restartPolicyType": "ALWAYS",
     "runtime": "V2",
-    "sleepApplication": true,
+    "sleepApplication": false,
     "startCommand": "pnpm --filter @roundhouse/worker start"
   }
 }
