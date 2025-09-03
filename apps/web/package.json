@@ -11,14 +11,17 @@
     "typecheck": "tsc --pretty"
   },
   "dependencies": {
-    "@radix-ui/react-dialog": "^1.1.2",
+    "@apollo/client": "^4.0.4",
     "@heroicons/react": "^2.2.0",
+    "@radix-ui/react-dialog": "^1.1.2",
     "@roundhouse/data": "workspace:*",
     "@tanstack/react-query": "^5.85.6",
     "@tanstack/react-query-devtools": "^5.85.6",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "dayjs": "^1.11.18",
+    "graphql": "^16.11.0",
+    "graphql-sse": "^2.5.4",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "react-markdown": "^10.1.0",

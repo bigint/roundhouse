@@ -1,6 +1,9 @@
 import { serve } from "@hono/node-server";
+import type { Author } from "@roundhouse/data/discord";
+import { createYoga } from "graphql-yoga";
 import { Hono } from "hono";
 import { env } from "@/env";
+import { schema } from "./graphql/schema";
 import cors from "./middlewares/cors";
 import infoLogger from "./middlewares/infoLogger";
 import rateLimit from "./middlewares/rateLimit";
@@ -8,6 +11,7 @@ import authRouter from "./routes/auth";
 import ping from "./routes/ping";
 import sseRouter from "./routes/sse";
 import threadsRouter from "./routes/threads";
+import { getSessionUserFromRequest } from "./services/auth";
 import { Status } from "./utils/constants";
 
 const app = new Hono();
@@ -15,6 +19,17 @@ const app = new Hono();
 app.use(cors);
 app.use(infoLogger);
 app.use(rateLimit);
+
+// GraphQL endpoint
+const yoga = createYoga<{ user: Author | null }>({
+  context: async ({ request }) => ({
+    user: await getSessionUserFromRequest(request)
+  }),
+  graphiql: process.env.NODE_ENV !== "production",
+  schema
+});
+
+app.all("/graphql", async (c) => yoga.fetch(c.req.raw));
 
 app.get("/ping", ping);
 app.route("/threads", threadsRouter);

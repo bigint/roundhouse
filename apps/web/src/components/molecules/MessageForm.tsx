@@ -1,9 +1,9 @@
-import { useMutation } from "@tanstack/react-query";
+import { useMutation } from "@apollo/client/react";
 import { useEffect, useRef } from "react";
 import { z } from "zod";
 import { Button } from "@/components/atoms/Button";
 import { useThreadUIStore } from "@/components/stores/thread";
-import { hono } from "@/utils/fetcher";
+import { SEND_MESSAGE } from "@/graphql/queries";
 
 const messageInputSchema = z.object({
   content: z.string().trim().min(1, "Message cannot be empty")
@@ -26,12 +26,8 @@ export const MessageForm = () => {
     resizeTextarea();
   }, [draft]);
 
-  const sendMutation = useMutation({
-    mutationFn: async (content: string) => {
-      if (!activeThreadId) throw new Error("No active thread");
-      return hono.threads.messages.post({ id: activeThreadId }, { content });
-    },
-    onSuccess: () => setDraft("")
+  const [sendMutation, sendState] = useMutation(SEND_MESSAGE, {
+    onCompleted: () => setDraft("")
   });
 
   return (
@@ -41,7 +37,9 @@ export const MessageForm = () => {
         e.preventDefault();
         const parsed = messageInputSchema.safeParse({ content: draft });
         if (!parsed.success) return;
-        sendMutation.mutate(parsed.data.content);
+        sendMutation({
+          variables: { content: parsed.data.content, threadId: activeThreadId }
+        });
       }}
     >
       <textarea
@@ -58,13 +56,13 @@ export const MessageForm = () => {
       />
       <Button
         disabled={
-          sendMutation.isPending ||
+          sendState.loading ||
           !messageInputSchema.safeParse({ content: draft }).success
         }
         title="Send as Bot"
         type="submit"
       >
-        {sendMutation.isPending ? "Sending" : "Send"}
+        {sendState.loading ? "Sending" : "Send"}
       </Button>
     </form>
   );

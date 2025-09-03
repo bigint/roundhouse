@@ -1,3 +1,4 @@
+import { useMutation, useQuery } from "@apollo/client/react";
 import {
   ChatBubbleLeftRightIcon,
   ClockIcon,
@@ -6,7 +7,7 @@ import {
 } from "@heroicons/react/24/outline";
 import * as Dialog from "@radix-ui/react-dialog";
 import type { ThreadsResponse } from "@roundhouse/data/discord";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation as useRQMutation } from "@tanstack/react-query";
 import { useEffect, useRef } from "react";
 import type { VirtualizerHandle } from "virtua";
 import { Virtualizer } from "virtua";
@@ -17,18 +18,17 @@ import { MessageItem } from "@/components/molecules/MessageItem";
 import { TypingIndicator } from "@/components/molecules/TypingIndicator";
 import { useThreadUIStore } from "@/components/stores/thread";
 import { API_URL } from "@/config";
+import { DELETE_MESSAGE, GET_MESSAGES, GET_THREADS } from "@/graphql/queries";
 import { DATE_TIME_FORMAT, formatDate } from "@/utils/date";
-import { hono } from "@/utils/fetcher";
 
 export const MessageModal = () => {
-  const queryClient = useQueryClient();
   const activeThreadId = useThreadUIStore((s) => s.activeThreadId);
   const onClose = useThreadUIStore((s) => s.closeModal);
   const open = Boolean(activeThreadId);
   const setDraft = useThreadUIStore((s) => s.setDraft);
   const summarizeAbort = useRef<AbortController | null>(null);
 
-  const summarizeMutation = useMutation({
+  const summarizeMutation = useRQMutation({
     mutationFn: async () => {
       if (!activeThreadId) throw new Error("No active thread");
       summarizeAbort.current?.abort();
@@ -61,18 +61,19 @@ export const MessageModal = () => {
     }
   });
 
-  const { isLoading, data } = useQuery({
-    enabled: Boolean(activeThreadId),
-    queryFn: () => {
-      if (!activeThreadId) throw new Error("No active thread");
-      return hono.threads.messages.get({ id: activeThreadId });
-    },
-    queryKey: ["threadMessages", activeThreadId],
-    refetchOnMount: "always"
-  });
-  const threads = queryClient.getQueryData<ThreadsResponse>([
-    "threads"
-  ])?.threads;
+  const { loading: isLoading, data } = useQuery<{ messages: any[] }>(
+    GET_MESSAGES,
+    {
+      fetchPolicy: "cache-and-network",
+      skip: !activeThreadId,
+      variables: { threadId: activeThreadId as string }
+    }
+  );
+  const threadsData = (useQuery as any)(GET_THREADS, {
+    skip: false,
+    variables: { cursor: null }
+  }).data as { threads?: ThreadsResponse } | undefined;
+  const threads = threadsData?.threads?.threads;
   const thread = activeThreadId
     ? threads?.find((t) => t.id === activeThreadId) || null
     : null;
@@ -82,12 +83,8 @@ export const MessageModal = () => {
   const latestMessage =
     messages.length > 0 ? messages[messages.length - 1] : null;
 
-  const deleteMessageMutation = useMutation({
-    mutationFn: async (messageId: string) => {
-      if (!activeThreadId) throw new Error("No active thread");
-      return hono.threads.messages.delete({ id: activeThreadId, messageId });
-    }
-  });
+  const [deleteMessageMutation, deleteMessageState] =
+    useMutation(DELETE_MESSAGE);
 
   useEffect(() => {
     if (!open) return;
@@ -172,15 +169,22 @@ export const MessageModal = () => {
             </div>
             <div className="min-h-0 flex-1 overflow-auto p-2" ref={bodyRef}>
               <Virtualizer overscan={6} ref={virtRef} scrollRef={bodyRef}>
-                {messages.map((m) => (
+                {messages.map((m: any) => (
                   <div key={m.id}>
                     <div className="group relative rounded-lg border border-transparent p-2 hover:border-gray-200">
                       <MessageItem message={m} timeVariant="datetime" />
                       <div className="absolute top-2 right-2 opacity-100 transition md:opacity-0 md:group-hover:opacity-100">
                         <button
                           aria-label="Delete message"
-                          disabled={deleteMessageMutation.isPending}
-                          onClick={() => deleteMessageMutation.mutate(m.id)}
+                          disabled={deleteMessageState.loading}
+                          onClick={() =>
+                            deleteMessageMutation({
+                              variables: {
+                                messageId: m.id,
+                                threadId: activeThreadId
+                              }
+                            })
+                          }
                           type="button"
                         >
                           <TrashIcon aria-hidden className="size-4" />

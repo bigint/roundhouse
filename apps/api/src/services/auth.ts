@@ -50,6 +50,30 @@ export const getSessionUser = async (ctx: Context): Promise<Author | null> => {
   }
 };
 
+export const getSessionUserFromRequest = async (
+  req: Request
+): Promise<Author | null> => {
+  try {
+    const cookie = req.headers.get("cookie") || req.headers.get("Cookie");
+    if (!cookie) return null;
+    const token = cookie
+      .split(";")
+      .map((c) => c.trim())
+      .map((c) => c.split("="))
+      .find(([k]) => k === COOKIE_NAME)?.[1];
+    if (!token) return null;
+    const payload = (await verify(token, env.AUTH_SECRET)) as JwtPayload;
+    if (!payload?.sub) return null;
+    return {
+      avatarUrl: payload.avatarUrl,
+      id: payload.sub,
+      username: payload.username
+    };
+  } catch {
+    return null;
+  }
+};
+
 export const requireAuth = async (ctx: Context) => {
   const user = await getSessionUser(ctx);
   if (!user) return ctx.json({ error: "Unauthorized" }, 401);

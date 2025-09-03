@@ -1,5 +1,5 @@
+import { useQuery } from "@apollo/client/react";
 import type { ThreadsResponse } from "@roundhouse/data/discord";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/atoms/Button";
 import { LoginPrompt } from "@/components/molecules/LoginPrompt";
@@ -7,45 +7,47 @@ import { AppHeader } from "@/components/organisms/AppHeader";
 import { MessageModal } from "@/components/organisms/MessageModal";
 import { ThreadGrid } from "@/components/organisms/ThreadGrid";
 import { ThreadsSummary } from "@/components/organisms/ThreadsSummary";
+import { GET_THREADS } from "@/graphql/queries";
 import { useAuth } from "@/hooks/useAuth";
 import { useGlobalEvents } from "@/hooks/useGlobalEvents";
-import { hono } from "@/utils/fetcher";
 
 const Home = () => {
   const { user } = useAuth();
   useGlobalEvents(Boolean(user));
-  const queryClient = useQueryClient();
   const [loadingMore, setLoadingMore] = useState(false);
   const [loadMoreError, setLoadMoreError] = useState<string | null>(null);
   const paginationRef = useRef<HTMLDivElement | null>(null);
 
-  const threadsQuery = useQuery<ThreadsResponse>({
-    enabled: Boolean(user),
-    queryFn: () => hono.threads.get(),
-    queryKey: ["threads"]
+  const threadsQuery = useQuery<{ threads: ThreadsResponse }>(GET_THREADS, {
+    fetchPolicy: "cache-and-network",
+    skip: !user,
+    variables: { cursor: null as string | null }
   });
 
   const loadMore = async () => {
-    const nextCursor = queryClient.getQueryData<ThreadsResponse>([
-      "threads"
-    ])?.nextCursor;
+    const nextCursor = threadsQuery.data?.threads.nextCursor ?? null;
     if (!nextCursor) return;
 
     setLoadingMore(true);
     setLoadMoreError(null);
 
     try {
-      const res = await hono.threads.get({ cursor: nextCursor });
-
-      queryClient.setQueryData<ThreadsResponse>(["threads"], (prev) => {
-        const prevThreads = prev?.threads ?? [];
-        const newOnes = res.threads.filter(
-          (t) => !prevThreads.find((pt) => pt.id === t.id)
-        );
-        return {
-          nextCursor: res.nextCursor,
-          threads: [...prevThreads, ...newOnes]
-        };
+      await threadsQuery.fetchMore({
+        updateQuery: (prev: any, { fetchMoreResult }: any) => {
+          if (!fetchMoreResult) return prev;
+          const prevThreads = prev.threads.threads ?? [];
+          const newThreads = fetchMoreResult.threads.threads.filter(
+            (t: any) => !prevThreads.find((pt: any) => pt.id === t.id)
+          );
+          return {
+            threads: {
+              __typename: fetchMoreResult.threads.__typename,
+              nextCursor: fetchMoreResult.threads.nextCursor,
+              threads: [...prevThreads, ...newThreads]
+            }
+          } as any;
+        },
+        variables: { cursor: nextCursor }
       });
     } catch (e) {
       setLoadMoreError(e instanceof Error ? e.message : "Failed to load more");
@@ -61,9 +63,7 @@ const Home = () => {
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
-        const nextCursor = queryClient.getQueryData<ThreadsResponse>([
-          "threads"
-        ])?.nextCursor;
+        const nextCursor = threadsQuery.data?.threads.nextCursor ?? null;
 
         if (entry.isIntersecting && nextCursor && !loadingMore) {
           void loadMore();
@@ -74,7 +74,7 @@ const Home = () => {
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [queryClient, loadingMore, loadMore]);
+  }, [threadsQuery.data?.threads.nextCursor, loadingMore, loadMore]);
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -97,9 +97,9 @@ const Home = () => {
         ) : (
           <>
             <ThreadsSummary
-              threadCount={threadsQuery.data?.threads?.length ?? 0}
+              threadCount={threadsQuery.data?.threads.threads?.length ?? 0}
             />
-            <ThreadGrid threads={threadsQuery.data?.threads ?? []} />
+            <ThreadGrid threads={threadsQuery.data?.threads.threads ?? []} />
             <div className="mx-auto max-w-5xl px-6 pb-8">
               {loadMoreError ? (
                 <div className="mb-3 rounded-md border border-red-300 bg-red-50 p-3 text-red-700">
