@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "module": "CommonJS",
+    "noEmit": false,
+    "outDir": "dist",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@roundhouse/db": ["../../packages/db/src/index.ts"],
+      "@roundhouse/redis": ["../../packages/redis/src/index.ts"]
+    }
+  },
+  "extends": "@roundhouse/config/base.tsconfig.json",
+  "include": ["**/*.ts", "src"]
+}
