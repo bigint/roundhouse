@@ -134,10 +134,10 @@ const onDiscordMessageUpdate = async (_: any, updatedMessage: DjsMessage) => {
 const onDiscordTypingStart = async (typing: Typing) => {
   try {
     const channel = typing.channel;
-    if (!(channel instanceof ThreadChannel))
+    if (!channel || !("isThread" in channel) || !(channel as any).isThread())
       return;
     const threadId = channel.id;
-    const parentId = channel.parentId ?? null;
+    const parentId = (channel as ThreadChannel).parentId ?? null;
     threadParentIdCache.set(threadId, parentId);
     if (!isAllowedParentId(parentId)) return;
 

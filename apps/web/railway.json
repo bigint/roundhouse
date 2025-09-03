@@ -13,7 +13,7 @@
     },
     "restartPolicyType": "ALWAYS",
     "runtime": "V2",
-    "sleepApplication": false,
+    "sleepApplication": true,
     "startCommand": "pnpm --filter @roundhouse/web start --host 0.0.0.0"
   }
 }

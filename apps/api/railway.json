@@ -15,7 +15,7 @@
     },
     "restartPolicyType": "ALWAYS",
     "runtime": "V2",
-    "sleepApplication": false,
+    "sleepApplication": true,
     "startCommand": "pnpm --filter @roundhouse/api start"
   }
 }
