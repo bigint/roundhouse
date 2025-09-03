@@ -159,15 +159,14 @@ builder.mutationFields((t) => ({
       const id = String(args.threadId);
       const content = args.content;
       const client = await getDiscordClient();
-      // Allowed parent check
-      const channel = (await client.rest.channels.get(id)) as any; // APIThreadChannel
+      const channel = (await client.rest.channels.get(id)) as any;
       const parentId: string | null = channel?.parent_id ?? null;
       if (!isAllowedParentId(parentId)) {
         throw new Error("Thread not in allowed parent");
       }
       const apiMsg = (await client.rest.channels.createMessage(id, {
         content
-      })) as any; // APIMessage
+      })) as any;
       const message: AppMessage = {
         author: {
           avatarUrl: apiMsg.author?.avatar

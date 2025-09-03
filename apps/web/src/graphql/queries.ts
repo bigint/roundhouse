@@ -76,10 +76,6 @@ export const APP_EVENT = gql`
         messageId
         threadId
       }
-      ... on TypingEvent {
-        type
-        typing { threadId expiresInMs user { id username avatarUrl } }
-      }
     }
   }
 `;

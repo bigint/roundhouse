@@ -2,25 +2,31 @@ import { useSubscription } from "@apollo/client/react";
 import { useEffect } from "react";
 import { APP_EVENT, GET_MESSAGES, GET_THREADS } from "@/graphql/queries";
 import { useEventsStore } from "@/store/eventsStore";
-import { useTypingStore } from "@/store/typingStore";
 
 export const useGlobalEvents = (enabled: boolean) => {
   const sub = useSubscription<{ appEvent: any }>(APP_EVENT, {
     onData: ({ data, client }) => {
       const evt = data.data?.appEvent;
       if (!evt) return;
-      if (
-        evt.__typename === "MessageEvent" &&
-        (evt as any).type === "messageCreate"
-      ) {
-        const msg = evt.message;
+      const eventType = String((evt as any).type || "");
+      const typeLC = eventType.toLowerCase();
+      if (evt.__typename === "MessageEvent") {
+        const msg = (evt as any).message;
         // Update messages list
         try {
+          let existed = false;
           client.cache.updateQuery(
             { query: GET_MESSAGES, variables: { threadId: msg.threadId } },
             (prev: any) => {
               if (!prev?.messages) return prev;
-              if (prev.messages.find((m: any) => m.id === msg.id)) return prev;
+              existed = prev.messages.some((m: any) => m.id === msg.id);
+              if (existed) {
+                return {
+                  messages: prev.messages.map((m: any) =>
+                    m.id === msg.id ? msg : m
+                  )
+                };
+              }
               return { messages: [...prev.messages, msg] };
             }
           );
@@ -35,10 +41,13 @@ export const useGlobalEvents = (enabled: boolean) => {
               const idx = threads.findIndex((t: any) => t.id === msg.threadId);
               if (idx >= 0) {
                 const t = threads[idx];
+                const isCreate = typeLC === "messagecreate";
                 threads[idx] = {
                   ...t,
                   latestMessage: msg,
-                  messageCount: (t.messageCount ?? 0) + 1
+                  messageCount: isCreate
+                    ? (t.messageCount ?? 0) + 1
+                    : t.messageCount
                 };
                 return { threads: { ...prev.threads, threads } };
               }
@@ -46,10 +55,7 @@ export const useGlobalEvents = (enabled: boolean) => {
             }
           );
         } catch {}
-        // typing indicator stop
-        try {
-          useTypingStore.getState().stopTyping(msg.threadId, msg.author.id);
-        } catch {}
+        // no typing indicator
       } else if (evt.__typename === "MessageDeleteEvent") {
         const { messageId, threadId } = evt;
         try {
@@ -76,42 +82,6 @@ export const useGlobalEvents = (enabled: boolean) => {
                   ...t,
                   messageCount: Math.max(0, (t.messageCount ?? 0) - 1)
                 };
-                return { threads: { ...prev.threads, threads } };
-              }
-              return prev;
-            }
-          );
-        } catch {}
-      } else if (
-        evt.__typename === "MessageEvent" &&
-        (evt as any).type === "messageUpdate"
-      ) {
-        const msg = (evt as any).message;
-        try {
-          client.cache.updateQuery(
-            { query: GET_MESSAGES, variables: { threadId: msg.threadId } },
-            (prev: any) => {
-              if (!prev?.messages) return prev;
-              return {
-                messages: prev.messages.map((m: any) =>
-                  m.id === msg.id ? msg : m
-                )
-              };
-            }
-          );
-        } catch {}
-        try {
-          client.cache.updateQuery(
-            { query: GET_THREADS, variables: { cursor: null } },
-            (prev: any) => {
-              if (!prev?.threads?.threads) return prev;
-              const threads = prev.threads.threads.slice();
-              const idx = threads.findIndex(
-                (t: any) => t.latestMessage?.id === msg.id
-              );
-              if (idx >= 0) {
-                const t = threads[idx];
-                threads[idx] = { ...t, latestMessage: msg };
                 return { threads: { ...prev.threads, threads } };
               }
               return prev;
@@ -154,10 +124,7 @@ export const useGlobalEvents = (enabled: boolean) => {
             }
           );
         } catch {}
-      } else if (evt.__typename === "TypingEvent") {
-        const { threadId, user, expiresInMs } = evt.typing;
-        useTypingStore.getState().startTyping(threadId, user, expiresInMs);
-      }
+      } 
     },
     skip: !enabled
   });

@@ -22,7 +22,6 @@ app.use(cors);
 app.use(infoLogger);
 app.use(rateLimit);
 
-// GraphQL endpoint
 const yoga = createYoga<{ user: Author | null }>({
   context: async ({ request }) => ({
     user: await getSessionUserFromRequest(request)
@@ -46,7 +45,6 @@ const server = serve({ fetch: app.fetch, port: env.PORT }, (info) => {
   console.info(`Server running on port ${info.port}`);
 });
 
-// Attach GraphQL WebSocket server (graphql-ws) at the same /graphql path
 const wsServer = new WebSocketServer({
   path: "/graphql",
   server: server as any

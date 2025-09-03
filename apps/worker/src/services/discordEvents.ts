@@ -141,18 +141,24 @@ const onDiscordTypingStart = async (typing: Typing) => {
     threadParentIdCache.set(threadId, parentId);
     if (!isAllowedParentId(parentId)) return;
 
-    const user = typing.user;
-    eventBus.emit("event", {
-      type: DiscordEvent.TypingStart,
-      typing: {
-        expiresInMs: 5000,
-        threadId,
-        user: {
-          id: user.id,
-          username: user.username ?? "Unknown"
-        }
+  const user = typing.user as any;
+  // Derive avatar URL from Discord.js User object if available
+  const avatarUrl: string | undefined =
+    (typeof user.displayAvatarURL === "function" && user.displayAvatarURL()) ||
+    (typeof user.avatarURL === "function" && user.avatarURL()) ||
+    undefined;
+  eventBus.emit("event", {
+    type: DiscordEvent.TypingStart,
+    typing: {
+      expiresInMs: 5000,
+      threadId,
+      user: {
+        id: user.id,
+        username: user.username ?? "Unknown",
+        avatarUrl
       }
-    } satisfies AppEvent);
+    }
+  } satisfies AppEvent);
   } catch {}
 };
 
