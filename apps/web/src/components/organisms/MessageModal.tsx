@@ -192,7 +192,6 @@ export const MessageModal = () => {
                   </div>
                 ))}
               </Virtualizer>
-              {}
               {isLoading ? (
                 <div className="flex items-center justify-center py-8 text-gray-600">
                   <Spinner className="mr-2" /> Loading messages...
