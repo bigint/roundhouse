@@ -1,0 +1,19 @@
+{
+  "$schema": "https://railway.com/railway.schema.json",
+  "build": {
+    "buildCommand": "pnpm --filter @roundhouse/worker build",
+    "builder": "RAILPACK"
+  },
+  "deploy": {
+    "limitOverride": {
+      "containers": {
+        "cpu": 5,
+        "memoryBytes": 5000000000
+      }
+    },
+    "restartPolicyType": "ALWAYS",
+    "runtime": "V2",
+    "sleepApplication": false,
+    "startCommand": "pnpm --filter @roundhouse/worker start"
+  }
+}

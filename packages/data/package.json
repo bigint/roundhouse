@@ -1,0 +1,16 @@
+{
+  "name": "@roundhouse/data",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0",
+  "type": "module",
+  "scripts": {
+    "build": "echo 'Not required'",
+    "typecheck": "tsc --pretty"
+  },
+  "devDependencies": {
+    "@roundhouse/config": "workspace:*",
+    "@types/node": "^24.3.0",
+    "typescript": "^5.9.2"
+  }
+}

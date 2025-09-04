@@ -1,0 +1,29 @@
+{
+  "name": "@roundhouse/worker",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0",
+  "scripts": {
+    "build": "echo 'Not required'",
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx watch src/index.ts",
+    "backfill": "tsx src/scripts/backfillThreads.ts",
+    "seed": "tsx src/scripts/seedDemo.ts",
+    "typecheck": "tsc --pretty"
+  },
+  "dependencies": {
+    "@discordjs/rest": "^2.6.0",
+    "@roundhouse/data": "workspace:*",
+    "@roundhouse/db": "workspace:*",
+    "@roundhouse/redis": "workspace:*",
+    "discord.js": "^14.22.1",
+    "dotenv": "^17.2.1",
+    "tsx": "^4.20.5",
+    "zod": "4.1.5"
+  },
+  "devDependencies": {
+    "@roundhouse/config": "workspace:*",
+    "@types/node": "^24.3.0",
+    "typescript": "^5.9.2"
+  }
+}

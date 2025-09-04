@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "module": "ESNext",
+    "noEmit": true
+  },
+  "extends": "@roundhouse/config/base.tsconfig.json",
+  "include": ["src", "**/*.ts"]
+}

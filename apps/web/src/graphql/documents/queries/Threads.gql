@@ -1,0 +1,8 @@
+query Threads($cursor: String) {
+  threads(cursor: $cursor) {
+    items {
+      ...ThreadFields
+    }
+    cursor
+  }
+}
