@@ -9,10 +9,8 @@ import { env } from "@/env";
 import { schema } from "./graphql/schema";
 import cors from "./middlewares/cors";
 import infoLogger from "./middlewares/infoLogger";
-import rateLimit from "./middlewares/rateLimit";
 import authRouter from "./routes/auth";
 import ping from "./routes/ping";
-import threadsRouter from "./routes/threads";
 import { getSessionUserFromRequest } from "./services/auth";
 import { Status } from "./utils/constants";
 
@@ -20,7 +18,6 @@ const app = new Hono();
 
 app.use(cors);
 app.use(infoLogger);
-app.use(rateLimit);
 
 const yoga = createYoga<{ user: Author | null }>({
   context: async ({ request }) => ({
@@ -32,7 +29,6 @@ const yoga = createYoga<{ user: Author | null }>({
 
 app.get("/ping", ping);
 app.all("/graphql", async (c) => yoga.fetch(c.req.raw));
-app.route("/threads", threadsRouter);
 app.route("/auth", authRouter);
 
 app.notFound((ctx) =>

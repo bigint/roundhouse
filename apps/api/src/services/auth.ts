@@ -1,6 +1,6 @@
 import type { Author } from "@roundhouse/data/discord";
 import type { Context } from "hono";
-import { deleteCookie, getCookie, setCookie } from "hono/cookie";
+import { setCookie } from "hono/cookie";
 import { sign, verify } from "hono/jwt";
 import { env } from "@/env";
 
@@ -30,26 +30,6 @@ export const createSession = async (ctx: Context, user: Author) => {
   setCookie(ctx, COOKIE_NAME, jwt, cookieOptions());
 };
 
-export const destroySession = (ctx: Context) => {
-  deleteCookie(ctx, COOKIE_NAME, { path: "/" });
-};
-
-export const getSessionUser = async (ctx: Context): Promise<Author | null> => {
-  try {
-    const token = getCookie(ctx, COOKIE_NAME);
-    if (!token) return null;
-    const payload = (await verify(token, env.AUTH_SECRET)) as JwtPayload;
-    if (!payload?.sub) return null;
-    return {
-      avatarUrl: payload.avatarUrl,
-      id: payload.sub,
-      username: payload.username
-    };
-  } catch {
-    return null;
-  }
-};
-
 export const getSessionUserFromRequest = async (
   req: Request
 ): Promise<Author | null> => {
@@ -72,10 +52,4 @@ export const getSessionUserFromRequest = async (
   } catch {
     return null;
   }
-};
-
-export const requireAuth = async (ctx: Context) => {
-  const user = await getSessionUser(ctx);
-  if (!user) return ctx.json({ error: "Unauthorized" }, 401);
-  return null;
 };
