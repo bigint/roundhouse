@@ -106,6 +106,11 @@ export type QueryThreadsArgs = {
 export type Subscription = {
   __typename?: "Subscription";
   appEvent?: Maybe<AppEvent>;
+  summarizeThread?: Maybe<Scalars["String"]["output"]>;
+};
+
+export type SubscriptionSummarizeThreadArgs = {
+  threadId: Scalars["ID"]["input"];
 };
 
 export type Thread = {
@@ -239,6 +244,15 @@ export type AppEventSubscription = {
         threadId?: string | null;
       }
     | null;
+};
+
+export type ThreadSummarySubscriptionVariables = Exact<{
+  threadId: Scalars["ID"]["input"];
+}>;
+
+export type ThreadSummarySubscription = {
+  __typename?: "Subscription";
+  summarizeThread?: string | null;
 };
 
 export const AuthorFieldsFragmentDoc = {
@@ -994,4 +1008,49 @@ export const AppEventDocument = {
 } as unknown as DocumentNode<
   AppEventSubscription,
   AppEventSubscriptionVariables
+>;
+export const ThreadSummaryDocument = {
+  definitions: [
+    {
+      kind: "OperationDefinition",
+      name: { kind: "Name", value: "ThreadSummary" },
+      operation: "subscription",
+      selectionSet: {
+        kind: "SelectionSet",
+        selections: [
+          {
+            arguments: [
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "threadId" },
+                value: {
+                  kind: "Variable",
+                  name: { kind: "Name", value: "threadId" }
+                }
+              }
+            ],
+            kind: "Field",
+            name: { kind: "Name", value: "summarizeThread" }
+          }
+        ]
+      },
+      variableDefinitions: [
+        {
+          kind: "VariableDefinition",
+          type: {
+            kind: "NonNullType",
+            type: { kind: "NamedType", name: { kind: "Name", value: "ID" } }
+          },
+          variable: {
+            kind: "Variable",
+            name: { kind: "Name", value: "threadId" }
+          }
+        }
+      ]
+    }
+  ],
+  kind: "Document"
+} as unknown as DocumentNode<
+  ThreadSummarySubscription,
+  ThreadSummarySubscriptionVariables
 >;

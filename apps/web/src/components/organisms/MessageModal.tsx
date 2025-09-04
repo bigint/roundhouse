@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from "@apollo/client/react";
+import { useApolloClient, useMutation, useQuery } from "@apollo/client/react";
 import {
   ChatBubbleLeftRightIcon,
   ClockIcon,
@@ -14,10 +14,10 @@ import { Spinner } from "@/components/atoms/Spinner";
 import { MessageForm } from "@/components/molecules/MessageForm";
 import { MessageItem } from "@/components/molecules/MessageItem";
 import { useThreadUIStore } from "@/components/stores/thread";
-import { API_URL } from "@/config";
 import {
   DeleteMessageDocument,
   MessagesDocument,
+  ThreadSummaryDocument,
   ThreadsDocument
 } from "@/graphql/generated/graphql";
 import { DATE_TIME_FORMAT, formatDate } from "@/utils/date";
@@ -27,40 +27,32 @@ export const MessageModal = () => {
   const onClose = useThreadUIStore((s) => s.closeModal);
   const open = Boolean(activeThreadId);
   const setDraft = useThreadUIStore((s) => s.setDraft);
-  const summarizeAbort = useRef<AbortController | null>(null);
+  const client = useApolloClient();
   const [isSummarizing, setIsSummarizing] = useState(false);
+  const summaryAccRef = useRef<string>("");
+  const summarySubRef = useRef<{ unsubscribe: () => void } | null>(null);
 
-  const startSummarize = async () => {
+  const startSummarize = () => {
     if (!activeThreadId || isSummarizing) return;
+    summarySubRef.current?.unsubscribe();
+    summaryAccRef.current = "";
+    setDraft("");
     setIsSummarizing(true);
-    try {
-      summarizeAbort.current?.abort();
-      const controller = new AbortController();
-      summarizeAbort.current = controller;
-
-      const res = await fetch(
-        `${API_URL}/threads/${activeThreadId}/summarize`,
-        { credentials: "include", method: "POST", signal: controller.signal }
-      );
-      if (!res.ok || !res.body) return;
-
-      const reader = res.body.getReader();
-      const decoder = new TextDecoder();
-      let acc = "";
-      setDraft("");
-      while (true) {
-        const { value, done } = await reader.read();
-        if (done) break;
-        if (value) {
-          acc += decoder.decode(value, { stream: true });
-          setDraft(acc);
-        }
+    const observable = client.subscribe({
+      query: ThreadSummaryDocument,
+      variables: { threadId: activeThreadId as string }
+    });
+    const sub = observable.subscribe({
+      complete: () => setIsSummarizing(false),
+      error: () => setIsSummarizing(false),
+      next: (result) => {
+        const chunk = result.data?.summarizeThread ?? "";
+        if (!chunk) return;
+        summaryAccRef.current += chunk;
+        setDraft(summaryAccRef.current);
       }
-      acc += decoder.decode();
-      setDraft(acc);
-    } finally {
-      setIsSummarizing(false);
-    }
+    });
+    summarySubRef.current = sub;
   };
 
   const { loading: isLoading, data } = useQuery(MessagesDocument, {
@@ -70,7 +62,6 @@ export const MessageModal = () => {
   });
 
   const { data: threadsData } = useQuery(ThreadsDocument, {
-    skip: false,
     variables: { cursor: null }
   });
 
@@ -98,9 +89,10 @@ export const MessageModal = () => {
 
   useEffect(() => {
     if (!open) {
-      summarizeAbort.current?.abort();
+      summarySubRef.current?.unsubscribe();
+      setIsSummarizing(false);
     }
-  }, [open]);
+  }, [open, setIsSummarizing]);
 
   return (
     <Dialog.Root
