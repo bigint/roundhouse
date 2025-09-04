@@ -6,8 +6,7 @@ import {
   TrashIcon
 } from "@heroicons/react/24/outline";
 import * as Dialog from "@radix-ui/react-dialog";
-import { useMutation as useRQMutation } from "@tanstack/react-query";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { VirtualizerHandle } from "virtua";
 import { Virtualizer } from "virtua";
 import { Button } from "@/components/atoms/Button";
@@ -29,10 +28,12 @@ export const MessageModal = () => {
   const open = Boolean(activeThreadId);
   const setDraft = useThreadUIStore((s) => s.setDraft);
   const summarizeAbort = useRef<AbortController | null>(null);
+  const [isSummarizing, setIsSummarizing] = useState(false);
 
-  const summarizeMutation = useRQMutation({
-    mutationFn: async () => {
-      if (!activeThreadId) throw new Error("No active thread");
+  const startSummarize = async () => {
+    if (!activeThreadId || isSummarizing) return;
+    setIsSummarizing(true);
+    try {
       summarizeAbort.current?.abort();
       const controller = new AbortController();
       summarizeAbort.current = controller;
@@ -41,9 +42,7 @@ export const MessageModal = () => {
         `${API_URL}/threads/${activeThreadId}/summarize`,
         { credentials: "include", method: "POST", signal: controller.signal }
       );
-      if (!res.ok || !res.body) {
-        throw new Error("Failed to start summary stream");
-      }
+      if (!res.ok || !res.body) return;
 
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
@@ -59,9 +58,10 @@ export const MessageModal = () => {
       }
       acc += decoder.decode();
       setDraft(acc);
-      return { success: true } as const;
+    } finally {
+      setIsSummarizing(false);
     }
-  });
+  };
 
   const { loading: isLoading, data } = useQuery(MessagesDocument, {
     fetchPolicy: "cache-and-network",
@@ -155,11 +155,11 @@ export const MessageModal = () => {
               <div className="flex items-center gap-5">
                 <button
                   aria-label="Summarize thread"
-                  disabled={summarizeMutation.isPending}
-                  onClick={() => summarizeMutation.mutate()}
+                  disabled={isSummarizing}
+                  onClick={startSummarize}
                   type="button"
                 >
-                  {summarizeMutation.isPending ? (
+                  {isSummarizing ? (
                     "Summarizing..."
                   ) : (
                     <SparklesIcon aria-hidden className="size-4" />
