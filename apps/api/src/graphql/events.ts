@@ -4,51 +4,55 @@ import type { AppEvent } from "@roundhouse/data/events";
 import { builder } from "./builder";
 import { DiscordEventEnum, MessageRef, ThreadRef } from "./types";
 
-const AppEventThreadCreateRef = builder.objectRef<{
-  type: DiscordEvent;
-  thread: Thread;
-}>("ThreadCreateEvent");
-AppEventThreadCreateRef.implement({
-  fields: (t) => ({
-    thread: t.field({ resolve: (r) => r.thread, type: ThreadRef }),
-    type: t.field({ resolve: (r) => r.type, type: DiscordEventEnum })
-  })
-});
+const AppEventThreadCreateRef = builder
+  .objectRef<{
+    type: DiscordEvent;
+    thread: Thread;
+  }>("ThreadCreateEvent")
+  .implement({
+    fields: (t) => ({
+      thread: t.field({ resolve: (r) => r.thread, type: ThreadRef }),
+      type: t.field({ resolve: (r) => r.type, type: DiscordEventEnum })
+    })
+  });
 
-const AppEventThreadDeleteRef = builder.objectRef<{
-  type: DiscordEvent;
-  threadId: string;
-}>("ThreadDeleteEvent");
-AppEventThreadDeleteRef.implement({
-  fields: (t) => ({
-    threadId: t.exposeID("threadId"),
-    type: t.field({ resolve: (r) => r.type, type: DiscordEventEnum })
-  })
-});
+const AppEventThreadDeleteRef = builder
+  .objectRef<{
+    type: DiscordEvent;
+    threadId: string;
+  }>("ThreadDeleteEvent")
+  .implement({
+    fields: (t) => ({
+      threadId: t.exposeID("threadId"),
+      type: t.field({ resolve: (r) => r.type, type: DiscordEventEnum })
+    })
+  });
 
-const AppEventMessageRef = builder.objectRef<{
-  type: DiscordEvent;
-  message: Message;
-}>("MessageEvent");
-AppEventMessageRef.implement({
-  fields: (t) => ({
-    message: t.field({ resolve: (r) => r.message, type: MessageRef }),
-    type: t.field({ resolve: (r) => r.type, type: DiscordEventEnum })
-  })
-});
+const AppEventMessageRef = builder
+  .objectRef<{
+    type: DiscordEvent;
+    message: Message;
+  }>("MessageEvent")
+  .implement({
+    fields: (t) => ({
+      message: t.field({ resolve: (r) => r.message, type: MessageRef }),
+      type: t.field({ resolve: (r) => r.type, type: DiscordEventEnum })
+    })
+  });
 
-const AppEventMessageDeleteRef = builder.objectRef<{
-  type: DiscordEvent;
-  messageId: string;
-  threadId: string;
-}>("MessageDeleteEvent");
-AppEventMessageDeleteRef.implement({
-  fields: (t) => ({
-    messageId: t.exposeID("messageId"),
-    threadId: t.exposeID("threadId"),
-    type: t.field({ resolve: (r) => r.type, type: DiscordEventEnum })
-  })
-});
+const AppEventMessageDeleteRef = builder
+  .objectRef<{
+    type: DiscordEvent;
+    messageId: string;
+    threadId: string;
+  }>("MessageDeleteEvent")
+  .implement({
+    fields: (t) => ({
+      messageId: t.exposeID("messageId"),
+      threadId: t.exposeID("threadId"),
+      type: t.field({ resolve: (r) => r.type, type: DiscordEventEnum })
+    })
+  });
 
 export const AppEventUnion = builder.unionType("AppEvent", {
   resolveType: (value: AppEvent | unknown) => {
