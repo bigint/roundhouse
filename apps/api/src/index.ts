@@ -45,7 +45,7 @@ const server = serve({ fetch: app.fetch, port: env.PORT }, (info) => {
 
 const wsServer = new WebSocketServer({
   path: "/graphql",
-  server: server as unknown as HttpServer
+  server: server as HttpServer
 });
 
 useServer(
