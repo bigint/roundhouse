@@ -53,8 +53,6 @@ useServer(
             ? ctx.extra.request.headers.cookie.join("; ")
             : ctx.extra.request.headers?.cookie || ""
         )
-      } as {
-        user: Author | null;
       };
     },
     schema
