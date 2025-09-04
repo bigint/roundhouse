@@ -8,6 +8,7 @@ import { GraphQLWsLink } from "@apollo/client/link/subscriptions";
 import { getMainDefinition } from "@apollo/client/utilities";
 import { createClient as createWSClient } from "graphql-ws";
 import { API_URL } from "@/config";
+import possibleTypes from "@/graphql/generated/possible-types";
 
 const httpLink = new HttpLink({
   credentials: "include",
@@ -30,6 +31,6 @@ const splitLink = split(
 );
 
 export const apolloClient = new ApolloClient({
-  cache: new InMemoryCache(),
+  cache: new InMemoryCache({ possibleTypes: possibleTypes.possibleTypes }),
   link: splitLink
 });

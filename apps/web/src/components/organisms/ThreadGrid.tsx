@@ -1,15 +1,15 @@
-import type { Thread } from "@roundhouse/data/discord";
 import { useState } from "react";
 import { ThreadCard } from "@/components/organisms/ThreadCard";
+import type { ThreadFieldsFragment } from "@/graphql/generated/graphql";
 
 type ThreadGridProps = {
-  threads: Thread[];
+  threads: ThreadFieldsFragment[];
 };
 
 export const ThreadGrid = ({ threads }: ThreadGridProps) => {
   const [query, setQuery] = useState("");
   const filteredThreads = threads.filter((t) =>
-    t.title.toLowerCase().includes(query.toLowerCase())
+    (t.title ?? "").toLowerCase().includes(query.toLowerCase())
   );
 
   return (

@@ -1,25 +1,15 @@
 import { useSubscription } from "@apollo/client/react";
-import type {
-  Message as AppMessage,
-  Thread as AppThread
-} from "@roundhouse/data/discord";
 import { useEffect } from "react";
-import { APP_EVENT, GET_MESSAGES, GET_THREADS } from "@/graphql/queries";
+import {
+  AppEventDocument,
+  type AppEventSubscription,
+  MessagesDocument,
+  ThreadsDocument
+} from "@/graphql/generated/graphql";
 import { useEventsStore } from "@/store/eventsStore";
 
-type GqlAppEvent =
-  | { __typename: "ThreadCreateEvent"; type: string; thread: AppThread }
-  | { __typename: "ThreadDeleteEvent"; type: string; threadId: string }
-  | { __typename: "MessageEvent"; type: string; message: AppMessage }
-  | {
-      __typename: "MessageDeleteEvent";
-      type: string;
-      messageId: string;
-      threadId: string;
-    };
-
 export const useGlobalEvents = (enabled: boolean) => {
-  const sub = useSubscription<{ appEvent: GqlAppEvent }>(APP_EVENT, {
+  const sub = useSubscription<AppEventSubscription>(AppEventDocument, {
     onData: ({ data, client }) => {
       const evt = data.data?.appEvent;
       if (!evt) return;
@@ -27,11 +17,14 @@ export const useGlobalEvents = (enabled: boolean) => {
       const typeLC = eventType.toLowerCase();
       if (evt.__typename === "MessageEvent") {
         const msg = evt.message;
-
+        if (!msg) return;
         try {
           let existed = false;
           client.cache.updateQuery(
-            { query: GET_MESSAGES, variables: { threadId: msg.threadId } },
+            {
+              query: MessagesDocument,
+              variables: { threadId: msg.threadId ?? "" }
+            },
             (prev: any) => {
               if (!prev?.messages) return prev;
               existed = prev.messages.some((m: any) => m.id === msg.id);
@@ -49,7 +42,7 @@ export const useGlobalEvents = (enabled: boolean) => {
 
         try {
           client.cache.updateQuery(
-            { query: GET_THREADS, variables: { cursor: null } },
+            { query: ThreadsDocument, variables: { cursor: null } },
             (prev: any) => {
               if (!prev?.threads?.threads) return prev;
               const threads = prev.threads.threads.slice();
@@ -74,7 +67,10 @@ export const useGlobalEvents = (enabled: boolean) => {
         const { messageId, threadId } = evt;
         try {
           client.cache.updateQuery(
-            { query: GET_MESSAGES, variables: { threadId } },
+            {
+              query: MessagesDocument,
+              variables: { threadId: threadId ?? "" }
+            },
             (prev: any) => {
               if (!prev?.messages) return prev;
               return {
@@ -85,7 +81,7 @@ export const useGlobalEvents = (enabled: boolean) => {
         } catch {}
         try {
           client.cache.updateQuery(
-            { query: GET_THREADS, variables: { cursor: null } },
+            { query: ThreadsDocument, variables: { cursor: null } },
             (prev: any) => {
               if (!prev?.threads?.threads) return prev;
               const threads = prev.threads.threads.slice();
@@ -106,9 +102,10 @@ export const useGlobalEvents = (enabled: boolean) => {
         const thread = evt.thread;
         try {
           client.cache.updateQuery(
-            { query: GET_THREADS, variables: { cursor: null } },
+            { query: ThreadsDocument, variables: { cursor: null } },
             (prev: any) => {
               if (!prev?.threads?.threads) return prev;
+              if (!thread) return prev;
               if (prev.threads.threads.find((t: any) => t.id === thread.id))
                 return prev;
               return {
@@ -124,7 +121,7 @@ export const useGlobalEvents = (enabled: boolean) => {
         const { threadId } = evt;
         try {
           client.cache.updateQuery(
-            { query: GET_THREADS, variables: { cursor: null } },
+            { query: ThreadsDocument, variables: { cursor: null } },
             (prev: any) => {
               if (!prev?.threads?.threads) return prev;
               return {

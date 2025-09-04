@@ -6,7 +6,6 @@ import {
   TrashIcon
 } from "@heroicons/react/24/outline";
 import * as Dialog from "@radix-ui/react-dialog";
-import type { ThreadsResponse } from "@roundhouse/data/discord";
 import { useMutation as useRQMutation } from "@tanstack/react-query";
 import { useEffect, useRef } from "react";
 import type { VirtualizerHandle } from "virtua";
@@ -17,7 +16,15 @@ import { MessageForm } from "@/components/molecules/MessageForm";
 import { MessageItem } from "@/components/molecules/MessageItem";
 import { useThreadUIStore } from "@/components/stores/thread";
 import { API_URL } from "@/config";
-import { DELETE_MESSAGE, GET_MESSAGES, GET_THREADS } from "@/graphql/queries";
+import {
+  DeleteMessageDocument,
+  MessagesDocument,
+  type MessagesQuery,
+  type MessagesQueryVariables,
+  ThreadsDocument,
+  type ThreadsQuery,
+  type ThreadsQueryVariables
+} from "@/graphql/generated/graphql";
 import { DATE_TIME_FORMAT, formatDate } from "@/utils/date";
 
 export const MessageModal = () => {
@@ -60,24 +67,26 @@ export const MessageModal = () => {
     }
   });
 
-  const { loading: isLoading, data } = useQuery<{ messages: any[] }>(
-    GET_MESSAGES,
-    {
-      fetchPolicy: "cache-and-network",
-      skip: !activeThreadId,
-      variables: { threadId: activeThreadId as string }
-    }
-  );
-  const { data: threadsData } = useQuery<{ threads: ThreadsResponse }>(
-    GET_THREADS,
+  const { loading: isLoading, data } = useQuery<
+    MessagesQuery,
+    MessagesQueryVariables
+  >(MessagesDocument, {
+    fetchPolicy: "cache-and-network",
+    skip: !activeThreadId,
+    variables: { threadId: activeThreadId as string }
+  });
+
+  const { data: threadsData } = useQuery<ThreadsQuery, ThreadsQueryVariables>(
+    ThreadsDocument,
     {
       skip: false,
       variables: { cursor: null }
     }
   );
+
   const threads = threadsData?.threads?.threads;
   const thread = activeThreadId
-    ? threads?.find((t) => t.id === activeThreadId) || null
+    ? threads?.find((t: any) => t.id === activeThreadId) || null
     : null;
   const messages = data?.messages || [];
   const bodyRef = useRef<HTMLDivElement | null>(null);
@@ -85,8 +94,9 @@ export const MessageModal = () => {
   const latestMessage =
     messages.length > 0 ? messages[messages.length - 1] : null;
 
-  const [deleteMessageMutation, deleteMessageState] =
-    useMutation(DELETE_MESSAGE);
+  const [deleteMessageMutation, deleteMessageState] = useMutation(
+    DeleteMessageDocument
+  );
 
   useEffect(() => {
     if (!open) return;
@@ -123,18 +133,21 @@ export const MessageModal = () => {
                     className="inline-flex items-center gap-1 rounded-full border border-gray-200 bg-white/70 px-2 py-1"
                     title={
                       latestMessage
-                        ? `Updated ${formatDate(latestMessage.createdAt, DATE_TIME_FORMAT)}`
+                        ? `Updated ${formatDate(latestMessage.createdAt ?? "", DATE_TIME_FORMAT)}`
                         : thread
-                          ? `Created ${formatDate(thread.createdAt, DATE_TIME_FORMAT)}`
+                          ? `Created ${formatDate(thread.createdAt ?? "", DATE_TIME_FORMAT)}`
                           : undefined
                     }
                   >
                     <ClockIcon aria-hidden className="size-3.5" />
                     <time className="tabular-nums">
                       {latestMessage
-                        ? formatDate(latestMessage.createdAt, DATE_TIME_FORMAT)
+                        ? formatDate(
+                            latestMessage.createdAt ?? "",
+                            DATE_TIME_FORMAT
+                          )
                         : thread
-                          ? formatDate(thread.createdAt, DATE_TIME_FORMAT)
+                          ? formatDate(thread.createdAt ?? "", DATE_TIME_FORMAT)
                           : ""}
                     </time>
                   </span>
@@ -183,7 +196,7 @@ export const MessageModal = () => {
                             deleteMessageMutation({
                               variables: {
                                 messageId: m.id,
-                                threadId: activeThreadId
+                                threadId: activeThreadId as string
                               }
                             })
                           }

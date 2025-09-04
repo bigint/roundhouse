@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import { z } from "zod";
 import { Button } from "@/components/atoms/Button";
 import { useThreadUIStore } from "@/components/stores/thread";
-import { SEND_MESSAGE } from "@/graphql/queries";
+import { SendMessageDocument } from "@/graphql/generated/graphql";
 
 const messageInputSchema = z.object({
   content: z.string().trim().min(1, "Message cannot be empty")
@@ -26,7 +26,7 @@ export const MessageForm = () => {
     resizeTextarea();
   }, [draft]);
 
-  const [sendMutation, sendState] = useMutation(SEND_MESSAGE, {
+  const [sendMutation, sendState] = useMutation(SendMessageDocument, {
     onCompleted: () => setDraft("")
   });
 
@@ -38,7 +38,10 @@ export const MessageForm = () => {
         const parsed = messageInputSchema.safeParse({ content: draft });
         if (!parsed.success) return;
         sendMutation({
-          variables: { content: parsed.data.content, threadId: activeThreadId }
+          variables: {
+            content: parsed.data.content,
+            threadId: activeThreadId as string
+          }
         });
       }}
     >

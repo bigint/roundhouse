@@ -1,14 +1,14 @@
-import type { Author } from "@roundhouse/data/discord";
+import type { AuthorFieldsFragment } from "@/graphql/generated/graphql";
 
 type AvatarProps = {
-  author: Author;
+  author: AuthorFieldsFragment | null | undefined;
 };
 
 export const Avatar = ({ author }: AvatarProps) => (
   <img
-    alt={author?.username}
+    alt={author?.username ?? ""}
     className="h-7 w-7 rounded-full bg-gray-200"
     referrerPolicy="no-referrer"
-    src={author?.avatarUrl}
+    src={author?.avatarUrl ?? undefined}
   />
 );

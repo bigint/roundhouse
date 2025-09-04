@@ -1,0 +1,10 @@
+fragment MessageFields on Message {
+  id
+  threadId
+  content
+  createdAt
+  isBot
+  author {
+    ...AuthorFields
+  }
+}

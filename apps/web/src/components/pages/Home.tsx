@@ -1,5 +1,4 @@
 import { useQuery } from "@apollo/client/react";
-import type { ThreadsResponse } from "@roundhouse/data/discord";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/atoms/Button";
 import { LoginPrompt } from "@/components/molecules/LoginPrompt";
@@ -7,7 +6,11 @@ import { AppHeader } from "@/components/organisms/AppHeader";
 import { MessageModal } from "@/components/organisms/MessageModal";
 import { ThreadGrid } from "@/components/organisms/ThreadGrid";
 import { ThreadsSummary } from "@/components/organisms/ThreadsSummary";
-import { GET_THREADS } from "@/graphql/queries";
+import {
+  ThreadsDocument,
+  type ThreadsQuery,
+  type ThreadsQueryVariables
+} from "@/graphql/generated/graphql";
 import { useAuth } from "@/hooks/useAuth";
 import { useGlobalEvents } from "@/hooks/useGlobalEvents";
 
@@ -18,14 +21,17 @@ const Home = () => {
   const [loadMoreError, setLoadMoreError] = useState<string | null>(null);
   const paginationRef = useRef<HTMLDivElement | null>(null);
 
-  const threadsQuery = useQuery<{ threads: ThreadsResponse }>(GET_THREADS, {
-    fetchPolicy: "cache-and-network",
-    skip: !user,
-    variables: { cursor: null as string | null }
-  });
+  const threadsQuery = useQuery<ThreadsQuery, ThreadsQueryVariables>(
+    ThreadsDocument,
+    {
+      fetchPolicy: "cache-and-network",
+      skip: !user,
+      variables: { cursor: null }
+    }
+  );
 
   const loadMore = async () => {
-    const nextCursor = threadsQuery.data?.threads.nextCursor ?? null;
+    const nextCursor = threadsQuery.data?.threads?.nextCursor ?? null;
     if (!nextCursor) return;
 
     setLoadingMore(true);
@@ -45,7 +51,7 @@ const Home = () => {
               nextCursor: fetchMoreResult.threads.nextCursor,
               threads: [...prevThreads, ...newThreads]
             }
-          } as { threads: ThreadsResponse & { __typename?: string } };
+          } as any;
         },
         variables: { cursor: nextCursor }
       });
@@ -63,7 +69,7 @@ const Home = () => {
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
-        const nextCursor = threadsQuery.data?.threads.nextCursor ?? null;
+        const nextCursor = threadsQuery.data?.threads?.nextCursor ?? null;
 
         if (entry.isIntersecting && nextCursor && !loadingMore) {
           void loadMore();
@@ -74,7 +80,7 @@ const Home = () => {
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [threadsQuery.data?.threads.nextCursor, loadingMore, loadMore]);
+  }, [threadsQuery.data?.threads?.nextCursor, loadingMore, loadMore]);
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -97,10 +103,10 @@ const Home = () => {
         ) : (
           <>
             <ThreadsSummary
-              threadCount={threadsQuery.data?.threads.threads?.length ?? 0}
+              threadCount={threadsQuery.data?.threads?.threads?.length ?? 0}
             />
 
-            <ThreadGrid threads={threadsQuery.data?.threads.threads ?? []} />
+            <ThreadGrid threads={threadsQuery.data?.threads?.threads ?? []} />
             <div className="mx-auto max-w-5xl px-6 pb-8">
               {loadMoreError ? (
                 <div className="mb-3 rounded-md border border-red-300 bg-red-50 p-3 text-red-700">
