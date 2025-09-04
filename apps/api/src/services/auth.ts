@@ -31,10 +31,9 @@ export const createSession = async (ctx: Context, user: Author) => {
 };
 
 export const getSessionUserFromRequest = async (
-  req: Request
+  cookie: string
 ): Promise<Author | null> => {
   try {
-    const cookie = req.headers.get("cookie") || req.headers.get("Cookie");
     if (!cookie) return null;
     const token = cookie
       .split(";")

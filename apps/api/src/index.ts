@@ -21,7 +21,7 @@ app.use(infoLogger);
 
 const yoga = createYoga<{ user: Author | null }>({
   context: async ({ request }) => ({
-    user: await getSessionUserFromRequest(request)
+    user: await getSessionUserFromRequest(request.headers.get("cookie") || "")
   }),
   graphiql: process.env.NODE_ENV !== "production",
   schema
@@ -46,15 +46,16 @@ const wsServer = new WebSocketServer({
 
 useServer(
   {
-    context: async (ctx: any) => {
-      const cookieHeader = Array.isArray(ctx.extra.request.headers?.cookie)
-        ? ctx.extra.request.headers.cookie.join("; ")
-        : ctx.extra.request.headers?.cookie || "";
-      const req = new Request("http://ws-context.local", {
-        headers: cookieHeader ? { cookie: cookieHeader } : undefined
-      });
-      const user = await getSessionUserFromRequest(req);
-      return { user } as { user: Author | null };
+    context: async (ctx) => {
+      return {
+        user: await getSessionUserFromRequest(
+          Array.isArray(ctx.extra.request.headers?.cookie)
+            ? ctx.extra.request.headers.cookie.join("; ")
+            : ctx.extra.request.headers?.cookie || ""
+        )
+      } as {
+        user: Author | null;
+      };
     },
     schema
   },
