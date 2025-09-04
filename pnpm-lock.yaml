@@ -32,9 +32,6 @@ importers:
       '@pothos/core':
         specifier: ^4.9.0
         version: 4.9.0(graphql@16.11.0)
-      '@pothos/plugin-smart-subscriptions':
-        specifier: ^4.1.4
-        version: 4.1.4(@pothos/core@4.9.0(graphql@16.11.0))(graphql@16.11.0)
       '@roundhouse/data':
         specifier: workspace:*
         version: link:../../packages/data
@@ -997,12 +994,6 @@ packages:
   '@pothos/core@4.9.0':
     resolution: {integrity: sha512-gGRFqfi4/j8qYw5BvymAg/Iulw8CySyCaHDBnNN7KXzM+b5SwVGd02k5eC2bUV4XfP950voHk5dqBbF1g+2mCQ==}
     peerDependencies:
-      graphql: ^16.10.0
-
-  '@pothos/plugin-smart-subscriptions@4.1.4':
-    resolution: {integrity: sha512-xB1X8505tSLZ16/KrxRQAIZs2LmRFi4JHVNThVirCuIX06yRLLtpvyPk7xgQjQLIkd8xT+mzNNDA9XbAdF3uGA==}
-    peerDependencies:
-      '@pothos/core': '*'
       graphql: ^16.10.0
 
   '@prisma/client@6.15.0':
@@ -4455,11 +4446,6 @@ snapshots:
 
   '@pothos/core@4.9.0(graphql@16.11.0)':
     dependencies:
-      graphql: 16.11.0
-
-  '@pothos/plugin-smart-subscriptions@4.1.4(@pothos/core@4.9.0(graphql@16.11.0))(graphql@16.11.0)':
-    dependencies:
-      '@pothos/core': 4.9.0(graphql@16.11.0)
       graphql: 16.11.0
 
   '@prisma/client@6.15.0(prisma@6.15.0(typescript@5.9.2))(typescript@5.9.2)':

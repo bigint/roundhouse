@@ -106,16 +106,6 @@ export type QueryThreadsArgs = {
 export type Subscription = {
   __typename?: "Subscription";
   appEvent?: Maybe<AppEvent>;
-  messages?: Maybe<Array<Message>>;
-  threads?: Maybe<ThreadsPage>;
-};
-
-export type SubscriptionMessagesArgs = {
-  threadId: Scalars["ID"]["input"];
-};
-
-export type SubscriptionThreadsArgs = {
-  cursor?: InputMaybe<Scalars["String"]["input"]>;
 };
 
 export type Thread = {

@@ -1,3 +1,4 @@
+import SchemaBuilder from "@pothos/core";
 import { DiscordEvent } from "@roundhouse/data/constants";
 import type {
   Message as AppMessage,
@@ -9,7 +10,14 @@ import { isAllowedParentId } from "@roundhouse/data/utils";
 import { prisma } from "@roundhouse/db";
 import { getDiscordClient } from "@/services/discordClient";
 import getRealtimeEventBus from "@/services/realtimeEvents";
-import { builder } from "./builder";
+
+export const builder = new SchemaBuilder<{ Context: { user: Author | null } }>(
+  {}
+);
+
+builder.queryType({});
+builder.mutationType({});
+builder.subscriptionType({});
 
 const DiscordEventEnum = builder.enumType(DiscordEvent, {
   name: "DiscordEvent"
@@ -93,10 +101,6 @@ builder.queryFields((t) => ({
       }));
       return messages;
     },
-    smartSubscription: true,
-    subscribe: (subs, _root, args) => {
-      subs.register(`messages:${String(args.threadId)}`);
-    },
     type: [MessageRef]
   }),
   threads: t.field({
@@ -151,10 +155,6 @@ builder.queryFields((t) => ({
             : null,
         threads: mapped
       } satisfies { threads: AppThread[]; nextCursor: string | null };
-    },
-    smartSubscription: true,
-    subscribe: (subs) => {
-      subs.register("threads");
     },
     type: ThreadsPageRef
   })
