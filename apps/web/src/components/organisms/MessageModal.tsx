@@ -62,6 +62,7 @@ export const MessageModal = () => {
   });
 
   const { data: threadsData } = useQuery(ThreadsDocument, {
+    skip: false,
     variables: { cursor: null }
   });
 
