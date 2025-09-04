@@ -1,5 +1,6 @@
 import {
   ApolloClient,
+  ApolloLink,
   HttpLink,
   InMemoryCache,
   split
@@ -12,7 +13,13 @@ import possibleTypes from "@/graphql/generated/possible-types";
 
 const httpLink = new HttpLink({
   credentials: "include",
+  includeExtensions: false,
   uri: `${API_URL}/graphql`
+});
+
+const stripExtensionsLink = new ApolloLink((operation, forward) => {
+  (operation as any).extensions = undefined;
+  return forward(operation);
 });
 
 const wsUrl = `${API_URL.replace(/^http/, "ws")}/graphql`;
@@ -27,7 +34,7 @@ const splitLink = split(
     );
   },
   wsLink,
-  httpLink
+  stripExtensionsLink.concat(httpLink)
 );
 
 export const apolloClient = new ApolloClient({

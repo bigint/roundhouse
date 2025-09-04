@@ -19,11 +19,7 @@ import { API_URL } from "@/config";
 import {
   DeleteMessageDocument,
   MessagesDocument,
-  type MessagesQuery,
-  type MessagesQueryVariables,
-  ThreadsDocument,
-  type ThreadsQuery,
-  type ThreadsQueryVariables
+  ThreadsDocument
 } from "@/graphql/generated/graphql";
 import { DATE_TIME_FORMAT, formatDate } from "@/utils/date";
 
@@ -67,22 +63,16 @@ export const MessageModal = () => {
     }
   });
 
-  const { loading: isLoading, data } = useQuery<
-    MessagesQuery,
-    MessagesQueryVariables
-  >(MessagesDocument, {
+  const { loading: isLoading, data } = useQuery(MessagesDocument, {
     fetchPolicy: "cache-and-network",
     skip: !activeThreadId,
     variables: { threadId: activeThreadId as string }
   });
 
-  const { data: threadsData } = useQuery<ThreadsQuery, ThreadsQueryVariables>(
-    ThreadsDocument,
-    {
-      skip: false,
-      variables: { cursor: null }
-    }
-  );
+  const { data: threadsData } = useQuery(ThreadsDocument, {
+    skip: false,
+    variables: { cursor: null }
+  });
 
   const threads = threadsData?.threads?.threads;
   const thread = activeThreadId

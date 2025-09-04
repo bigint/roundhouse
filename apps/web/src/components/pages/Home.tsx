@@ -6,11 +6,7 @@ import { AppHeader } from "@/components/organisms/AppHeader";
 import { MessageModal } from "@/components/organisms/MessageModal";
 import { ThreadGrid } from "@/components/organisms/ThreadGrid";
 import { ThreadsSummary } from "@/components/organisms/ThreadsSummary";
-import {
-  ThreadsDocument,
-  type ThreadsQuery,
-  type ThreadsQueryVariables
-} from "@/graphql/generated/graphql";
+import { ThreadsDocument } from "@/graphql/generated/graphql";
 import { useAuth } from "@/hooks/useAuth";
 import { useGlobalEvents } from "@/hooks/useGlobalEvents";
 
@@ -21,14 +17,11 @@ const Home = () => {
   const [loadMoreError, setLoadMoreError] = useState<string | null>(null);
   const paginationRef = useRef<HTMLDivElement | null>(null);
 
-  const threadsQuery = useQuery<ThreadsQuery, ThreadsQueryVariables>(
-    ThreadsDocument,
-    {
-      fetchPolicy: "cache-and-network",
-      skip: !user,
-      variables: { cursor: null }
-    }
-  );
+  const threadsQuery = useQuery(ThreadsDocument, {
+    fetchPolicy: "cache-and-network",
+    skip: !user,
+    variables: { cursor: null }
+  });
 
   const loadMore = async () => {
     const nextCursor = threadsQuery.data?.threads?.nextCursor ?? null;

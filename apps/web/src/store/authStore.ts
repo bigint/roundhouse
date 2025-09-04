@@ -1,10 +1,10 @@
-import type { Author } from "@roundhouse/data/discord";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import type { AuthorFieldsFragment } from "@/graphql/generated/graphql";
 
 type AuthState = {
-  user: Author | null;
-  setUser: (user: Author | null) => void;
+  user: AuthorFieldsFragment | null;
+  setUser: (user: AuthorFieldsFragment | null) => void;
 };
 
 export const useAuthStore = create<AuthState>()(

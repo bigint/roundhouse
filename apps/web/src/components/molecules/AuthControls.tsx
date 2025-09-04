@@ -3,9 +3,9 @@ import { Button } from "@/components/atoms/Button";
 import { useAuth } from "@/hooks/useAuth";
 
 export const AuthControls = () => {
-  const { user, logout, isLoading } = useAuth();
+  const { user, logout, loading } = useAuth();
 
-  if (isLoading) return null;
+  if (loading) return null;
 
   if (!user) {
     return null;
@@ -14,13 +14,7 @@ export const AuthControls = () => {
   return (
     <div className="flex items-center gap-3">
       <div className="flex items-center gap-2">
-        <Avatar
-          author={{
-            avatarUrl: user.avatarUrl,
-            id: user.id,
-            username: user.username
-          }}
-        />
+        <Avatar author={user} />
         <span className="text-sm">{user.username}</span>
       </div>
       <Button

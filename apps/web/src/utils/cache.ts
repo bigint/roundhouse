@@ -1,16 +1,21 @@
-import type {
-  Message,
-  MessagesResponse,
-  ThreadsResponse
-} from "@roundhouse/data/discord";
 import type { QueryClient } from "@tanstack/react-query";
+import type {
+  MessageFieldsFragment,
+  ThreadFieldsFragment
+} from "@/graphql/generated/graphql";
+
+type MessagesCache = { messages: MessageFieldsFragment[] };
+type ThreadsCache = {
+  nextCursor: string | null;
+  threads: ThreadFieldsFragment[];
+};
 
 export const appendMessageToThreadCache = (
   queryClient: QueryClient,
   threadId: string,
-  msg: Message
+  msg: MessageFieldsFragment
 ) => {
-  queryClient.setQueryData<MessagesResponse>(
+  queryClient.setQueryData<MessagesCache>(
     ["threadMessages", threadId],
     (prev) => {
       const list = prev?.messages ? [...prev.messages] : [];
@@ -25,7 +30,7 @@ export const removeMessageFromThreadCache = (
   threadId: string,
   messageId: string
 ) => {
-  queryClient.setQueryData<MessagesResponse>(
+  queryClient.setQueryData<MessagesCache>(
     ["threadMessages", threadId],
     (prev) => {
       if (!prev) return prev;
@@ -39,7 +44,7 @@ export const removeThreadFromCache = (
   queryClient: QueryClient,
   threadId: string
 ) => {
-  queryClient.setQueryData<ThreadsResponse>(["threads"], (prev) => {
+  queryClient.setQueryData<ThreadsCache>(["threads"], (prev) => {
     if (!prev) return prev;
     const threads = (prev.threads || []).filter((t) => t.id !== threadId);
     return { ...prev, threads };
@@ -56,9 +61,9 @@ export const removeThreadFromCache = (
 export const updateMessageInThreadCache = (
   queryClient: QueryClient,
   threadId: string,
-  msg: Message
+  msg: MessageFieldsFragment
 ) => {
-  queryClient.setQueryData<MessagesResponse>(
+  queryClient.setQueryData<MessagesCache>(
     ["threadMessages", threadId],
     (prev) => {
       if (!prev) return prev;
@@ -72,11 +77,11 @@ export const updateMessageInThreadCache = (
 
 export const maybeUpdateThreadPreviewFromMessage = (
   queryClient: QueryClient,
-  msg: Message
+  msg: MessageFieldsFragment
 ) => {
-  queryClient.setQueryData<ThreadsResponse>(
+  queryClient.setQueryData<ThreadsCache>(
     ["threads"],
-    (prev: ThreadsResponse | undefined) => {
+    (prev: ThreadsCache | undefined) => {
       if (!prev?.threads) return prev;
       const threads = prev.threads.map((t) => ({
         ...t,
@@ -93,11 +98,11 @@ export const maybeUpdateThreadPreviewFromMessage = (
 
 export const upsertThreadLatestMessage = (
   queryClient: QueryClient,
-  msg: Message
+  msg: MessageFieldsFragment
 ) => {
-  queryClient.setQueryData<ThreadsResponse>(
+  queryClient.setQueryData<ThreadsCache>(
     ["threads"],
-    (prev: ThreadsResponse | undefined) => {
+    (prev: ThreadsCache | undefined) => {
       if (!prev?.threads) return prev;
       const threads = prev.threads.map((t) =>
         t.id === msg.threadId ? { ...t, latestMessage: msg } : t
@@ -112,9 +117,9 @@ export const adjustThreadMessageCount = (
   threadId: string,
   delta: number
 ) => {
-  queryClient.setQueryData<ThreadsResponse>(
+  queryClient.setQueryData<ThreadsCache>(
     ["threads"],
-    (prev: ThreadsResponse | undefined) => {
+    (prev: ThreadsCache | undefined) => {
       if (!prev?.threads) return prev;
       const threads = prev.threads.map((t) =>
         t.id === threadId

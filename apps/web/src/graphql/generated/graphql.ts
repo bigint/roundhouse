@@ -194,6 +194,13 @@ export type SendMessageMutation = {
   sendMessage?: ({ __typename?: "Message" } & MessageFieldsFragment) | null;
 };
 
+export type MeQueryVariables = Exact<{ [key: string]: never }>;
+
+export type MeQuery = {
+  __typename?: "Query";
+  me?: ({ __typename?: "Author" } & AuthorFieldsFragment) | null;
+};
+
 export type MessagesQueryVariables = Exact<{
   threadId: Scalars["ID"]["input"];
 }>;
@@ -582,6 +589,50 @@ export const SendMessageDocument = {
   ],
   kind: "Document"
 } as unknown as DocumentNode<SendMessageMutation, SendMessageMutationVariables>;
+export const MeDocument = {
+  definitions: [
+    {
+      kind: "OperationDefinition",
+      name: { kind: "Name", value: "Me" },
+      operation: "query",
+      selectionSet: {
+        kind: "SelectionSet",
+        selections: [
+          {
+            kind: "Field",
+            name: { kind: "Name", value: "me" },
+            selectionSet: {
+              kind: "SelectionSet",
+              selections: [
+                {
+                  kind: "FragmentSpread",
+                  name: { kind: "Name", value: "AuthorFields" }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      kind: "FragmentDefinition",
+      name: { kind: "Name", value: "AuthorFields" },
+      selectionSet: {
+        kind: "SelectionSet",
+        selections: [
+          { kind: "Field", name: { kind: "Name", value: "id" } },
+          { kind: "Field", name: { kind: "Name", value: "username" } },
+          { kind: "Field", name: { kind: "Name", value: "avatarUrl" } }
+        ]
+      },
+      typeCondition: {
+        kind: "NamedType",
+        name: { kind: "Name", value: "Author" }
+      }
+    }
+  ],
+  kind: "Document"
+} as unknown as DocumentNode<MeQuery, MeQueryVariables>;
 export const MessagesDocument = {
   definitions: [
     {

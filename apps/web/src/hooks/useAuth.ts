@@ -1,62 +1,36 @@
-import type { AuthMeResponse } from "@roundhouse/data/discord";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useApolloClient, useQuery } from "@apollo/client/react";
 import { useEffect } from "react";
 import { API_URL } from "@/config";
+import { MeDocument } from "@/graphql/generated/graphql";
 import { useAuthStore } from "@/store/authStore";
-import { hono } from "@/utils/fetcher";
 
 export const useAuth = () => {
-  const qc = useQueryClient();
+  const client = useApolloClient();
   const userFromStore = useAuthStore((s) => s.user);
   const setUser = useAuthStore((s) => s.setUser);
-  const meQuery = useQuery<AuthMeResponse>({
-    queryFn: () => hono.auth.me(),
-    queryKey: ["auth", "me"],
-    staleTime: 60_000
-  });
+  const meQuery = useQuery(MeDocument, { fetchPolicy: "cache-first" });
 
   useEffect(() => {
-    if (meQuery.isSuccess) setUser(meQuery.data?.user ?? null);
-  }, [meQuery.isSuccess, meQuery.data, setUser]);
+    if (meQuery.data) setUser(meQuery.data.me ?? null);
+  }, [meQuery.data, setUser]);
 
   useEffect(() => {
-    if (meQuery.isError) setUser(null);
-  }, [meQuery.isError, setUser]);
+    if (meQuery.error) setUser(null);
+  }, [meQuery.error, setUser]);
 
-  const user = meQuery.data?.user ?? userFromStore ?? null;
+  const user = meQuery.data?.me ?? userFromStore ?? null;
   const loginUrl = `${API_URL}/auth/discord?redirect=${encodeURIComponent(
     window.location.origin
   )}`;
 
   const logout = async () => {
     setUser(null);
-    qc.setQueryData<AuthMeResponse>(["auth", "me"], { user: null });
-
     try {
-      await qc.cancelQueries({ queryKey: ["auth", "me"] });
+      await client.resetStore();
     } catch {}
 
     try {
-      await hono.auth.logout();
-    } catch {}
-
-    try {
-      qc.removeQueries({ queryKey: ["threads"] });
-      qc.removeQueries({
-        predicate: (q) =>
-          Array.isArray(q.queryKey) && q.queryKey[0] === "threadMessages"
-      });
-    } catch {}
-
-    try {
-      const res = await qc.fetchQuery({
-        queryFn: () => hono.auth.me(),
-        queryKey: ["auth", "me"],
-        staleTime: 0
-      });
-      if (res?.user) {
-        window.location.reload();
-      }
+      await client.refetchQueries({ include: [MeDocument] });
     } catch {}
   };
 

@@ -2,14 +2,13 @@ import { useSubscription } from "@apollo/client/react";
 import { useEffect } from "react";
 import {
   AppEventDocument,
-  type AppEventSubscription,
   MessagesDocument,
   ThreadsDocument
 } from "@/graphql/generated/graphql";
 import { useEventsStore } from "@/store/eventsStore";
 
 export const useGlobalEvents = (enabled: boolean) => {
-  const sub = useSubscription<AppEventSubscription>(AppEventDocument, {
+  const sub = useSubscription(AppEventDocument, {
     onData: ({ data, client }) => {
       const evt = data.data?.appEvent;
       if (!evt) return;
