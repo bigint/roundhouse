@@ -27,15 +27,6 @@
     "overrides": {
       "ox": "0.6.9"
     }
-  },
-  "dependencies": {
-    "@apollo/client": "^4.0.4",
-    "@pothos/core": "^4.9.0",
-    "@pothos/plugin-smart-subscriptions": "^4.1.4",
-    "graphql": "^16.11.0",
-    "graphql-sse": "^2.5.4",
-    "graphql-ws": "^6.0.6",
-    "graphql-yoga": "^5.15.1",
-    "ws": "^8.18.3"
   }
+  
 }
