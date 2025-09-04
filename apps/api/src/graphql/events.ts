@@ -1,15 +1,12 @@
 import { DiscordEvent } from "@roundhouse/data/constants";
-import type {
-  Message as AppMessage,
-  Thread as AppThread
-} from "@roundhouse/data/discord";
+import type { Message, Thread } from "@roundhouse/data/discord";
 import type { AppEvent } from "@roundhouse/data/events";
 import { builder } from "./builder";
 import { DiscordEventEnum, MessageRef, ThreadRef } from "./types";
 
 const AppEventThreadCreateRef = builder.objectRef<{
   type: DiscordEvent;
-  thread: AppThread;
+  thread: Thread;
 }>("ThreadCreateEvent");
 AppEventThreadCreateRef.implement({
   fields: (t) => ({
@@ -31,7 +28,7 @@ AppEventThreadDeleteRef.implement({
 
 const AppEventMessageRef = builder.objectRef<{
   type: DiscordEvent;
-  message: AppMessage;
+  message: Message;
 }>("MessageEvent");
 AppEventMessageRef.implement({
   fields: (t) => ({

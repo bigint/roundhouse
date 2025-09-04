@@ -1,4 +1,4 @@
-import type { Message as AppMessage, Author } from "@roundhouse/data/discord";
+import type { Author, Message } from "@roundhouse/data/discord";
 import type { APIMessage } from "discord-api-types/v10";
 
 export const ensureAuth = (ctx: { user: Author | null }) => {
@@ -21,7 +21,7 @@ export const mapMessageFromDb = (m: {
   createdAt: Date;
   isBot: boolean | null;
   author: { id: string; username: string; avatarUrl: string | null } | null;
-}): AppMessage => ({
+}): Message => ({
   author: mapAuthorFromDb(m.author),
   content: m.content,
   createdAt: m.createdAt.toISOString(),
@@ -30,7 +30,7 @@ export const mapMessageFromDb = (m: {
   threadId: m.threadId
 });
 
-export const mapMessageFromApi = (apiMsg: APIMessage): AppMessage => ({
+export const mapMessageFromApi = (apiMsg: APIMessage): Message => ({
   author: {
     avatarUrl: apiMsg.author?.avatar
       ? `https://cdn.discordapp.com/avatars/${apiMsg.author.id}/${apiMsg.author.avatar}.png`

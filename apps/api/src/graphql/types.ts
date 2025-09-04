@@ -1,9 +1,5 @@
 import { DiscordEvent } from "@roundhouse/data/constants";
-import type {
-  Message as AppMessage,
-  Thread as AppThread,
-  Author
-} from "@roundhouse/data/discord";
+import type { Author, Message, Thread } from "@roundhouse/data/discord";
 import { builder } from "./builder";
 
 export const DiscordEventEnum = builder.enumType(DiscordEvent, {
@@ -19,7 +15,7 @@ AuthorRef.implement({
   })
 });
 
-export const MessageRef = builder.objectRef<AppMessage>("Message");
+export const MessageRef = builder.objectRef<Message>("Message");
 MessageRef.implement({
   fields: (t) => ({
     author: t.field({ resolve: (m) => m.author, type: AuthorRef }),
@@ -31,7 +27,7 @@ MessageRef.implement({
   })
 });
 
-export const ThreadRef = builder.objectRef<AppThread>("Thread");
+export const ThreadRef = builder.objectRef<Thread>("Thread");
 ThreadRef.implement({
   fields: (t) => ({
     createdAt: t.exposeString("createdAt"),
@@ -48,7 +44,7 @@ ThreadRef.implement({
 });
 
 export const ThreadsPageRef = builder.objectRef<{
-  threads: AppThread[];
+  threads: Thread[];
   nextCursor: string | null;
 }>("ThreadsPage");
 ThreadsPageRef.implement({

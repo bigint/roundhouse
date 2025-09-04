@@ -1,7 +1,4 @@
-import type {
-  Message as AppMessage,
-  Thread as AppThread
-} from "@roundhouse/data/discord";
+import type { Message, Thread } from "@roundhouse/data/discord";
 import { prisma } from "@roundhouse/db";
 import { builder } from "./builder";
 import { AuthorRef, MessageRef, ThreadsPageRef } from "./types";
@@ -23,7 +20,7 @@ builder.queryFields((t) => ({
         take: 100,
         where: { threadId: String(args.threadId) }
       });
-      const messages: AppMessage[] = rows.map((m) =>
+      const messages: Message[] = rows.map((m) =>
         mapMessageFromDb(m as unknown as Parameters<typeof mapMessageFromDb>[0])
       );
       return messages;
@@ -51,7 +48,7 @@ builder.queryFields((t) => ({
         take
       });
 
-      const mapped: AppThread[] = threads.map(
+      const mapped: Thread[] = threads.map(
         ({ _count, messages, parentId, ...rest }) => ({
           createdAt: rest.createdAt.toISOString(),
           id: rest.id,
@@ -72,7 +69,7 @@ builder.queryFields((t) => ({
             ? (threads[threads.length - 1]?.id ?? null)
             : null,
         threads: mapped
-      } satisfies { threads: AppThread[]; nextCursor: string | null };
+      } satisfies { threads: Thread[]; nextCursor: string | null };
     },
     type: ThreadsPageRef
   })
