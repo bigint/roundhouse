@@ -23,7 +23,6 @@ const yoga = createYoga<{ user: Author | null }>({
   context: async ({ request }) => ({
     user: await getSessionUserFromRequest(request.headers.get("cookie") || "")
   }),
-  graphiql: process.env.NODE_ENV !== "production",
   schema
 });
 
