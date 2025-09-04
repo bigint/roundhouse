@@ -30,9 +30,8 @@ const yoga = createYoga<{ user: Author | null }>({
   schema
 });
 
-app.all("/graphql", async (c) => yoga.fetch(c.req.raw));
-
 app.get("/ping", ping);
+app.all("/graphql", async (c) => yoga.fetch(c.req.raw));
 app.route("/threads", threadsRouter);
 app.route("/auth", authRouter);
 

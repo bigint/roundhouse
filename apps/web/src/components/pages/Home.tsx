@@ -44,7 +44,7 @@ const Home = () => {
               nextCursor: fetchMoreResult.threads.nextCursor,
               threads: [...prevThreads, ...newThreads]
             }
-          } as any;
+          };
         },
         variables: { cursor: nextCursor }
       });

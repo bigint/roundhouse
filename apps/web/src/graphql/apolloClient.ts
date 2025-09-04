@@ -1,6 +1,5 @@
 import {
   ApolloClient,
-  ApolloLink,
   HttpLink,
   InMemoryCache,
   split
@@ -17,11 +16,6 @@ const httpLink = new HttpLink({
   uri: `${API_URL}/graphql`
 });
 
-const stripExtensionsLink = new ApolloLink((operation, forward) => {
-  (operation as any).extensions = undefined;
-  return forward(operation);
-});
-
 const wsUrl = `${API_URL.replace(/^http/, "ws")}/graphql`;
 const wsClient = createWSClient({ url: wsUrl });
 const wsLink = new GraphQLWsLink(wsClient);
@@ -34,7 +28,7 @@ const splitLink = split(
     );
   },
   wsLink,
-  stripExtensionsLink.concat(httpLink)
+  httpLink
 );
 
 export const apolloClient = new ApolloClient({
