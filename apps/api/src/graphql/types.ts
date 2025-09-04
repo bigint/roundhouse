@@ -6,8 +6,7 @@ export const DiscordEventEnum = builder.enumType(DiscordEvent, {
   name: "DiscordEvent"
 });
 
-export const AuthorRef = builder.objectRef<Author>("Author");
-AuthorRef.implement({
+export const AuthorRef = builder.objectRef<Author>("Author").implement({
   fields: (t) => ({
     avatarUrl: t.exposeString("avatarUrl", { nullable: true }),
     id: t.exposeID("id"),
@@ -15,8 +14,7 @@ AuthorRef.implement({
   })
 });
 
-export const MessageRef = builder.objectRef<Message>("Message");
-MessageRef.implement({
+export const MessageRef = builder.objectRef<Message>("Message").implement({
   fields: (t) => ({
     author: t.field({ resolve: (m) => m.author, type: AuthorRef }),
     content: t.exposeString("content"),
@@ -27,8 +25,7 @@ MessageRef.implement({
   })
 });
 
-export const ThreadRef = builder.objectRef<Thread>("Thread");
-ThreadRef.implement({
+export const ThreadRef = builder.objectRef<Thread>("Thread").implement({
   fields: (t) => ({
     createdAt: t.exposeString("createdAt"),
     id: t.exposeID("id"),
@@ -43,13 +40,14 @@ ThreadRef.implement({
   })
 });
 
-export const ThreadsPageRef = builder.objectRef<{
-  threads: Thread[];
-  nextCursor: string | null;
-}>("ThreadsPage");
-ThreadsPageRef.implement({
-  fields: (t) => ({
-    nextCursor: t.exposeString("nextCursor", { nullable: true }),
-    threads: t.field({ resolve: (r) => r.threads, type: [ThreadRef] })
-  })
-});
+export const ThreadsPageRef = builder
+  .objectRef<{
+    threads: Thread[];
+    nextCursor: string | null;
+  }>("ThreadsPage")
+  .implement({
+    fields: (t) => ({
+      nextCursor: t.exposeString("nextCursor", { nullable: true }),
+      threads: t.field({ resolve: (r) => r.threads, type: [ThreadRef] })
+    })
+  });
