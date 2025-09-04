@@ -26,9 +26,6 @@ importers:
       '@hono/node-server':
         specifier: ^1.19.1
         version: 1.19.1(hono@4.9.6)
-      '@hono/zod-validator':
-        specifier: ^0.7.2
-        version: 0.7.2(hono@4.9.6)(zod@4.1.5)
       '@pothos/core':
         specifier: ^4.9.0
         version: 4.9.0(graphql@16.11.0)
@@ -931,12 +928,6 @@ packages:
     engines: {node: '>=18.14.1'}
     peerDependencies:
       hono: ^4
-
-  '@hono/zod-validator@0.7.2':
-    resolution: {integrity: sha512-ub5eL/NeZ4eLZawu78JpW/J+dugDAYhwqUIdp9KYScI6PZECij4Hx4UsrthlEUutqDDhPwRI0MscUfNkvn/mqQ==}
-    peerDependencies:
-      hono: '>=3.9.0'
-      zod: ^3.25.0 || ^4.0.0
 
   '@inquirer/external-editor@1.0.1':
     resolution: {integrity: sha512-Oau4yL24d2B5IL4ma4UpbQigkVhzPDXLoqy1ggK4gnHg/stmkffJE4oOXHXF3uz0UEpywG68KcyXsyYpA1Re/Q==}
@@ -4212,11 +4203,6 @@ snapshots:
   '@hono/node-server@1.19.1(hono@4.9.6)':
     dependencies:
       hono: 4.9.6
-
-  '@hono/zod-validator@0.7.2(hono@4.9.6)(zod@4.1.5)':
-    dependencies:
-      hono: 4.9.6
-      zod: 4.1.5
 
   '@inquirer/external-editor@1.0.1(@types/node@24.3.1)':
     dependencies:
