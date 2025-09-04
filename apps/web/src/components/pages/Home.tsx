@@ -34,15 +34,15 @@ const Home = () => {
       await threadsQuery.fetchMore({
         updateQuery: (prev: any, { fetchMoreResult }: any) => {
           if (!fetchMoreResult) return prev;
-          const prevThreads = prev.threads.threads ?? [];
-          const newThreads = fetchMoreResult.threads.threads.filter(
+          const prevThreads = prev.threads.items ?? [];
+          const newThreads = fetchMoreResult.threads.items.filter(
             (t: any) => !prevThreads.find((pt: any) => pt.id === t.id)
           );
           return {
             threads: {
               __typename: fetchMoreResult.threads.__typename,
-              nextCursor: fetchMoreResult.threads.nextCursor,
-              threads: [...prevThreads, ...newThreads]
+              items: [...prevThreads, ...newThreads],
+              nextCursor: fetchMoreResult.threads.nextCursor
             }
           };
         },
@@ -96,10 +96,10 @@ const Home = () => {
         ) : (
           <>
             <ThreadsSummary
-              threadCount={threadsQuery.data?.threads?.threads?.length ?? 0}
+              threadCount={threadsQuery.data?.threads?.items?.length ?? 0}
             />
 
-            <ThreadGrid threads={threadsQuery.data?.threads?.threads ?? []} />
+            <ThreadGrid threads={threadsQuery.data?.threads?.items ?? []} />
             <div className="mx-auto max-w-5xl px-6 pb-8">
               {loadMoreError ? (
                 <div className="mb-3 rounded-md border border-red-300 bg-red-50 p-3 text-red-700">

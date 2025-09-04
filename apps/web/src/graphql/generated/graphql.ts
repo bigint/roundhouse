@@ -137,8 +137,8 @@ export type ThreadDeleteEvent = {
 
 export type ThreadsPage = {
   __typename?: "ThreadsPage";
+  items?: Maybe<Array<Thread>>;
   nextCursor?: Maybe<Scalars["String"]["output"]>;
-  threads?: Maybe<Array<Thread>>;
 };
 
 export type AuthorFieldsFragment = {
@@ -213,7 +213,7 @@ export type ThreadsQuery = {
   threads?: {
     __typename?: "ThreadsPage";
     nextCursor?: string | null;
-    threads?: Array<{ __typename?: "Thread" } & ThreadFieldsFragment> | null;
+    items?: Array<{ __typename?: "Thread" } & ThreadFieldsFragment> | null;
   } | null;
 };
 
@@ -706,7 +706,7 @@ export const ThreadsDocument = {
                 { kind: "Field", name: { kind: "Name", value: "nextCursor" } },
                 {
                   kind: "Field",
-                  name: { kind: "Name", value: "threads" },
+                  name: { kind: "Name", value: "items" },
                   selectionSet: {
                     kind: "SelectionSet",
                     selections: [

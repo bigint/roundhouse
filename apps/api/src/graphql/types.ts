@@ -42,12 +42,17 @@ export const ThreadRef = builder.objectRef<Thread>("Thread").implement({
 
 export const ThreadsPageRef = builder
   .objectRef<{
-    threads: Thread[];
+    items: Thread[];
     nextCursor: string | null;
   }>("ThreadsPage")
   .implement({
     fields: (t) => ({
+      items: t.field({ resolve: (r) => r.items, type: [ThreadRef] }),
       nextCursor: t.exposeString("nextCursor", { nullable: true }),
-      threads: t.field({ resolve: (r) => r.threads, type: [ThreadRef] })
+      threads: t.field({
+        deprecationReason: "Use items",
+        resolve: (r) => r.items,
+        type: [ThreadRef]
+      })
     })
   });

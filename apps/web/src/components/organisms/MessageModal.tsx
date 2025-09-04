@@ -66,9 +66,9 @@ export const MessageModal = () => {
     variables: { cursor: null }
   });
 
-  const threads = threadsData?.threads?.threads;
+  const threadList = threadsData?.threads?.items;
   const thread = activeThreadId
-    ? threads?.find((t: any) => t.id === activeThreadId) || null
+    ? threadList?.find((t: any) => t.id === activeThreadId) || null
     : null;
   const messages = data?.messages || [];
   const bodyRef = useRef<HTMLDivElement | null>(null);

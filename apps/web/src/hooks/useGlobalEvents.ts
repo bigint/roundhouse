@@ -34,20 +34,20 @@ export const useGlobalEvents = (enabled: boolean) => {
 
       const updateThreads = (
         updater: (
-          threads: NonNullable<NonNullable<ThreadsQuery["threads"]>["threads"]>
+          threads: NonNullable<NonNullable<ThreadsQuery["threads"]>["items"]>
         ) =>
-          | NonNullable<NonNullable<ThreadsQuery["threads"]>["threads"]>
+          | NonNullable<NonNullable<ThreadsQuery["threads"]>["items"]>
           | undefined
       ) => {
         client.cache.updateQuery(
           { query: ThreadsDocument, variables: { cursor: null } },
           (prev: ThreadsQuery | null) => {
-            if (!prev?.threads?.threads) return prev;
-            const nextThreads = updater(prev.threads.threads);
+            if (!prev?.threads?.items) return prev;
+            const nextThreads = updater(prev.threads.items);
             if (!nextThreads) return prev;
             return {
               ...prev,
-              threads: { ...prev.threads, threads: nextThreads }
+              threads: { ...prev.threads, items: nextThreads }
             };
           }
         );
