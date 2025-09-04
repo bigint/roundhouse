@@ -5,12 +5,12 @@ import { publish as publishToRedis } from "@roundhouse/redis";
 import type { ThreadChannel } from "discord.js";
 import { getDiscordClient } from "@/services/discordClient";
 
-type MessageEvent = Extract<
+type MessageCreateEvent = Extract<
   AppEvent,
   { type: DiscordEvent.MessageCreate | DiscordEvent.MessageUpdate }
 >;
 
-export const handleMessageUpsert = async (evt: MessageEvent) => {
+export const handleMessageUpsert = async (evt: MessageCreateEvent) => {
   const m = evt.message;
 
   const existingThread = await prisma.thread.findUnique({

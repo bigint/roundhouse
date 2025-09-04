@@ -32,7 +32,7 @@ const AppEventMessageRef = builder
   .objectRef<{
     type: DiscordEvent;
     message: Message;
-  }>("MessageEvent")
+  }>("MessageCreateEvent")
   .implement({
     fields: (t) => ({
       message: t.field({ resolve: (r) => r.message, type: MessageRef }),

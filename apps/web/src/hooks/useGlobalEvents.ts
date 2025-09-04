@@ -14,7 +14,7 @@ export const useGlobalEvents = (enabled: boolean) => {
       if (!evt) return;
       const eventType = String(evt.type || "");
       const typeLC = eventType.toLowerCase();
-      if (evt.__typename === "MessageEvent") {
+      if (evt.__typename === "MessageCreateEvent") {
         const msg = evt.message;
         if (!msg) return;
         try {

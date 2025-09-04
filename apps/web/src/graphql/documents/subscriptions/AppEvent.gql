@@ -1,6 +1,5 @@
 subscription AppEvent {
   appEvent {
-    __typename
     ... on ThreadCreateEvent {
       type
       thread {
@@ -11,7 +10,7 @@ subscription AppEvent {
       type
       threadId
     }
-    ... on MessageEvent {
+    ... on MessageCreateEvent {
       type
       message {
         ...MessageFields

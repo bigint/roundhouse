@@ -29,8 +29,8 @@ export type Scalars = {
 };
 
 export type AppEvent =
+  | MessageCreateEvent
   | MessageDeleteEvent
-  | MessageEvent
   | ThreadCreateEvent
   | ThreadDeleteEvent;
 
@@ -59,16 +59,16 @@ export type Message = {
   threadId?: Maybe<Scalars["ID"]["output"]>;
 };
 
+export type MessageCreateEvent = {
+  __typename?: "MessageCreateEvent";
+  message?: Maybe<Message>;
+  type?: Maybe<DiscordEvent>;
+};
+
 export type MessageDeleteEvent = {
   __typename?: "MessageDeleteEvent";
   messageId?: Maybe<Scalars["ID"]["output"]>;
   threadId?: Maybe<Scalars["ID"]["output"]>;
-  type?: Maybe<DiscordEvent>;
-};
-
-export type MessageEvent = {
-  __typename?: "MessageEvent";
-  message?: Maybe<Message>;
   type?: Maybe<DiscordEvent>;
 };
 
@@ -218,23 +218,23 @@ export type AppEventSubscription = {
   __typename?: "Subscription";
   appEvent?:
     | {
-        __typename: "MessageDeleteEvent";
+        __typename?: "MessageCreateEvent";
+        type?: DiscordEvent | null;
+        message?: ({ __typename?: "Message" } & MessageFieldsFragment) | null;
+      }
+    | {
+        __typename?: "MessageDeleteEvent";
         type?: DiscordEvent | null;
         messageId?: string | null;
         threadId?: string | null;
       }
     | {
-        __typename: "MessageEvent";
-        type?: DiscordEvent | null;
-        message?: ({ __typename?: "Message" } & MessageFieldsFragment) | null;
-      }
-    | {
-        __typename: "ThreadCreateEvent";
+        __typename?: "ThreadCreateEvent";
         type?: DiscordEvent | null;
         thread?: ({ __typename?: "Thread" } & ThreadFieldsFragment) | null;
       }
     | {
-        __typename: "ThreadDeleteEvent";
+        __typename?: "ThreadDeleteEvent";
         type?: DiscordEvent | null;
         threadId?: string | null;
       }
@@ -815,7 +815,6 @@ export const AppEventDocument = {
             selectionSet: {
               kind: "SelectionSet",
               selections: [
-                { kind: "Field", name: { kind: "Name", value: "__typename" } },
                 {
                   kind: "InlineFragment",
                   selectionSet: {
@@ -882,7 +881,7 @@ export const AppEventDocument = {
                   },
                   typeCondition: {
                     kind: "NamedType",
-                    name: { kind: "Name", value: "MessageEvent" }
+                    name: { kind: "Name", value: "MessageCreateEvent" }
                   }
                 },
                 {

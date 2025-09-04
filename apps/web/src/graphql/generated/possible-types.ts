@@ -6,8 +6,8 @@ export interface PossibleTypesResultData {
 const result: PossibleTypesResultData = {
   possibleTypes: {
     AppEvent: [
+      "MessageCreateEvent",
       "MessageDeleteEvent",
-      "MessageEvent",
       "ThreadCreateEvent",
       "ThreadDeleteEvent"
     ]
