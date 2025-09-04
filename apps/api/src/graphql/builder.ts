@@ -6,71 +6,62 @@ import type { AppEvent } from "@roundhouse/data/events";
 import getRealtimeEventBus from "@/services/realtimeEvents";
 
 type Ctx = { user: Author | null };
-
 const ctxHandlers = new WeakMap();
 
 const shouldNotify = (name: string, evt: AppEvent): boolean => {
+  const threadEvents = [
+    DiscordEvent.ThreadCreate,
+    DiscordEvent.ThreadDelete,
+    DiscordEvent.MessageCreate,
+    DiscordEvent.MessageDelete
+  ];
+
   if (name === "threads") {
-    switch (evt.type) {
-      case DiscordEvent.ThreadCreate:
-      case DiscordEvent.ThreadDelete:
-      case DiscordEvent.MessageCreate:
-      case DiscordEvent.MessageDelete:
-        return true;
-      default:
-        return false;
-    }
+    return threadEvents.includes(evt.type);
   }
 
   if (name.startsWith("messages:")) {
-    const threadId = name.slice("messages:".length);
-    switch (evt.type) {
-      case DiscordEvent.MessageCreate:
-        return evt.message?.threadId === threadId;
-      case DiscordEvent.MessageDelete:
-        return evt.threadId === threadId;
-      default:
-        return false;
-    }
+    const threadId = name.slice(9);
+    return (
+      (evt.type === DiscordEvent.MessageCreate &&
+        evt.message?.threadId === threadId) ||
+      (evt.type === DiscordEvent.MessageDelete && evt.threadId === threadId)
+    );
   }
+
   return false;
 };
 
-export const builder = new SchemaBuilder<{
-  Context: Ctx;
-}>({
+export const builder = new SchemaBuilder<{ Context: Ctx }>({
   plugins: [SmartSubscriptionsPlugin],
   smartSubscriptions: {
     debounceDelay: 10,
     subscribe: async (name, context, cb) => {
       const bus = await getRealtimeEventBus();
-      const handler = (evt: AppEvent) => {
-        if (shouldNotify(name, evt)) cb(null, evt);
-      };
+      const handler = (evt: AppEvent) =>
+        shouldNotify(name, evt) && cb(null, evt);
+
       bus.on("event", handler);
-      let byName = ctxHandlers.get(context);
-      if (!byName) {
-        byName = new Map();
-        ctxHandlers.set(context, byName);
-      }
-      let set = byName.get(name);
-      if (!set) {
-        set = new Set();
-        byName.set(name, set);
-      }
-      set.add(handler);
+
+      const handlers = ctxHandlers.get(context);
+      const nameHandlers = handlers.get(name);
+      nameHandlers.add(handler);
+
+      handlers.set(name, nameHandlers);
+      ctxHandlers.set(context, handlers);
     },
     unsubscribe: async (name, context) => {
-      const byName = ctxHandlers.get(context);
-      if (!byName) return;
-      const set = byName.get(name);
-      if (!set) return;
       const bus = await getRealtimeEventBus();
-      for (const handler of set) {
+      const handlers = ctxHandlers.get(context)?.get(name);
+
+      for (const handler of handlers ?? []) {
         bus.off("event", handler);
       }
-      byName.delete(name);
-      if (byName.size === 0) ctxHandlers.delete(context);
+
+      handlers?.clear();
+
+      const contextHandlers = ctxHandlers.get(context);
+      if (contextHandlers?.size === 0) ctxHandlers.delete(context);
     }
   }
 });

@@ -19,7 +19,7 @@ const config: CodegenConfig = {
       plugins: ["fragment-matcher"]
     }
   },
-  hooks: { afterAllFileWrite: ["biome format --write ."] },
+  hooks: { afterAllFileWrite: ["biome check --write ."] },
   overwrite: true,
   schema: "http://localhost:4784/graphql"
 };

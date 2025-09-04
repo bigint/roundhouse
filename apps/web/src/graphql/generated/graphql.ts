@@ -46,8 +46,7 @@ export enum DiscordEvent {
   MessageDelete = "MessageDelete",
   MessageUpdate = "MessageUpdate",
   ThreadCreate = "ThreadCreate",
-  ThreadDelete = "ThreadDelete",
-  TypingStart = "TypingStart"
+  ThreadDelete = "ThreadDelete"
 }
 
 export type Message = {

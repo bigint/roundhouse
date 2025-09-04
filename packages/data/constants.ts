@@ -5,6 +5,5 @@ export enum DiscordEvent {
   ThreadDelete = "threadDelete",
   MessageCreate = "messageCreate",
   MessageUpdate = "messageUpdate",
-  MessageDelete = "messageDelete",
-  TypingStart = "typingStart"
+  MessageDelete = "messageDelete"
 }
