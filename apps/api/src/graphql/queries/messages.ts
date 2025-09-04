@@ -1,4 +1,3 @@
-import type { Message } from "@roundhouse/data/discord";
 import { prisma } from "@roundhouse/db";
 import { builder } from "../builder";
 import { MessageRef } from "../types";
@@ -15,10 +14,10 @@ builder.queryFields((t) => ({
         take: 100,
         where: { threadId: String(args.threadId) }
       });
-      const messages: Message[] = rows.map((m) =>
+
+      return rows.map((m) =>
         mapMessageFromDb(m as unknown as Parameters<typeof mapMessageFromDb>[0])
       );
-      return messages;
     },
     type: [MessageRef]
   })

@@ -1,4 +1,3 @@
-import type { Thread } from "@roundhouse/data/discord";
 import { prisma } from "@roundhouse/db";
 import { builder } from "../builder";
 import { ThreadsPageRef } from "../types";
@@ -26,8 +25,12 @@ builder.queryFields((t) => ({
         take
       });
 
-      const mapped: Thread[] = threads.map(
-        ({ _count, messages, parentId, ...rest }) => ({
+      return {
+        nextCursor:
+          threads.length === take
+            ? (threads[threads.length - 1]?.id ?? null)
+            : null,
+        threads: threads.map(({ _count, messages, parentId, ...rest }) => ({
           createdAt: rest.createdAt.toISOString(),
           id: rest.id,
           latestMessage: messages[0]
@@ -38,16 +41,8 @@ builder.queryFields((t) => ({
           messageCount: _count.messages ?? 0,
           parentId: parentId ?? undefined,
           title: rest.title
-        })
-      );
-
-      return {
-        nextCursor:
-          threads.length === take
-            ? (threads[threads.length - 1]?.id ?? null)
-            : null,
-        threads: mapped
-      } satisfies { threads: Thread[]; nextCursor: string | null };
+        }))
+      };
     },
     type: ThreadsPageRef
   })
