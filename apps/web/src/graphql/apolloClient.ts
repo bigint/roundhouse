@@ -1,8 +1,8 @@
 import {
   ApolloClient,
+  ApolloLink,
   HttpLink,
-  InMemoryCache,
-  split
+  InMemoryCache
 } from "@apollo/client/core";
 import { GraphQLWsLink } from "@apollo/client/link/subscriptions";
 import { getMainDefinition } from "@apollo/client/utilities";
@@ -20,7 +20,7 @@ const wsUrl = `${API_URL.replace(/^http/, "ws")}/graphql`;
 const wsClient = createWSClient({ url: wsUrl });
 const wsLink = new GraphQLWsLink(wsClient);
 
-const splitLink = split(
+const splitLink = ApolloLink.split(
   ({ query }) => {
     const def = getMainDefinition(query);
     return (
