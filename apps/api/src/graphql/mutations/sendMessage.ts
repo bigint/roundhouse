@@ -1,6 +1,5 @@
 import { getDiscordClient } from "@/services/discordClient";
 import { builder } from "../builder";
-import { SuccessRef } from "../types";
 import { ensureAuth } from "../utils";
 
 builder.mutationFields((t) => ({
@@ -16,8 +15,8 @@ builder.mutationFields((t) => ({
       const client = await getDiscordClient();
       await client.rest.channels.createMessage(id, { content });
 
-      return { success: true } as const;
+      return true;
     },
-    type: SuccessRef
+    type: "Boolean"
   })
 }));

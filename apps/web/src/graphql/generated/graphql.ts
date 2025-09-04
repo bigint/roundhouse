@@ -75,7 +75,7 @@ export type MessageEvent = {
 export type Mutation = {
   __typename?: "Mutation";
   deleteMessage?: Maybe<Scalars["Boolean"]["output"]>;
-  sendMessage?: Maybe<Message>;
+  sendMessage?: Maybe<Scalars["Boolean"]["output"]>;
 };
 
 export type MutationDeleteMessageArgs = {
@@ -180,7 +180,7 @@ export type SendMessageMutationVariables = Exact<{
 
 export type SendMessageMutation = {
   __typename?: "Mutation";
-  sendMessage?: ({ __typename?: "Message" } & MessageFieldsFragment) | null;
+  sendMessage?: boolean | null;
 };
 
 export type MeQueryVariables = Exact<{ [key: string]: never }>;
@@ -490,16 +490,7 @@ export const SendMessageDocument = {
               }
             ],
             kind: "Field",
-            name: { kind: "Name", value: "sendMessage" },
-            selectionSet: {
-              kind: "SelectionSet",
-              selections: [
-                {
-                  kind: "FragmentSpread",
-                  name: { kind: "Name", value: "MessageFields" }
-                }
-              ]
-            }
+            name: { kind: "Name", value: "sendMessage" }
           }
         ]
       },
@@ -527,53 +518,6 @@ export const SendMessageDocument = {
           }
         }
       ]
-    },
-    {
-      kind: "FragmentDefinition",
-      name: { kind: "Name", value: "AuthorFields" },
-      selectionSet: {
-        kind: "SelectionSet",
-        selections: [
-          { kind: "Field", name: { kind: "Name", value: "id" } },
-          { kind: "Field", name: { kind: "Name", value: "username" } },
-          { kind: "Field", name: { kind: "Name", value: "avatarUrl" } }
-        ]
-      },
-      typeCondition: {
-        kind: "NamedType",
-        name: { kind: "Name", value: "Author" }
-      }
-    },
-    {
-      kind: "FragmentDefinition",
-      name: { kind: "Name", value: "MessageFields" },
-      selectionSet: {
-        kind: "SelectionSet",
-        selections: [
-          { kind: "Field", name: { kind: "Name", value: "id" } },
-          { kind: "Field", name: { kind: "Name", value: "threadId" } },
-          { kind: "Field", name: { kind: "Name", value: "content" } },
-          { kind: "Field", name: { kind: "Name", value: "createdAt" } },
-          { kind: "Field", name: { kind: "Name", value: "isBot" } },
-          {
-            kind: "Field",
-            name: { kind: "Name", value: "author" },
-            selectionSet: {
-              kind: "SelectionSet",
-              selections: [
-                {
-                  kind: "FragmentSpread",
-                  name: { kind: "Name", value: "AuthorFields" }
-                }
-              ]
-            }
-          }
-        ]
-      },
-      typeCondition: {
-        kind: "NamedType",
-        name: { kind: "Name", value: "Message" }
-      }
     }
   ],
   kind: "Document"

@@ -1,22 +1,3 @@
-fragment AuthorFields on Author {
-  id
-  username
-  avatarUrl
-}
-
-fragment MessageFields on Message {
-  id
-  threadId
-  content
-  createdAt
-  isBot
-  author {
-    ...AuthorFields
-  }
-}
-
 mutation SendMessage($threadId: ID!, $content: String!) {
-  sendMessage(threadId: $threadId, content: $content) {
-    ...MessageFields
-  }
+  sendMessage(threadId: $threadId, content: $content)
 }

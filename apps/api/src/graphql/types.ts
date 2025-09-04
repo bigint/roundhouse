@@ -1,10 +1,5 @@
 import { DiscordEvent } from "@roundhouse/data/constants";
-import type {
-  Author,
-  Message,
-  SuccessResponse,
-  Thread
-} from "@roundhouse/data/discord";
+import type { Author, Message, Thread } from "@roundhouse/data/discord";
 import { builder } from "./builder";
 
 export const DiscordEventEnum = builder.enumType(DiscordEvent, {
@@ -55,10 +50,4 @@ export const ThreadsPageRef = builder
       nextCursor: t.exposeString("nextCursor", { nullable: true }),
       threads: t.field({ resolve: (r) => r.threads, type: [ThreadRef] })
     })
-  });
-
-export const SuccessRef = builder
-  .objectRef<SuccessResponse>("Success")
-  .implement({
-    fields: (t) => ({ success: t.exposeBoolean("success") })
   });
