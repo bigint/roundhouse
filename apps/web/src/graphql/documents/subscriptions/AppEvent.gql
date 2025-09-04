@@ -1,31 +1,3 @@
-fragment AuthorFields on Author {
-  id
-  username
-  avatarUrl
-}
-
-fragment MessageFields on Message {
-  id
-  threadId
-  content
-  createdAt
-  isBot
-  author {
-    ...AuthorFields
-  }
-}
-
-fragment ThreadFields on Thread {
-  id
-  title
-  createdAt
-  parentId
-  messageCount
-  latestMessage {
-    ...MessageFields
-  }
-}
-
 subscription AppEvent {
   appEvent {
     __typename
