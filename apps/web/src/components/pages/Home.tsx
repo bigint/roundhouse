@@ -24,8 +24,8 @@ const Home = () => {
   });
 
   const loadMore = async () => {
-    const nextCursor = threadsQuery.data?.threads?.nextCursor ?? null;
-    if (!nextCursor) return;
+    const cursor = threadsQuery.data?.threads?.cursor ?? null;
+    if (!cursor) return;
 
     setLoadingMore(true);
     setLoadMoreError(null);
@@ -41,12 +41,12 @@ const Home = () => {
           return {
             threads: {
               __typename: fetchMoreResult.threads.__typename,
-              items: [...prevThreads, ...newThreads],
-              nextCursor: fetchMoreResult.threads.nextCursor
+              cursor: fetchMoreResult.threads.cursor,
+              items: [...prevThreads, ...newThreads]
             }
           };
         },
-        variables: { cursor: nextCursor }
+        variables: { cursor }
       });
     } catch (e) {
       setLoadMoreError(e instanceof Error ? e.message : "Failed to load more");
@@ -62,9 +62,9 @@ const Home = () => {
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
-        const nextCursor = threadsQuery.data?.threads?.nextCursor ?? null;
+        const cursor = threadsQuery.data?.threads?.cursor ?? null;
 
-        if (entry.isIntersecting && nextCursor && !loadingMore) {
+        if (entry.isIntersecting && cursor && !loadingMore) {
           void loadMore();
         }
       },
@@ -73,7 +73,7 @@ const Home = () => {
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [threadsQuery.data?.threads?.nextCursor, loadingMore, loadMore]);
+  }, [threadsQuery.data?.threads?.cursor, loadingMore, loadMore]);
 
   return (
     <div className="flex min-h-dvh flex-col">

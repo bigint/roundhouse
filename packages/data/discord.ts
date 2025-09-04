@@ -56,5 +56,5 @@ export type AuthMeResponse = { user: Author | null };
 export type SuccessResponse = { success: true };
 export type MessagesResponse = { messages: Message[] };
 export type MessageResponse = { message: Message };
-export type ThreadsResponse = { threads: Thread[]; nextCursor: string | null };
+export type ThreadsResponse = { threads: Thread[]; cursor: string | null };
 export type SendMessageRequest = { content: string };

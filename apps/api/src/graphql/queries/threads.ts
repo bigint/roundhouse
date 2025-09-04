@@ -26,6 +26,10 @@ builder.queryFields((t) => ({
       });
 
       return {
+        cursor:
+          threads.length === take
+            ? (threads[threads.length - 1]?.id ?? null)
+            : null,
         items: threads.map(({ _count, messages, parentId, ...rest }) => ({
           createdAt: rest.createdAt.toISOString(),
           id: rest.id,
@@ -37,11 +41,7 @@ builder.queryFields((t) => ({
           messageCount: _count.messages ?? 0,
           parentId: parentId ?? undefined,
           title: rest.title
-        })),
-        nextCursor:
-          threads.length === take
-            ? (threads[threads.length - 1]?.id ?? null)
-            : null
+        }))
       };
     },
     type: ThreadsPageRef
