@@ -1,8 +1,7 @@
-import { isAllowedParentId } from "@roundhouse/data/utils";
 import { getDiscordClient } from "@/services/discordClient";
 import { builder } from "../builder";
-import { MessageRef } from "../types";
-import { ensureAuth, mapMessageFromApi } from "../utils";
+import { SuccessRef } from "../types";
+import { ensureAuth } from "../utils";
 
 builder.mutationFields((t) => ({
   sendMessage: t.field({
@@ -15,17 +14,10 @@ builder.mutationFields((t) => ({
       const id = String(args.threadId);
       const content = args.content;
       const client = await getDiscordClient();
-      const channel = await client.rest.channels.get(id);
-      const parentId: string | null =
-        "parent_id" in channel && channel.parent_id != null
-          ? String(channel.parent_id)
-          : null;
-      if (!isAllowedParentId(parentId)) {
-        throw new Error("Thread not in allowed parent");
-      }
-      const apiMsg = await client.rest.channels.createMessage(id, { content });
-      return mapMessageFromApi(apiMsg);
+      await client.rest.channels.createMessage(id, { content });
+
+      return { success: true } as const;
     },
-    type: MessageRef
+    type: SuccessRef
   })
 }));

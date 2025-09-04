@@ -1,5 +1,4 @@
 import type { Author, Message } from "@roundhouse/data/discord";
-import type { APIMessage } from "discord-api-types/v10";
 
 export const ensureAuth = (ctx: { user: Author | null }) => {
   if (!ctx.user) throw new Error("Unauthorized");
@@ -28,21 +27,6 @@ export const mapMessageFromDb = (m: {
   id: m.id,
   isBot: Boolean(m.isBot),
   threadId: m.threadId
-});
-
-export const mapMessageFromApi = (apiMsg: APIMessage): Message => ({
-  author: {
-    avatarUrl: apiMsg.author?.avatar
-      ? `https://cdn.discordapp.com/avatars/${apiMsg.author.id}/${apiMsg.author.avatar}.png`
-      : undefined,
-    id: apiMsg.author.id,
-    username: apiMsg.author.username
-  },
-  content: apiMsg.content ?? "",
-  createdAt: new Date(apiMsg.timestamp).toISOString(),
-  id: apiMsg.id,
-  isBot: Boolean(apiMsg.author?.bot),
-  threadId: apiMsg.channel_id
 });
 
 export function createAsyncIterator<T>(

@@ -1,5 +1,6 @@
 import { getDiscordClient } from "@/services/discordClient";
 import { builder } from "../builder";
+import { SuccessRef } from "../types";
 import { ensureAuth } from "../utils";
 
 builder.mutationFields((t) => ({
@@ -15,8 +16,9 @@ builder.mutationFields((t) => ({
         String(args.threadId),
         String(args.messageId)
       );
-      return true;
+
+      return { success: true } as const;
     },
-    type: "Boolean"
+    type: SuccessRef
   })
 }));
