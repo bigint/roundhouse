@@ -15,7 +15,7 @@ Real-time support portal that mirrors Discord forum threads into a fast web UI, 
 ## Architecture
 
 - Worker: Listens to Discord via `discord.js`, normalizes events, writes to Postgres, and publishes to Redis (`roundhouse:events`).
-- API: Serves GraphQL (queries/mutations) and subscriptions (via SSE/WS), and posts replies to Discord.
+- API: Serves GraphQL (queries/mutations) and subscriptions over WebSocket, and posts replies to Discord.
 - Web: Uses GraphQL queries and subscriptions to update caches for message/thread changes.
 
 Flow
@@ -41,7 +41,7 @@ Flow
   - Queries: `threads`, `messages`
   - Mutations: `sendMessage`, `deleteMessage`
   - Subscriptions: `appEvent`
-- GraphQL Subscriptions available at `/graphql` (SSE or WS)
+- GraphQL Subscriptions available at `/graphql` (WebSocket)
 
 Event types: `threadCreate`, `threadDelete`, `messageCreate`, `messageUpdate`, `messageDelete` (see `packages/data/constants.ts`).
 
@@ -94,7 +94,7 @@ Optional data tooling (writes to your Discord guild)
 
 ## Design Notes
 
-- SSE for one-way realtime keeps infra simple; can swap to WS if bidirectional features grow.
+- WebSocket subscriptions power realtime updates; Redis fans out cross-process events.
 - Worker isolates Discord I/O from API/web for reliability and credentials separation.
 - Redis pub/sub provides lightweight fan-out; swap for durable broker later if needed.
 - Local DB enables fast loads, pagination, and search while Discord remains source of truth.

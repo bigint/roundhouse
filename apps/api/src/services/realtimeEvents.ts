@@ -10,7 +10,9 @@ const initRedisListener = async () => {
   const sub = getRedisSubscriber();
 
   if (!sub) {
-    console.warn("[API] Redis not configured; SSE will emit no events");
+    console.warn(
+      "[API] Redis not configured; subscriptions will emit no events"
+    );
     return;
   }
 

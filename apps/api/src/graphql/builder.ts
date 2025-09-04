@@ -7,10 +7,7 @@ import getRealtimeEventBus from "@/services/realtimeEvents";
 
 type Ctx = { user: Author | null };
 
-const ctxHandlers = new WeakMap<
-  object,
-  Map<string, Set<(evt: AppEvent) => void>>
->();
+const ctxHandlers = new WeakMap();
 
 const shouldNotify = (name: string, evt: AppEvent): boolean => {
   if (name === "threads") {
@@ -24,6 +21,7 @@ const shouldNotify = (name: string, evt: AppEvent): boolean => {
         return false;
     }
   }
+
   if (name.startsWith("messages:")) {
     const threadId = name.slice("messages:".length);
     switch (evt.type) {

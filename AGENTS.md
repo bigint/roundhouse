@@ -5,7 +5,7 @@ This guide summarizes how to work in this repository as an automated coding agen
 ## Repo Overview
 
 - Monorepo via `pnpm` (see `pnpm-workspace.yaml`).
-- Apps: `apps/api` (Hono API + SSE), `apps/web` (Vite + React), `apps/worker` (Discord gateway worker).
+- Apps: `apps/api` (Hono API + GraphQL with WS subscriptions), `apps/web` (Vite + React), `apps/worker` (Discord gateway worker).
 - Packages: `packages/db` (Prisma), `packages/redis` (Redis helpers), `packages/data` (shared types/adapters), `packages/config` (TS configs).
 - Path alias: `@/*` → `src/*` (set in each app `tsconfig.json`).
 
@@ -17,7 +17,7 @@ This guide summarizes how to work in this repository as an automated coding agen
 - Types: `pnpm typecheck`.
 - Tests: Vitest; co-locate as `*.test.ts(x)`.
 - React: components in `PascalCase` (e.g., `components/atoms/Button.tsx`).
-- Utilities/hooks: `camelCase` (e.g., `utils/cache.ts`, `hooks/useEventSource.ts`).
+- Utilities/hooks: `camelCase` (e.g., `utils/cache.ts`, `hooks/useSubscription.ts`).
 - API routes: `apps/api/src/routes/<area>/<action>.ts` (e.g., `routes/threads/getMessages.ts`).
 
 ## Commands
@@ -68,5 +68,5 @@ This guide summarizes how to work in this repository as an automated coding agen
 
 ## Notes
 
-- For real-time behavior, ensure Redis is configured; otherwise SSE will connect but no cross-process events will flow.
+- For real-time behavior, ensure Redis is configured; otherwise subscriptions will connect but no cross-process events will flow.
 - The Discord parent channel ID currently lives in `packages/data/constants.ts` as `DISCORD_PARENT_CHANNEL_ID`.

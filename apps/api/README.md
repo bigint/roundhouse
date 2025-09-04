@@ -1,10 +1,10 @@
 # API
 
-GraphQL endpoint is available at `/graphql` using Pothos schema builder and GraphQL Yoga. Subscriptions are supported over Server-Sent Events (SSE).
+GraphQL endpoint is available at `/graphql` using Pothos schema builder and GraphQL Yoga. Subscriptions are supported over WebSocket (`graphql-ws`).
 
 - Playground: enabled in non-production at `/graphql` (GraphiQL)
 - Auth: uses the existing session cookie; GraphQL context includes `user` when authenticated
-- Subscriptions: SSE protocol; clients should use `graphql-sse` or an Apollo SSE link
+- Subscriptions: WebSocket protocol; clients should use `graphql-ws` (e.g., Apollo `GraphQLWsLink`)
 
 Main operations implemented:
 
