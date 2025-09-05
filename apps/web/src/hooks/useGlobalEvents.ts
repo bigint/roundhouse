@@ -1,5 +1,6 @@
 import { useSubscription } from "@apollo/client/react";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { toast } from "sonner";
 import {
   AppEventDocument,
   MessagesDocument,
@@ -129,9 +130,15 @@ export const useGlobalEvents = (enabled: boolean) => {
   });
 
   const setGlobalConnected = useEventsStore((s) => s.setGlobalConnected);
+  const lastConnectedRef = useRef<boolean | null>(null);
 
   useEffect(() => {
-    setGlobalConnected(Boolean(!sub.error));
+    const connected = Boolean(!sub.error);
+    setGlobalConnected(connected);
+    if (lastConnectedRef.current === connected) return;
+    if (connected) toast.success("Realtime connected");
+    else toast.error("Realtime connection lost");
+    lastConnectedRef.current = connected;
   }, [sub.error, setGlobalConnected]);
 
   return Boolean(!sub.error);

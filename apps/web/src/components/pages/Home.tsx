@@ -1,5 +1,6 @@
 import { useQuery } from "@apollo/client/react";
 import { useEffect, useRef, useState } from "react";
+import { toast } from "sonner";
 import { Button } from "@/components/atoms/Button";
 import { LoginPrompt } from "@/components/molecules/LoginPrompt";
 import { AppHeader } from "@/components/organisms/AppHeader";
@@ -56,7 +57,9 @@ const Home = () => {
         variables: { cursor }
       });
     } catch (e) {
-      setLoadMoreError(e instanceof Error ? e.message : "Failed to load more");
+      const msg = e instanceof Error ? e.message : "Failed to load more";
+      setLoadMoreError(msg);
+      toast.error(msg);
     } finally {
       setLoadingMore(false);
     }

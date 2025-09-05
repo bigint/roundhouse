@@ -7,6 +7,7 @@ import {
 } from "@heroicons/react/24/outline";
 import * as Dialog from "@radix-ui/react-dialog";
 import { useEffect, useRef, useState } from "react";
+import { toast } from "sonner";
 import type { VirtualizerHandle } from "virtua";
 import { Virtualizer } from "virtua";
 import { Button } from "@/components/atoms/Button";
@@ -39,12 +40,16 @@ export const MessageModal = () => {
     summaryAccRef.current = "";
     setDraft("");
     setIsSummarizing(true);
+
     const observable = client.subscribe({
       query: ThreadSummaryDocument,
       variables: { threadId: activeThreadId as string }
     });
     const sub = observable.subscribe({
-      complete: () => setIsSummarizing(false),
+      complete: () => {
+        setIsSummarizing(false);
+        toast.success("Summary complete");
+      },
       error: () => setIsSummarizing(false),
       next: (result) => {
         const chunk = result.data?.summarizeThread ?? "";
@@ -80,7 +85,11 @@ export const MessageModal = () => {
     messages.length > 0 ? messages[messages.length - 1] : null;
 
   const [deleteMessageMutation, deleteMessageState] = useMutation(
-    DeleteMessageDocument
+    DeleteMessageDocument,
+    {
+      onCompleted: () => toast.success("Message deleted"),
+      onError: () => toast.error("Failed to delete message")
+    }
   );
 
   useEffect(() => {
