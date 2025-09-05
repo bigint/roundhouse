@@ -139,8 +139,6 @@ export type ThreadsPage = {
   __typename?: "ThreadsPage";
   cursor?: Maybe<Scalars["String"]["output"]>;
   items?: Maybe<Array<Thread>>;
-  /** @deprecated Use items */
-  threads?: Maybe<Array<Thread>>;
 };
 
 export type AuthorFieldsFragment = {
