@@ -20,21 +20,21 @@ const Home = () => {
   const [loadMoreError, setLoadMoreError] = useState<string | null>(null);
   const paginationRef = useRef<HTMLDivElement | null>(null);
 
-  const threadsQuery = useQuery(ThreadsDocument, {
+  const { data, error, refetch, fetchMore } = useQuery(ThreadsDocument, {
     fetchPolicy: "cache-and-network",
     skip: !user,
     variables: { cursor: null }
   });
 
   const loadMore = async () => {
-    const cursor = threadsQuery.data?.threads?.cursor ?? null;
+    const cursor = data?.threads?.cursor ?? null;
     if (!cursor) return;
 
     setLoadingMore(true);
     setLoadMoreError(null);
 
     try {
-      await threadsQuery.fetchMore({
+      await fetchMore({
         updateQuery: (
           prev: ThreadsQuery,
           { fetchMoreResult }: { fetchMoreResult?: ThreadsQuery }
@@ -51,7 +51,7 @@ const Home = () => {
               cursor: fetchMoreResult.threads?.cursor ?? null,
               items: [...prevThreads, ...deduped]
             }
-          } as ThreadsQuery;
+          };
         },
         variables: { cursor }
       });
@@ -69,7 +69,7 @@ const Home = () => {
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
-        const cursor = threadsQuery.data?.threads?.cursor ?? null;
+        const cursor = data?.threads?.cursor ?? null;
 
         if (entry.isIntersecting && cursor && !loadingMore) {
           void loadMore();
@@ -80,33 +80,30 @@ const Home = () => {
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [threadsQuery.data?.threads?.cursor, loadingMore, loadMore]);
+  }, [data?.threads?.cursor, loadingMore, loadMore]);
 
   return (
     <div className="flex min-h-dvh flex-col">
       <AppHeader />
       {user ? (
-        threadsQuery.error ? (
+        error ? (
           <div className="px-6 py-8">
             <div
               className="rounded-lg border border-red-300 bg-red-50 p-4 text-red-700"
               role="alert"
             >
               <p className="mb-4">
-                {threadsQuery.error instanceof Error
-                  ? threadsQuery.error.message
+                {error instanceof Error
+                  ? error.message
                   : "Failed to load threads."}
               </p>
-              <Button onClick={() => threadsQuery.refetch()}>Retry</Button>
+              <Button onClick={() => refetch()}>Retry</Button>
             </div>
           </div>
         ) : (
           <>
-            <ThreadsSummary
-              threadCount={threadsQuery.data?.threads?.items?.length ?? 0}
-            />
-
-            <ThreadGrid threads={threadsQuery.data?.threads?.items ?? []} />
+            <ThreadsSummary threadCount={data?.threads?.items?.length ?? 0} />
+            <ThreadGrid threads={data?.threads?.items ?? []} />
             <div className="mx-auto max-w-5xl px-6 pb-8">
               {loadMoreError ? (
                 <div className="mb-3 rounded-md border border-red-300 bg-red-50 p-3 text-red-700">
