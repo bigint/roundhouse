@@ -17,6 +17,7 @@ import { useThreadUIStore } from "@/components/stores/thread";
 import {
   DeleteMessageDocument,
   MessagesDocument,
+  type MessagesQuery,
   ThreadSummaryDocument,
   ThreadsDocument
 } from "@/graphql/generated/graphql";
@@ -68,9 +69,11 @@ export const MessageModal = () => {
 
   const threadList = threadsData?.threads?.items;
   const thread = activeThreadId
-    ? threadList?.find((t: any) => t.id === activeThreadId) || null
+    ? (threadList?.find((t) => (t?.id ?? "") === activeThreadId) ?? null)
     : null;
-  const messages = data?.messages || [];
+  const messages = (data?.messages ?? []) as NonNullable<
+    MessagesQuery["messages"]
+  >;
   const bodyRef = useRef<HTMLDivElement | null>(null);
   const virtRef = useRef<VirtualizerHandle | null>(null);
   const latestMessage =
@@ -167,7 +170,7 @@ export const MessageModal = () => {
             </div>
             <div className="min-h-0 flex-1 overflow-auto p-2" ref={bodyRef}>
               <Virtualizer overscan={6} ref={virtRef} scrollRef={bodyRef}>
-                {messages.map((m: any) => (
+                {messages.map((m) => (
                   <div key={m.id}>
                     <div className="group relative rounded-lg border border-transparent p-2 hover:border-gray-200">
                       <MessageItem message={m} timeVariant="datetime" />
@@ -178,7 +181,7 @@ export const MessageModal = () => {
                           onClick={() =>
                             deleteMessageMutation({
                               variables: {
-                                messageId: m.id,
+                                messageId: m.id as string,
                                 threadId: activeThreadId as string
                               }
                             })

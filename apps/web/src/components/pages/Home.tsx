@@ -6,7 +6,10 @@ import { AppHeader } from "@/components/organisms/AppHeader";
 import { MessageModal } from "@/components/organisms/MessageModal";
 import { ThreadGrid } from "@/components/organisms/ThreadGrid";
 import { ThreadsSummary } from "@/components/organisms/ThreadsSummary";
-import { ThreadsDocument } from "@/graphql/generated/graphql";
+import {
+  ThreadsDocument,
+  type ThreadsQuery
+} from "@/graphql/generated/graphql";
 import { useAuth } from "@/hooks/useAuth";
 import { useGlobalEvents } from "@/hooks/useGlobalEvents";
 
@@ -32,19 +35,23 @@ const Home = () => {
 
     try {
       await threadsQuery.fetchMore({
-        updateQuery: (prev: any, { fetchMoreResult }: any) => {
+        updateQuery: (
+          prev: ThreadsQuery,
+          { fetchMoreResult }: { fetchMoreResult?: ThreadsQuery }
+        ) => {
           if (!fetchMoreResult) return prev;
-          const prevThreads = prev.threads.items ?? [];
-          const newThreads = fetchMoreResult.threads.items.filter(
-            (t: any) => !prevThreads.find((pt: any) => pt.id === t.id)
+          const prevThreads = prev.threads?.items ?? [];
+          const nextThreads = fetchMoreResult.threads?.items ?? [];
+          const deduped = nextThreads.filter(
+            (t) => !prevThreads.find((pt) => pt?.id === t?.id)
           );
           return {
             threads: {
-              __typename: fetchMoreResult.threads.__typename,
-              cursor: fetchMoreResult.threads.cursor,
-              items: [...prevThreads, ...newThreads]
+              __typename: fetchMoreResult.threads?.__typename ?? "ThreadsPage",
+              cursor: fetchMoreResult.threads?.cursor ?? null,
+              items: [...prevThreads, ...deduped]
             }
-          };
+          } as ThreadsQuery;
         },
         variables: { cursor }
       });

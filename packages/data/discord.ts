@@ -51,10 +51,3 @@ export const toMessage = (m: DiscordLikeMessage): Message => ({
   isBot: Boolean(m.author.bot),
   threadId: m.channelID
 });
-
-export type AuthMeResponse = { user: Author | null };
-export type SuccessResponse = { success: true };
-export type MessagesResponse = { messages: Message[] };
-export type MessageResponse = { message: Message };
-export type ThreadsResponse = { threads: Thread[]; cursor: string | null };
-export type SendMessageRequest = { content: string };

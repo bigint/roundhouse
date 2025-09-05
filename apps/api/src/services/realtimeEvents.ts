@@ -32,8 +32,8 @@ const initRedisListener = async () => {
   }
 };
 
-const getRealtimeEventBus = async (): Promise<EventEmitter> => {
-  initRedisListener();
+const getRealtimeEventBus = (): EventEmitter => {
+  void initRedisListener();
   return redisBus;
 };
 

@@ -48,11 +48,6 @@ export const ThreadsPageRef = builder
   .implement({
     fields: (t) => ({
       cursor: t.exposeString("cursor", { nullable: true }),
-      items: t.field({ resolve: (r) => r.items, type: [ThreadRef] }),
-      threads: t.field({
-        deprecationReason: "Use items",
-        resolve: (r) => r.items,
-        type: [ThreadRef]
-      })
+      items: t.field({ resolve: (r) => r.items, type: [ThreadRef] })
     })
   });

@@ -9,7 +9,7 @@ builder.subscriptionFields((t) => ({
     resolve: (payload: AppEvent) => payload,
     subscribe: async (_root, _args, ctx) => {
       ensureAuth(ctx);
-      const bus = await getRealtimeEventBus();
+      const bus = getRealtimeEventBus();
 
       return createAsyncIterator<AppEvent>(
         (handler) => bus.on("event", handler),
