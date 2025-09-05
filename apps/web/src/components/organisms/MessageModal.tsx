@@ -91,17 +91,14 @@ export const MessageModal = () => {
     });
   }, [open, messages.length]);
 
-  useEffect(() => {
-    if (!open) {
-      summarySubRef.current?.unsubscribe();
-      setIsSummarizing(false);
-    }
-  }, [open, setIsSummarizing]);
-
   return (
     <Dialog.Root
       onOpenChange={(o: boolean) => {
-        if (!o) onClose();
+        if (!o) {
+          summarySubRef.current?.unsubscribe();
+          setIsSummarizing(false);
+          onClose();
+        }
       }}
       open={open}
     >
