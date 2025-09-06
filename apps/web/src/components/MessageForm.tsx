@@ -2,7 +2,7 @@ import { useMutation } from "@apollo/client/react";
 import { useEffect, useRef } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
-import { Button } from "@/components/atoms/Button";
+import { Button } from "@/components/Button";
 import { useThreadUIStore } from "@/components/stores/thread";
 import { SendMessageDocument } from "@/graphql/generated/graphql";
 

@@ -1,4 +1,4 @@
-import { AuthControls } from "@/components/molecules/AuthControls";
+import { AuthControls } from "@/components/AuthControls";
 
 export const AppHeader = () => {
   return (

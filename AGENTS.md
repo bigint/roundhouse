@@ -21,7 +21,7 @@
 
 - Language: TypeScript (strict). Path alias: `@/* → src/*`.
 - Formatting/Linting: Biome (spaces, no trailing commas, sorted imports/keys).
-- React: components `PascalCase` in `components/atoms|molecules|organisms`.
+- React: components `PascalCase` in `components/` (flat structure; no atoms/molecules/organisms). Use feature or `pages/`, `stores/` subfolders as needed.
 - Utilities/stores: `camelCase` for files and exports (e.g., `utils.ts`, `eventsStore.ts`).
 
 ## Testing Guidelines

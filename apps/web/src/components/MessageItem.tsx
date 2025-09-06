@@ -1,6 +1,6 @@
-import { Avatar } from "@/components/atoms/Avatar";
-import { BotBadge } from "@/components/atoms/BotBadge";
-import Markdown from "@/components/molecules/Markdown";
+import { Avatar } from "@/components/Avatar";
+import { BotBadge } from "@/components/BotBadge";
+import Markdown from "@/components/Markdown";
 import type { MessageFieldsFragment } from "@/graphql/generated/graphql";
 import { cn } from "@/utils";
 import { DATE_TIME_FORMAT, formatDate, TIME_FORMAT } from "@/utils/date";

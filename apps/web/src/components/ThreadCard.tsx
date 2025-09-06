@@ -3,7 +3,7 @@ import {
   ChevronRightIcon,
   ClockIcon
 } from "@heroicons/react/24/outline";
-import { MessageItem } from "@/components/molecules/MessageItem";
+import { MessageItem } from "@/components/MessageItem";
 import { useThreadUIStore } from "@/components/stores/thread";
 import type {
   MessageFieldsFragment,

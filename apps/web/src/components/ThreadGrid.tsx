@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ThreadCard } from "@/components/organisms/ThreadCard";
+import { ThreadCard } from "@/components/ThreadCard";
 import type { ThreadFieldsFragment } from "@/graphql/generated/graphql";
 
 type ThreadGridProps = {

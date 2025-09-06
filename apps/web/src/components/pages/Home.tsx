@@ -1,12 +1,12 @@
 import { useQuery } from "@apollo/client/react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { Button } from "@/components/atoms/Button";
-import { LoginPrompt } from "@/components/molecules/LoginPrompt";
-import { AppHeader } from "@/components/organisms/AppHeader";
-import { MessageModal } from "@/components/organisms/MessageModal";
-import { ThreadGrid } from "@/components/organisms/ThreadGrid";
-import { ThreadsSummary } from "@/components/organisms/ThreadsSummary";
+import { AppHeader } from "@/components/AppHeader";
+import { Button } from "@/components/Button";
+import { LoginPrompt } from "@/components/LoginPrompt";
+import { MessageModal } from "@/components/MessageModal";
+import { ThreadGrid } from "@/components/ThreadGrid";
+import { ThreadsSummary } from "@/components/ThreadsSummary";
 import {
   ThreadsDocument,
   type ThreadsQuery

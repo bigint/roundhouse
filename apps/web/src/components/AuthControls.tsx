@@ -1,5 +1,5 @@
-import { Avatar } from "@/components/atoms/Avatar";
-import { Button } from "@/components/atoms/Button";
+import { Avatar } from "@/components/Avatar";
+import { Button } from "@/components/Button";
 import { useAuth } from "@/hooks/useAuth";
 
 export const AuthControls = () => {

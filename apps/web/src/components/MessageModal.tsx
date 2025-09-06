@@ -10,10 +10,10 @@ import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import type { VirtualizerHandle } from "virtua";
 import { Virtualizer } from "virtua";
-import { Button } from "@/components/atoms/Button";
-import { Spinner } from "@/components/atoms/Spinner";
-import { MessageForm } from "@/components/molecules/MessageForm";
-import { MessageItem } from "@/components/molecules/MessageItem";
+import { Button } from "@/components/Button";
+import { MessageForm } from "@/components/MessageForm";
+import { MessageItem } from "@/components/MessageItem";
+import { Spinner } from "@/components/Spinner";
 import { useThreadUIStore } from "@/components/stores/thread";
 import {
   DeleteMessageDocument,
