@@ -8,7 +8,7 @@ type DiscordTokenResponse = {
   refresh_token?: string;
 };
 
-export type DiscordUser = {
+type DiscordUser = {
   id: string;
   username: string;
   avatar: string | null;
