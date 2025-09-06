@@ -45,16 +45,17 @@ const wsServer = new WebSocketServer({
 
 useServer(
   {
-    context: async (ctx) => {
-      return {
-        user: await getSessionUserFromRequest(
-          Array.isArray(ctx.extra.request.headers?.cookie)
-            ? ctx.extra.request.headers.cookie.join("; ")
-            : ctx.extra.request.headers?.cookie || ""
-        )
-      };
-    },
+    context: async (ctx) => ({
+      user: await getSessionUserFromRequest(
+        normalizeCookieHeader(ctx.extra.request.headers?.cookie)
+      )
+    }),
     schema
   },
   wsServer
 );
+
+function normalizeCookieHeader(value: string | string[] | undefined): string {
+  if (!value) return "";
+  return Array.isArray(value) ? value.join("; ") : value;
+}

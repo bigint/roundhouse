@@ -1,26 +1,22 @@
 import { Hono } from "hono";
 import { env } from "@/env";
 import { createSession } from "@/services/auth";
+import {
+  buildAuthorizeUrl,
+  discordAvatarUrl,
+  exchangeCodeForToken,
+  fetchDiscordUser,
+  safeDecodeRedirectState
+} from "@/services/discordOAuth";
 
 const app = new Hono();
 
-app.get("/", (ctx) => {
-  const state = encodeURIComponent(
-    new URL(ctx.req.query("redirect") || env.WEB_ORIGIN).toString()
-  );
-  const params = new URLSearchParams({
-    client_id: env.DISCORD_CLIENT_ID,
-    redirect_uri: env.DISCORD_REDIRECT_URI,
-    response_type: "code",
-    scope: "identify",
-    state
-  });
-
-  return ctx.redirect(
-    `https://discord.com/api/oauth2/authorize?${params.toString()}`,
+app.get("/", (ctx) =>
+  ctx.redirect(
+    buildAuthorizeUrl(ctx.req.query("redirect") || env.WEB_ORIGIN),
     302
-  );
-});
+  )
+);
 
 app.get("/callback", async (ctx) => {
   const code = ctx.req.query("code");
@@ -28,68 +24,22 @@ app.get("/callback", async (ctx) => {
   if (!code) return ctx.json({ error: "Missing code" }, 400);
 
   try {
-    const body = new URLSearchParams({
-      client_id: env.DISCORD_CLIENT_ID,
-      client_secret: env.DISCORD_CLIENT_SECRET,
-      code,
-      grant_type: "authorization_code",
-      redirect_uri: env.DISCORD_REDIRECT_URI
-    });
-
-    const tokenRes = await fetch("https://discord.com/api/oauth2/token", {
-      body,
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      method: "POST"
-    });
-
-    if (!tokenRes.ok) {
-      return ctx.json({ error: "Token exchange failed" }, 502);
-    }
-
-    const tokenJson = (await tokenRes.json()) as {
-      access_token: string;
-      token_type: string;
-      scope: string;
-      expires_in: number;
-      refresh_token?: string;
-    };
-
-    const meRes = await fetch("https://discord.com/api/users/@me", {
-      headers: { Authorization: `Bearer ${tokenJson.access_token}` }
-    });
-
-    if (!meRes.ok) {
-      return ctx.json({ error: "Failed to fetch user" }, 502);
-    }
-
-    const me = (await meRes.json()) as {
-      id: string;
-      username: string;
-      avatar: string | null;
-      discriminator?: string;
-    };
+    const token = await exchangeCodeForToken(code);
+    const me = await fetchDiscordUser(token.access_token);
 
     await createSession(ctx, {
-      avatarUrl: me.avatar
-        ? `https://cdn.discordapp.com/avatars/${me.id}/${me.avatar}.png`
-        : undefined,
+      avatarUrl: discordAvatarUrl(me),
       id: me.id,
       username: me.username
     });
 
-    const redirectTo = (() => {
-      try {
-        return new URL(
-          state ? decodeURIComponent(state) : env.WEB_ORIGIN
-        ).toString();
-      } catch {
-        return env.WEB_ORIGIN;
-      }
-    })();
-
+    const redirectTo = safeDecodeRedirectState(state, env.WEB_ORIGIN);
     return ctx.redirect(redirectTo, 302);
-  } catch {
-    return ctx.json({ error: "OAuth callback failed" }, 500);
+  } catch (err) {
+    const message =
+      err instanceof Error ? err.message : "OAuth callback failed";
+    const status = message.includes("Token exchange") ? 502 : 500;
+    return ctx.json({ error: message }, status);
   }
 });
 
