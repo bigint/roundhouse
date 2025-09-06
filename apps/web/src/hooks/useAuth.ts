@@ -25,6 +25,13 @@ export const useAuth = () => {
   )}`;
 
   const logout = async () => {
+    try {
+      await fetch(`${API_URL}/auth/logout`, {
+        credentials: "include",
+        method: "POST"
+      });
+    } catch {}
+
     setUser(null);
     try {
       await client.resetStore();

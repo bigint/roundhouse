@@ -30,6 +30,11 @@ export const createSession = async (ctx: Context, user: Author) => {
   setCookie(ctx, COOKIE_NAME, jwt, cookieOptions());
 };
 
+export const clearSession = async (ctx: Context) => {
+  const opts = cookieOptions();
+  setCookie(ctx, COOKIE_NAME, "", { ...opts, maxAge: 0 });
+};
+
 export const getSessionUserFromRequest = async (
   cookie: string
 ): Promise<Author | null> => {
