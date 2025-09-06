@@ -1,6 +1,5 @@
 import { useApolloClient, useQuery } from "@apollo/client/react";
 import { useEffect } from "react";
-import { toast } from "sonner";
 import { API_URL } from "@/config";
 import { MeDocument } from "@/graphql/generated/graphql";
 import { useAuthStore } from "@/store/authStore";
@@ -40,7 +39,6 @@ export const useAuth = () => {
     try {
       await client.refetchQueries({ include: [MeDocument] });
     } catch {}
-    toast.success("Logged out");
   };
 
   return { ...meQuery, loginUrl, logout, user } as const;

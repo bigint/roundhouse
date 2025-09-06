@@ -1,6 +1,5 @@
 import { useMutation } from "@apollo/client/react";
 import { useEffect, useRef } from "react";
-import { toast } from "sonner";
 import { z } from "zod";
 import { Button } from "@/components/Button";
 import { useThreadUIStore } from "@/components/stores/thread";
@@ -28,11 +27,7 @@ export const MessageForm = () => {
   }, [draft]);
 
   const [sendMutation, sendState] = useMutation(SendMessageDocument, {
-    onCompleted: () => {
-      setDraft("");
-      toast.success("Message sent");
-    },
-    onError: () => toast.error("Failed to send message")
+    onCompleted: () => setDraft("")
   });
 
   return (
