@@ -29,28 +29,28 @@ export const MessagesPanel = ({ activeThreadId, messages, loading }: Props) => {
       ref={scrollBodyRef}
     >
       {activeThreadId ? (
-        <Virtualizer overscan={6} ref={virtRef} scrollRef={scrollBodyRef}>
-          {messages.map((m) => (
-            <div className="rounded-lg p-2" key={m.id}>
-              <MessageItem message={m} timeVariant="datetime" />
-            </div>
-          ))}
-        </Virtualizer>
+        loading && messages.length === 0 ? (
+          <div className="flex h-full items-center justify-center p-4">
+            <Spinner />
+          </div>
+        ) : messages.length > 0 ? (
+          <Virtualizer overscan={6} ref={virtRef} scrollRef={scrollBodyRef}>
+            {messages.map((m) => (
+              <div className="rounded-lg p-2" key={m.id}>
+                <MessageItem message={m} timeVariant="datetime" />
+              </div>
+            ))}
+          </Virtualizer>
+        ) : (
+          <div className="flex items-center justify-center py-8 text-gray-500">
+            No messages yet
+          </div>
+        )
       ) : (
         <div className="flex h-full items-center justify-center text-gray-500">
           Select a ticket to view conversation
         </div>
       )}
-      {loading && messages.length === 0 ? (
-        <div className="flex items-center justify-center py-4 text-gray-600">
-          <Spinner className="mr-2" /> Loading messages...
-        </div>
-      ) : null}
-      {activeThreadId && messages.length === 0 && !loading ? (
-        <div className="flex items-center justify-center py-8 text-gray-500">
-          No messages yet
-        </div>
-      ) : null}
     </div>
   );
 };

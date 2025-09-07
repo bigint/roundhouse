@@ -3,7 +3,7 @@ import { BotBadge } from "@/components/BotBadge";
 import Markdown from "@/components/Markdown";
 import type { MessageFieldsFragment } from "@/graphql/generated/graphql";
 import { cn } from "@/utils";
-import { DATE_TIME_FORMAT, formatDate, TIME_FORMAT } from "@/utils/date";
+import { formatTimeAgo } from "@/utils/date";
 
 type MessageItemProps = {
   message: MessageFieldsFragment;
@@ -30,8 +30,8 @@ export const MessageItem = ({
         <span className="font-medium">{message.author?.username}</span>
         <span className="ml-2 text-gray-400 text-xs">
           {timeVariant === "datetime"
-            ? formatDate(message.createdAt ?? "", DATE_TIME_FORMAT)
-            : formatDate(message.createdAt ?? "", TIME_FORMAT)}
+            ? formatTimeAgo(message.createdAt ?? "")
+            : formatTimeAgo(message.createdAt ?? "")}
         </span>
         {message.isBot ? <BotBadge /> : null}
       </div>

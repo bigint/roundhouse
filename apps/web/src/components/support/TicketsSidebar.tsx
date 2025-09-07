@@ -10,6 +10,10 @@ type Props = {
   onQueryChange: (val: string) => void;
   activeThreadId: string | null;
   onSelect: (id: string) => void;
+  totalCount?: number | null;
+  hasMore?: boolean;
+  loadingMore?: boolean;
+  onLoadMore?: () => void;
 };
 
 export const TicketsSidebar = ({
@@ -19,7 +23,11 @@ export const TicketsSidebar = ({
   query,
   onQueryChange,
   activeThreadId,
-  onSelect
+  onSelect,
+  totalCount,
+  hasMore = false,
+  loadingMore = false,
+  onLoadMore
 }: Props) => {
   return (
     <aside className="hidden w-[320px] flex-col border-gray-200 border-r bg-gray-50/60 p-4 sm:flex">
@@ -41,25 +49,47 @@ export const TicketsSidebar = ({
             Failed to load tickets
           </div>
         ) : loading ? (
-          <div className="flex items-center justify-center py-6 text-gray-600">
-            <Spinner className="mr-2" /> Loading tickets...
+          <div className="flex h-full items-center justify-center p-4">
+            <Spinner />
           </div>
         ) : threads.length === 0 ? (
           <div className="rounded-md border border-gray-200 border-dashed p-6 text-center text-gray-500">
             No tickets yet
           </div>
         ) : (
-          threads.map((t) => (
-            <TicketListItem
-              active={(t.id ?? "") === (activeThreadId ?? "")}
-              key={t.id}
-              onClick={() => onSelect((t.id as string) || "")}
-              thread={t}
-            />
-          ))
+          <>
+            {threads.map((t) => (
+              <TicketListItem
+                active={(t.id ?? "") === (activeThreadId ?? "")}
+                key={t.id}
+                onClick={() => onSelect((t.id as string) || "")}
+                thread={t}
+              />
+            ))}
+            {hasMore ? (
+              <button
+                className="w-full rounded-md border border-gray-300 bg-white py-2 text-gray-700 text-sm hover:border-gray-400 disabled:cursor-not-allowed disabled:opacity-60"
+                disabled={loadingMore}
+                onClick={() => onLoadMore?.()}
+                type="button"
+              >
+                {loadingMore ? (
+                  <span className="inline-flex items-center gap-2">
+                    <Spinner className="size-3" /> Loading more...
+                  </span>
+                ) : (
+                  "Load more"
+                )}
+              </button>
+            ) : null}
+          </>
         )}
       </nav>
-      <div className="mt-3 text-gray-500 text-xs">{threads.length} total</div>
+      <div className="mt-3 text-gray-500 text-xs">
+        {typeof totalCount === "number"
+          ? `Showing ${threads.length} of ${totalCount} total`
+          : `${threads.length} total`}
+      </div>
     </aside>
   );
 };

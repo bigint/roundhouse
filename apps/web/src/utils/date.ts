@@ -1,7 +1,9 @@
 import dayjs from "dayjs";
+import relativeTime from "dayjs/plugin/relativeTime";
 
-export const DATE_TIME_FORMAT = "MMM D, YYYY h:mm A";
-export const TIME_FORMAT = "h:mm A";
+dayjs.extend(relativeTime);
 
-export const formatDate = (iso: string, format = DATE_TIME_FORMAT) =>
-  dayjs(iso).format(format);
+export const formatTimeAgo = (iso: string) => {
+  const d = dayjs(iso);
+  return d.isValid() ? d.fromNow() : "";
+};

@@ -10,6 +10,7 @@ Main operations implemented:
 
 - Query `me`: current user
 - Query `threads(cursor)`: paginated threads with latest message
+- Query `threadsCount`: total number of support threads
 - Query `messages(threadId)`: messages in a thread
 - Mutation `sendMessage(threadId, content)`: send a Discord message
 - Mutation `deleteMessage(threadId, messageId)`: delete a Discord message

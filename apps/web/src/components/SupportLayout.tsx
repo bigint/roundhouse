@@ -1,3 +1,4 @@
+import { gql } from "@apollo/client/core";
 import { useQuery } from "@apollo/client/react";
 import { useMemo, useState } from "react";
 import { AppHeader } from "@/components/AppHeader";
@@ -27,12 +28,52 @@ export const SupportLayout = () => {
   const {
     data: threadsData,
     loading: loadingThreads,
-    error: threadsError
+    error: threadsError,
+    fetchMore
   } = useQuery(ThreadsDocument, {
     fetchPolicy: "cache-and-network",
     skip: !user,
     variables: { cursor: null }
   });
+
+  const THREADS_COUNT = gql`
+    query ThreadsCount {
+      threadsCount
+    }
+  `;
+  const { data: threadsCountData } = useQuery<{ threadsCount: number }>(
+    THREADS_COUNT,
+    { skip: !user }
+  );
+
+  const [loadingMore, setLoadingMore] = useState(false);
+  const hasMore = Boolean(threadsData?.threads?.cursor);
+
+  const loadMore = async () => {
+    const cursor = threadsData?.threads?.cursor;
+    if (!cursor || loadingMore) return;
+    setLoadingMore(true);
+    try {
+      await fetchMore({
+        updateQuery: (prev, { fetchMoreResult }) => {
+          const prevItems = prev.threads?.items ?? [];
+          const nextItems = fetchMoreResult?.threads?.items ?? [];
+          const nextCursor = fetchMoreResult?.threads?.cursor ?? null;
+          return {
+            ...prev,
+            threads: {
+              __typename: prev.threads?.__typename || "ThreadsPage",
+              cursor: nextCursor,
+              items: [...prevItems, ...nextItems]
+            }
+          };
+        },
+        variables: { cursor }
+      });
+    } finally {
+      setLoadingMore(false);
+    }
+  };
 
   const threads = useMemo(
     () => (threadsData?.threads?.items ?? []) as ThreadFieldsFragment[],
@@ -80,11 +121,15 @@ export const SupportLayout = () => {
         <TicketsSidebar
           activeThreadId={activeThreadId}
           error={threadsError}
+          hasMore={hasMore}
           loading={loadingThreads}
+          loadingMore={loadingMore}
+          onLoadMore={loadMore}
           onQueryChange={setQuery}
           onSelect={(id) => setActiveThreadId(id)}
           query={query}
           threads={filteredThreads}
+          totalCount={threadsCountData?.threadsCount ?? null}
         />
         <main className="flex min-h-0 min-w-0 flex-1 flex-col">
           <ThreadHeader messagesCount={messages.length} thread={activeThread} />
