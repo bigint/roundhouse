@@ -91,9 +91,13 @@ export const TicketsSidebar = ({
               );
             }
             const t = threads[index];
-            if (!t) return <div />;
+
+            if (!t) {
+              return <div />;
+            }
+
             return (
-              <div className="py-3">
+              <div className="py-2">
                 <TicketListItem
                   active={(t.id ?? "") === (activeThreadId ?? "")}
                   onClick={() => setActiveThreadId((t.id as string) || "")}
@@ -105,9 +109,7 @@ export const TicketsSidebar = ({
         </VList>
       )}
       <div className="mt-3 text-gray-500 text-xs">
-        {typeof totalCount === "number"
-          ? `Showing ${threads.length} of ${totalCount} total`
-          : `${threads.length} total`}
+        Showing {threads.length} of {totalCount} total
       </div>
     </aside>
   );
