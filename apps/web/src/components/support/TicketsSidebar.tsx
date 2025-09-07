@@ -104,7 +104,7 @@ export const TicketsSidebar = ({
             const t = filteredThreads[index];
 
             if (!t) {
-              return null;
+              return <div />;
             }
 
             return (
