@@ -1,4 +1,4 @@
-import { ThreadListItemSkeleton } from "@/components/support/Skeletons";
+import { Spinner } from "@/components/Spinner";
 import TicketListItem from "@/components/support/TicketListItem";
 import type { ThreadFieldsFragment } from "@/graphql/generated/graphql";
 
@@ -41,10 +41,8 @@ export const TicketsSidebar = ({
             Failed to load tickets
           </div>
         ) : loading ? (
-          <div className="space-y-2 py-1">
-            {Array.from({ length: 8 }).map((_, i) => (
-              <ThreadListItemSkeleton key={i} />
-            ))}
+          <div className="flex items-center justify-center py-6 text-gray-600">
+            <Spinner className="mr-2" /> Loading tickets...
           </div>
         ) : threads.length === 0 ? (
           <div className="rounded-md border border-gray-200 border-dashed p-6 text-center text-gray-500">

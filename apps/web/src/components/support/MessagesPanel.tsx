@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import type { VirtualizerHandle } from "virtua";
 import { Virtualizer } from "virtua";
 import { MessageItem } from "@/components/MessageItem";
-import { MessageSkeleton } from "@/components/support/Skeletons";
+import { Spinner } from "@/components/Spinner";
 import type { MessagesQuery } from "@/graphql/generated/graphql";
 
 type Props = {
@@ -42,10 +42,8 @@ export const MessagesPanel = ({ activeThreadId, messages, loading }: Props) => {
         </div>
       )}
       {loading && messages.length === 0 ? (
-        <div className="space-y-2 py-1">
-          {Array.from({ length: 10 }).map((_, i) => (
-            <MessageSkeleton key={i} />
-          ))}
+        <div className="flex items-center justify-center py-4 text-gray-600">
+          <Spinner className="mr-2" /> Loading messages...
         </div>
       ) : null}
       {activeThreadId && messages.length === 0 && !loading ? (
