@@ -33,9 +33,15 @@ export const TicketsSidebar = ({
   const setActiveThreadId = useThreadUIStore((s) => s.setActiveThreadId);
 
   const handleScroll = () => {
-    if (!hasMore || loading || loadingMore) return;
+    if (!hasMore || loading || loadingMore) {
+      return;
+    }
+
     const v = vlistRef.current;
-    if (!v) return;
+    if (!v) {
+      return;
+    }
+
     const threshold = 24; // px from bottom
     const offset = v.scrollOffset;
     const size = v.scrollSize;
