@@ -6,8 +6,7 @@ builder.queryFields((t) => ({
   threadsCount: t.field({
     resolve: async (_root, _args, ctx) => {
       ensureAuth(ctx);
-      const count = await prisma.thread.count();
-      return count;
+      return await prisma.thread.count();
     },
     type: "Int"
   })
