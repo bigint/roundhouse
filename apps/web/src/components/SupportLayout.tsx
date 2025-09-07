@@ -1,4 +1,8 @@
 import { useQuery } from "@apollo/client/react";
+import {
+  ChatBubbleLeftRightIcon,
+  ClockIcon
+} from "@heroicons/react/24/outline";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { VirtualizerHandle } from "virtua";
 import { Virtualizer } from "virtua";
@@ -8,7 +12,6 @@ import { MessageForm } from "@/components/MessageForm";
 import { MessageItem } from "@/components/MessageItem";
 import { Spinner } from "@/components/Spinner";
 import { useThreadUIStore } from "@/components/stores/thread";
-import { ChatBubbleLeftRightIcon, ClockIcon } from "@heroicons/react/24/outline";
 import {
   MessagesDocument,
   type MessagesQuery,
@@ -189,7 +192,10 @@ export const SupportLayout = () => {
                   <span className="inline-flex items-center gap-1">
                     <ClockIcon aria-hidden className="size-3" />
                     <time className="tabular-nums">
-                      {formatDate(activeThread.createdAt ?? "", DATE_TIME_FORMAT)}
+                      {formatDate(
+                        activeThread.createdAt ?? "",
+                        DATE_TIME_FORMAT
+                      )}
                     </time>
                   </span>
                   <span className="inline-flex items-center gap-1">
