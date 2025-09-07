@@ -32,6 +32,7 @@ export const SupportLayout = () => {
     fetchMore
   } = useQuery(ThreadsDocument, {
     fetchPolicy: "cache-and-network",
+    notifyOnNetworkStatusChange: true,
     skip: !user,
     variables: { cursor: null }
   });
@@ -82,11 +83,9 @@ export const SupportLayout = () => {
 
   const filteredThreads = useMemo(
     () =>
-      threads
-        .filter((t) =>
-          (t.title ?? "").toLowerCase().includes(query.trim().toLowerCase())
-        )
-        .slice(0, 200),
+      threads.filter((t) =>
+        (t.title ?? "").toLowerCase().includes(query.trim().toLowerCase())
+      ),
     [threads, query]
   );
 
@@ -122,7 +121,7 @@ export const SupportLayout = () => {
           activeThreadId={activeThreadId}
           error={threadsError}
           hasMore={hasMore}
-          loading={loadingThreads}
+          loading={loadingThreads && threads.length === 0}
           loadingMore={loadingMore}
           onLoadMore={loadMore}
           onQueryChange={setQuery}
