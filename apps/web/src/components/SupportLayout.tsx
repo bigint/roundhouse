@@ -3,7 +3,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { VirtualizerHandle } from "virtua";
 import { Virtualizer } from "virtua";
 import { AppHeader } from "@/components/AppHeader";
-import { Button } from "@/components/Button";
 import { LoginPrompt } from "@/components/LoginPrompt";
 import { MessageForm } from "@/components/MessageForm";
 import { MessageItem } from "@/components/MessageItem";
@@ -128,7 +127,6 @@ export const SupportLayout = () => {
     <div className="flex h-dvh flex-col overflow-hidden">
       <AppHeader />
       <div className="flex min-h-0 flex-1">
-        {/* Sidebar: filters + ticket list */}
         <aside className="hidden w-[320px] flex-col border-gray-200 border-r bg-gray-50/60 p-4 sm:flex">
           <div className="mb-3 font-semibold text-gray-900">Tickets</div>
           <div className="mb-3">
@@ -170,8 +168,6 @@ export const SupportLayout = () => {
             {threads.length} total
           </div>
         </aside>
-
-        {/* Main: ticket details + conversation */}
         <main className="flex min-h-0 min-w-0 flex-1 flex-col">
           <div className="flex items-center justify-between border-gray-200 border-b bg-white px-5 py-3">
             <div className="min-w-0">
@@ -190,11 +186,6 @@ export const SupportLayout = () => {
                 )}
               </div>
             </div>
-            {activeThread ? (
-              <div className="flex items-center gap-2">
-                <Button size="sm">New bot message</Button>
-              </div>
-            ) : null}
           </div>
           <section className="flex min-h-0 flex-1 flex-col">
             <div
