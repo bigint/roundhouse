@@ -112,6 +112,13 @@ export type ThreadsQuery = {
   } | null;
 };
 
+export type ThreadsCountQueryVariables = Exact<{ [key: string]: never }>;
+
+export type ThreadsCountQuery = {
+  __typename?: "Query";
+  threadsCount?: number | null;
+};
+
 export type AppEventSubscriptionVariables = Exact<{ [key: string]: never }>;
 
 export type AppEventSubscription = {
@@ -702,6 +709,22 @@ export const ThreadsDocument = {
   ],
   kind: "Document"
 } as unknown as DocumentNode<ThreadsQuery, ThreadsQueryVariables>;
+export const ThreadsCountDocument = {
+  definitions: [
+    {
+      kind: "OperationDefinition",
+      name: { kind: "Name", value: "ThreadsCount" },
+      operation: "query",
+      selectionSet: {
+        kind: "SelectionSet",
+        selections: [
+          { kind: "Field", name: { kind: "Name", value: "threadsCount" } }
+        ]
+      }
+    }
+  ],
+  kind: "Document"
+} as unknown as DocumentNode<ThreadsCountQuery, ThreadsCountQueryVariables>;
 export const AppEventDocument = {
   definitions: [
     {

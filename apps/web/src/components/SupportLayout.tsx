@@ -1,4 +1,3 @@
-import { gql } from "@apollo/client/core";
 import { useQuery } from "@apollo/client/react";
 import { useMemo, useState } from "react";
 import { AppHeader } from "@/components/AppHeader";
@@ -12,6 +11,7 @@ import {
   MessagesDocument,
   type MessagesQuery,
   type ThreadFieldsFragment,
+  ThreadsCountDocument,
   ThreadsDocument
 } from "@/graphql/generated/graphql";
 import { useAuth } from "@/hooks/useAuth";
@@ -34,15 +34,9 @@ export const SupportLayout = () => {
     variables: { cursor: null }
   });
 
-  const THREADS_COUNT = gql`
-    query ThreadsCount {
-      threadsCount
-    }
-  `;
-  const { data: threadsCountData } = useQuery<{ threadsCount: number }>(
-    THREADS_COUNT,
-    { skip: !user }
-  );
+  const { data: threadsCountData } = useQuery(ThreadsCountDocument, {
+    skip: !user
+  });
 
   const [loadingMore, setLoadingMore] = useState(false);
   const hasMore = Boolean(threadsData?.threads?.cursor);
