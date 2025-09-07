@@ -11,6 +11,7 @@ const config: CodegenConfig = {
       config: {
         addDocBlocks: false,
         disableDescriptions: true,
+        onlyOperationTypes: true,
         useTypeImports: true
       },
       plugins: ["typescript", "typescript-operations", "typed-document-node"]

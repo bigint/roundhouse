@@ -12,7 +12,6 @@ import infoLogger from "./middlewares/infoLogger";
 import authRouter from "./routes/auth";
 import ping from "./routes/ping";
 import { getSessionUserFromRequest } from "./services/auth";
-import { Status } from "./utils/constants";
 
 const app = new Hono();
 
@@ -30,9 +29,7 @@ app.get("/ping", ping);
 app.all("/graphql", async (c) => yoga.fetch(c.req.raw));
 app.route("/auth", authRouter);
 
-app.notFound((ctx) =>
-  ctx.json({ error: "Not Found", status: Status.Error }, 404)
-);
+app.notFound((ctx) => ctx.json({ error: "Not Found" }, 404));
 
 const server = serve({ fetch: app.fetch, port: env.PORT }, (info) => {
   console.info(`Server running on port ${info.port}`);

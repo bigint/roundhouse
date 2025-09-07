@@ -28,19 +28,6 @@ export type Scalars = {
   Float: { input: number; output: number };
 };
 
-export type AppEvent =
-  | MessageCreateEvent
-  | MessageDeleteEvent
-  | ThreadCreateEvent
-  | ThreadDeleteEvent;
-
-export type Author = {
-  __typename?: "Author";
-  avatarUrl?: Maybe<Scalars["String"]["output"]>;
-  id?: Maybe<Scalars["ID"]["output"]>;
-  username?: Maybe<Scalars["String"]["output"]>;
-};
-
 export enum DiscordEvent {
   MessageCreate = "MessageCreate",
   MessageDelete = "MessageDelete",
@@ -48,98 +35,6 @@ export enum DiscordEvent {
   ThreadCreate = "ThreadCreate",
   ThreadDelete = "ThreadDelete"
 }
-
-export type Message = {
-  __typename?: "Message";
-  author?: Maybe<Author>;
-  content?: Maybe<Scalars["String"]["output"]>;
-  createdAt?: Maybe<Scalars["String"]["output"]>;
-  id?: Maybe<Scalars["ID"]["output"]>;
-  isBot?: Maybe<Scalars["Boolean"]["output"]>;
-  threadId?: Maybe<Scalars["ID"]["output"]>;
-};
-
-export type MessageCreateEvent = {
-  __typename?: "MessageCreateEvent";
-  message?: Maybe<Message>;
-  type?: Maybe<DiscordEvent>;
-};
-
-export type MessageDeleteEvent = {
-  __typename?: "MessageDeleteEvent";
-  messageId?: Maybe<Scalars["ID"]["output"]>;
-  threadId?: Maybe<Scalars["ID"]["output"]>;
-  type?: Maybe<DiscordEvent>;
-};
-
-export type Mutation = {
-  __typename?: "Mutation";
-  deleteMessage?: Maybe<Scalars["Boolean"]["output"]>;
-  sendMessage?: Maybe<Scalars["Boolean"]["output"]>;
-};
-
-export type MutationDeleteMessageArgs = {
-  messageId: Scalars["ID"]["input"];
-  threadId: Scalars["ID"]["input"];
-};
-
-export type MutationSendMessageArgs = {
-  content: Scalars["String"]["input"];
-  threadId: Scalars["ID"]["input"];
-};
-
-export type Query = {
-  __typename?: "Query";
-  me?: Maybe<Author>;
-  messages?: Maybe<Array<Message>>;
-  threads?: Maybe<ThreadsPage>;
-};
-
-export type QueryMessagesArgs = {
-  threadId: Scalars["ID"]["input"];
-};
-
-export type QueryThreadsArgs = {
-  cursor?: InputMaybe<Scalars["String"]["input"]>;
-};
-
-export type Subscription = {
-  __typename?: "Subscription";
-  appEvent?: Maybe<AppEvent>;
-  summarizeThread?: Maybe<Scalars["String"]["output"]>;
-};
-
-export type SubscriptionSummarizeThreadArgs = {
-  threadId: Scalars["ID"]["input"];
-};
-
-export type Thread = {
-  __typename?: "Thread";
-  createdAt?: Maybe<Scalars["String"]["output"]>;
-  id?: Maybe<Scalars["ID"]["output"]>;
-  latestMessage?: Maybe<Message>;
-  messageCount?: Maybe<Scalars["Int"]["output"]>;
-  parentId?: Maybe<Scalars["String"]["output"]>;
-  title?: Maybe<Scalars["String"]["output"]>;
-};
-
-export type ThreadCreateEvent = {
-  __typename?: "ThreadCreateEvent";
-  thread?: Maybe<Thread>;
-  type?: Maybe<DiscordEvent>;
-};
-
-export type ThreadDeleteEvent = {
-  __typename?: "ThreadDeleteEvent";
-  threadId?: Maybe<Scalars["ID"]["output"]>;
-  type?: Maybe<DiscordEvent>;
-};
-
-export type ThreadsPage = {
-  __typename?: "ThreadsPage";
-  cursor?: Maybe<Scalars["String"]["output"]>;
-  items?: Maybe<Array<Thread>>;
-};
 
 export type AuthorFieldsFragment = {
   __typename?: "Author";
