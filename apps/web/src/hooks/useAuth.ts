@@ -11,11 +11,15 @@ export const useAuth = () => {
   const meQuery = useQuery(MeDocument);
 
   useEffect(() => {
-    if (meQuery.data) setUser(meQuery.data.me ?? null);
+    if (meQuery.data) {
+      setUser(meQuery.data.me ?? null);
+    }
   }, [meQuery.data, setUser]);
 
   useEffect(() => {
-    if (meQuery.error) setUser(null);
+    if (meQuery.error) {
+      setUser(null);
+    }
   }, [meQuery.error, setUser]);
 
   const user = meQuery.data?.me ?? userFromStore ?? null;

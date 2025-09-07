@@ -250,8 +250,9 @@ const upsertThreads = async (threads: DiscordThread[]) => {
         where: { id: row.id }
       })
       .then((res) => {
-        if (res.createdAt.getTime() === row.createdAt.getTime()) inserted++;
-        else updated++;
+        if (res.createdAt.getTime() === row.createdAt.getTime()) {
+          inserted++;
+        } else updated++;
       })
       .catch((e) => {
         console.error(`[BACKFILL] Failed upsert for thread ${t.id}`, e);
