@@ -1,3 +1,4 @@
+import { Avatar } from "@/components/Avatar";
 import { CountMeta, MetaRow, TimestampMeta } from "@/components/support/Meta";
 import type { ThreadFieldsFragment } from "@/graphql/generated/graphql";
 
@@ -9,6 +10,8 @@ type Props = {
 
 export const TicketListItem = ({ thread, active = false, onClick }: Props) => {
   const updatedAt = thread.latestMessage?.createdAt ?? thread.createdAt ?? "";
+  const last = thread.latestMessage ?? null;
+
   return (
     <button
       className={[
@@ -26,6 +29,12 @@ export const TicketListItem = ({ thread, active = false, onClick }: Props) => {
           <div className="truncate font-medium text-gray-900">
             {thread.title ?? "Untitled ticket"}
           </div>
+          {last ? (
+            <div className="mt-1 mb-2 flex items-center gap-2 text-gray-600 text-xs">
+              <Avatar author={last.author ?? null} size="sm" />
+              <span className="truncate">{last.content ?? ""}</span>
+            </div>
+          ) : null}
           <MetaRow>
             <TimestampMeta iso={updatedAt} />
             <CountMeta count={thread.messageCount ?? 0} label="msgs" />

@@ -83,7 +83,7 @@ export const TicketsSidebar = ({
             const isLoader = loadingMore && index === threads.length;
             if (isLoader) {
               return (
-                <div className="flex w-full items-center justify-center py-2 text-gray-600 text-sm">
+                <div className="flex w-full items-center justify-center py-3 text-gray-600 text-sm">
                   <span className="inline-flex items-center gap-2">
                     <Spinner className="size-3" /> Loading more...
                   </span>
@@ -93,7 +93,7 @@ export const TicketsSidebar = ({
             const t = threads[index];
             if (!t) return <div />;
             return (
-              <div className="pb-2">
+              <div className="py-3">
                 <TicketListItem
                   active={(t.id ?? "") === (activeThreadId ?? "")}
                   onClick={() => setActiveThreadId((t.id as string) || "")}
