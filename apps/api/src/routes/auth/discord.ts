@@ -25,7 +25,9 @@ app.get("/", (ctx) => {
 app.get("/callback", async (ctx) => {
   const code = ctx.req.query("code");
   const state = ctx.req.query("state");
-  if (!code) return ctx.json({ error: "Missing code" }, 400);
+  if (!code) {
+    return ctx.json({ error: "Missing code" }, 400);
+  }
 
   try {
     const body = new URLSearchParams({

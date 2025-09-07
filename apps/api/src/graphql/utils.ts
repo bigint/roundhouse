@@ -1,7 +1,9 @@
 import type { Author, Message } from "@roundhouse/data/discord";
 
 export const ensureAuth = (ctx: { user: Author | null }) => {
-  if (!ctx.user) throw new Error("Unauthorized");
+  if (!ctx.user) {
+    throw new Error("Unauthorized");
+  }
   return ctx.user;
 };
 
@@ -40,8 +42,9 @@ export function createAsyncIterator<T>(
 
       const handler = (value: T) => {
         const next = pending.shift();
-        if (next) next({ done: false, value });
-        else queue.push(value);
+        if (next) {
+          next({ done: false, value });
+        } else queue.push(value);
       };
 
       add(handler);
@@ -49,8 +52,9 @@ export function createAsyncIterator<T>(
       const next = () =>
         new Promise<IteratorResult<T>>((resolve) => {
           const value = queue.shift();
-          if (value !== undefined) resolve({ done: false, value });
-          else pending.push(resolve);
+          if (value !== undefined) {
+            resolve({ done: false, value });
+          } else pending.push(resolve);
         });
 
       const returnFn = () => {

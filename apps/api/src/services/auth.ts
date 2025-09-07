@@ -39,15 +39,21 @@ export const getSessionUserFromRequest = async (
   cookie: string
 ): Promise<Author | null> => {
   try {
-    if (!cookie) return null;
+    if (!cookie) {
+      return null;
+    }
     const token = cookie
       .split(";")
       .map((c) => c.trim())
       .map((c) => c.split("="))
       .find(([k]) => k === COOKIE_NAME)?.[1];
-    if (!token) return null;
+    if (!token) {
+      return null;
+    }
     const payload = (await verify(token, env.AUTH_SECRET)) as JwtPayload;
-    if (!payload?.sub) return null;
+    if (!payload?.sub) {
+      return null;
+    }
     return {
       avatarUrl: payload.avatarUrl,
       id: payload.sub,

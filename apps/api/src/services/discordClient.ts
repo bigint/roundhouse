@@ -33,7 +33,9 @@ const createRestWrapper = () => {
 };
 
 export const getDiscordClient = async () => {
-  if (cached) return cached;
+  if (cached) {
+    return cached;
+  }
   cached = createRestWrapper();
   return cached;
 };

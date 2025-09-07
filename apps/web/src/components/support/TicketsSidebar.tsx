@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useMemo, useRef, useState } from "react";
 import { VList, type VListHandle } from "virtua";
 import { Spinner } from "@/components/Spinner";
 import TicketListItem from "@/components/support/TicketListItem";
@@ -9,8 +9,6 @@ type Props = {
   threads: ThreadFieldsFragment[];
   loading: boolean;
   error?: unknown;
-  query: string;
-  onQueryChange: (val: string) => void;
   totalCount?: number | null;
   hasMore?: boolean;
   loadingMore?: boolean;
@@ -21,16 +19,23 @@ export const TicketsSidebar = ({
   threads,
   loading,
   error,
-  query,
-  onQueryChange,
   totalCount,
   hasMore = false,
   loadingMore = false,
   onLoadMore
 }: Props) => {
   const vlistRef = useRef<VListHandle | null>(null);
+  const [query, setQuery] = useState("");
   const activeThreadId = useThreadUIStore((s) => s.activeThreadId);
   const setActiveThreadId = useThreadUIStore((s) => s.setActiveThreadId);
+
+  const filteredThreads = useMemo(
+    () =>
+      threads.filter((t) =>
+        (t.title ?? "").toLowerCase().includes(query.trim().toLowerCase())
+      ),
+    [threads, query]
+  );
 
   const handleScroll = () => {
     if (!hasMore || loading || loadingMore) {
@@ -58,7 +63,7 @@ export const TicketsSidebar = ({
         <input
           aria-label="Search tickets"
           className="h-9 w-full rounded-md border border-gray-300 bg-white px-3 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-100"
-          onChange={(e) => onQueryChange(e.target.value)}
+          onChange={(e) => setQuery(e.target.value)}
           placeholder="Search by title"
           type="text"
           value={query}
@@ -73,20 +78,20 @@ export const TicketsSidebar = ({
         <div className="flex h-full items-center justify-center p-4">
           <Spinner />
         </div>
-      ) : threads.length === 0 ? (
+      ) : filteredThreads.length === 0 ? (
         <div className="rounded-md border border-gray-200 border-dashed p-6 text-center text-gray-500">
           No tickets yet
         </div>
       ) : (
         <VList
           className="min-h-0 flex-1 overflow-y-auto overscroll-contain pr-1"
-          count={threads.length + (loadingMore ? 1 : 0)}
+          count={filteredThreads.length + (loadingMore ? 1 : 0)}
           onScroll={handleScroll}
           overscan={6}
           ref={vlistRef}
         >
           {(index) => {
-            const isLoader = loadingMore && index === threads.length;
+            const isLoader = loadingMore && index === filteredThreads.length;
             if (isLoader) {
               return (
                 <div className="flex w-full items-center justify-center py-3 text-gray-600 text-sm">
@@ -96,7 +101,7 @@ export const TicketsSidebar = ({
                 </div>
               );
             }
-            const t = threads[index];
+            const t = filteredThreads[index];
 
             if (!t) {
               return <div />;
@@ -115,7 +120,7 @@ export const TicketsSidebar = ({
         </VList>
       )}
       <div className="mt-3 text-gray-500 text-xs">
-        Showing {threads.length} of {totalCount} total
+        Showing {filteredThreads.length} of {totalCount} total
       </div>
     </aside>
   );

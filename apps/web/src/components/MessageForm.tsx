@@ -17,7 +17,9 @@ export const MessageForm = () => {
 
   const resizeTextarea = () => {
     const el = textareaRef.current;
-    if (!el) return;
+    if (!el) {
+      return;
+    }
     el.style.height = "auto";
     el.style.height = `${Math.min(el.scrollHeight, 400)}px`;
   };
@@ -36,7 +38,9 @@ export const MessageForm = () => {
       onSubmit={(e) => {
         e.preventDefault();
         const parsed = messageInputSchema.safeParse({ content: draft });
-        if (!parsed.success) return;
+        if (!parsed.success) {
+          return;
+        }
         sendMutation({
           variables: {
             content: parsed.data.content,

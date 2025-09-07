@@ -53,7 +53,9 @@ builder.subscriptionFields((t) => ({
 
         for await (const part of completion) {
           const delta = part.choices?.[0]?.delta?.content ?? "";
-          if (delta) yield delta;
+          if (delta) {
+            yield delta;
+          }
         }
       }
 

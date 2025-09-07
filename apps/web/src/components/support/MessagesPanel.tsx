@@ -16,7 +16,9 @@ export const MessagesPanel = ({ activeThreadId, messages, loading }: Props) => {
   const virtRef = useRef<VirtualizerHandle | null>(null);
 
   useEffect(() => {
-    if (!activeThreadId) return;
+    if (!activeThreadId) {
+      return;
+    }
     requestAnimationFrame(() => {
       const idx = messages.length > 0 ? messages.length - 1 : 0;
       virtRef.current?.scrollToIndex(idx, { align: "end" });

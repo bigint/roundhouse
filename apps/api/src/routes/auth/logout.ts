@@ -11,7 +11,9 @@ app.post("/", async (ctx) => {
 app.get("/", async (ctx) => {
   await clearSession(ctx);
   const redirect = ctx.req.query("redirect");
-  if (redirect) return ctx.redirect(redirect, 302);
+  if (redirect) {
+    return ctx.redirect(redirect, 302);
+  }
   return ctx.json({ ok: true });
 });
 

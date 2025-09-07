@@ -5,7 +5,9 @@ import { useAuth } from "@/hooks/useAuth";
 export const AuthControls = () => {
   const { user, logout, loading } = useAuth();
 
-  if (loading) return null;
+  if (loading) {
+    return null;
+  }
 
   if (!user) {
     return null;

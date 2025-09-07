@@ -6,7 +6,9 @@ const redisBus = new EventEmitter();
 redisBus.setMaxListeners(0);
 
 const initRedisListener = async () => {
-  if (redisInitialized) return;
+  if (redisInitialized) {
+    return;
+  }
   const sub = getRedisSubscriber();
 
   if (!sub) {

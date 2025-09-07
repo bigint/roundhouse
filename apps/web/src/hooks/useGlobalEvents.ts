@@ -13,7 +13,9 @@ export const useGlobalEvents = (enabled: boolean) => {
   const sub = useSubscription(AppEventDocument, {
     onData: ({ data, client }) => {
       const evt = data.data?.appEvent;
-      if (!evt) return;
+      if (!evt) {
+        return;
+      }
 
       const updateMessages = (
         threadId: string,
@@ -24,9 +26,13 @@ export const useGlobalEvents = (enabled: boolean) => {
         client.cache.updateQuery(
           { query: MessagesDocument, variables: { threadId } },
           (prev: MessagesQuery | null) => {
-            if (!prev?.messages) return prev;
+            if (!prev?.messages) {
+              return prev;
+            }
             const next = updater(prev.messages);
-            if (!next) return prev;
+            if (!next) {
+              return prev;
+            }
             return { ...prev, messages: next };
           }
         );
@@ -42,9 +48,13 @@ export const useGlobalEvents = (enabled: boolean) => {
         client.cache.updateQuery(
           { query: ThreadsDocument, variables: { cursor: null } },
           (prev: ThreadsQuery | null) => {
-            if (!prev?.threads?.items) return prev;
+            if (!prev?.threads?.items) {
+              return prev;
+            }
             const nextThreads = updater(prev.threads.items);
-            if (!nextThreads) return prev;
+            if (!nextThreads) {
+              return prev;
+            }
             return {
               ...prev,
               threads: { ...prev.threads, items: nextThreads }
@@ -57,7 +67,9 @@ export const useGlobalEvents = (enabled: boolean) => {
         case "MessageCreateEvent": {
           const msg = evt.message;
           const threadId = msg?.threadId ?? "";
-          if (!msg || !threadId) break;
+          if (!msg || !threadId) {
+            break;
+          }
 
           updateMessages(threadId, (messages) => {
             const exists = messages.some((m) => m?.id === msg.id);
@@ -69,7 +81,9 @@ export const useGlobalEvents = (enabled: boolean) => {
 
           updateThreads((threads) => {
             const idx = threads.findIndex((t) => t?.id === threadId);
-            if (idx < 0) return;
+            if (idx < 0) {
+              return;
+            }
             const t = threads[idx];
             const next = threads.slice();
             next[idx] = {
@@ -84,7 +98,9 @@ export const useGlobalEvents = (enabled: boolean) => {
 
         case "MessageDeleteEvent": {
           const { messageId, threadId } = evt;
-          if (!threadId) break;
+          if (!threadId) {
+            break;
+          }
 
           updateMessages(threadId, (messages) =>
             messages.filter((m) => m?.id !== messageId)
@@ -92,7 +108,9 @@ export const useGlobalEvents = (enabled: boolean) => {
 
           updateThreads((threads) => {
             const idx = threads.findIndex((t) => t?.id === threadId);
-            if (idx < 0) return;
+            if (idx < 0) {
+              return;
+            }
             const t = threads[idx];
             const next = threads.slice();
             next[idx] = {
@@ -106,9 +124,13 @@ export const useGlobalEvents = (enabled: boolean) => {
 
         case "ThreadCreateEvent": {
           const thread = evt.thread;
-          if (!thread?.id) break;
+          if (!thread?.id) {
+            break;
+          }
           updateThreads((threads) => {
-            if (threads.find((t) => t?.id === thread.id)) return;
+            if (threads.find((t) => t?.id === thread.id)) {
+              return;
+            }
             return [thread, ...threads];
           });
           break;
@@ -116,7 +138,9 @@ export const useGlobalEvents = (enabled: boolean) => {
 
         case "ThreadDeleteEvent": {
           const { threadId } = evt;
-          if (!threadId) break;
+          if (!threadId) {
+            break;
+          }
           updateThreads((threads) => threads.filter((t) => t?.id !== threadId));
           break;
         }
@@ -134,7 +158,9 @@ export const useGlobalEvents = (enabled: boolean) => {
   useEffect(() => {
     const connected = Boolean(!sub.error);
     setGlobalConnected(connected);
-    if (lastConnectedRef.current === connected) return;
+    if (lastConnectedRef.current === connected) {
+      return;
+    }
     lastConnectedRef.current = connected;
   }, [sub.error, setGlobalConnected]);
 

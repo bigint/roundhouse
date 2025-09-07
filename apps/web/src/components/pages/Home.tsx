@@ -4,7 +4,9 @@ import { useAuth } from "@/hooks/useAuth";
 
 const Home = () => {
   const { user } = useAuth();
-  if (!user) return <LoginPrompt />;
+  if (!user) {
+    return <LoginPrompt />;
+  }
   return <SupportLayout />;
 };
 

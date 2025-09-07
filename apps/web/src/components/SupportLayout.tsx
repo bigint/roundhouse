@@ -19,10 +19,9 @@ import { useGlobalEvents } from "@/hooks/useGlobalEvents";
 
 export const SupportLayout = () => {
   const { user } = useAuth();
-  useGlobalEvents(Boolean(user));
-
-  const [query, setQuery] = useState("");
   const activeThreadId = useThreadUIStore((s) => s.activeThreadId);
+
+  useGlobalEvents(Boolean(user));
 
   const {
     data: threadsData,
@@ -50,7 +49,9 @@ export const SupportLayout = () => {
 
   const loadMore = async () => {
     const cursor = threadsData?.threads?.cursor;
-    if (!cursor || loadingMore) return;
+    if (!cursor || loadingMore) {
+      return;
+    }
     setLoadingMore(true);
     try {
       await fetchMore({
@@ -77,14 +78,6 @@ export const SupportLayout = () => {
   const threads = useMemo(
     () => (threadsData?.threads?.items ?? []) as ThreadFieldsFragment[],
     [threadsData]
-  );
-
-  const filteredThreads = useMemo(
-    () =>
-      threads.filter((t) =>
-        (t.title ?? "").toLowerCase().includes(query.trim().toLowerCase())
-      ),
-    [threads, query]
   );
 
   const { data: messagesData, loading: loadingMessages } = useQuery(
@@ -118,9 +111,7 @@ export const SupportLayout = () => {
           loading={loadingThreads && threads.length === 0}
           loadingMore={loadingMore}
           onLoadMore={loadMore}
-          onQueryChange={setQuery}
-          query={query}
-          threads={filteredThreads}
+          threads={threads}
           totalCount={threadsCountData?.threadsCount ?? null}
         />
         <main className="flex min-h-0 min-w-0 flex-1 flex-col">

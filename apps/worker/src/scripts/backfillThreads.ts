@@ -55,7 +55,9 @@ const fetchActiveThreads = async (
   const threads = data.threads ?? [];
   const filtered: DiscordThread[] = [];
   for (const t of threads) {
-    if (t.parent_id === parentId) filtered.push(t);
+    if (t.parent_id === parentId) {
+      filtered.push(t);
+    }
   }
   return filtered;
 };
@@ -69,7 +71,9 @@ const fetchArchivedThreads = async (
   let page = 0;
   while (true) {
     const qs = new URLSearchParams();
-    if (before) qs.set("before", before);
+    if (before) {
+      qs.set("before", before);
+    }
     qs.set("limit", "100");
     try {
       const data = await restGet<ThreadsResponse>(
@@ -82,11 +86,15 @@ const fetchArchivedThreads = async (
         `[BACKFILL] Fetched ${threads.length} ${visibility} archived threads (page ${page}).`
       );
 
-      if (!data.has_more || threads.length === 0) break;
+      if (!data.has_more || threads.length === 0) {
+        break;
+      }
 
       const oldest = threads[threads.length - 1];
       const ts = oldest.thread_metadata?.create_timestamp;
-      if (!ts) break;
+      if (!ts) {
+        break;
+      }
       before = ts;
     } catch (e: any) {
       const message = e?.message || String(e);
@@ -121,7 +129,9 @@ type ApiMessage = {
 };
 
 const avatarURL = (u: ApiUser): string | null => {
-  if (!u.avatar) return null;
+  if (!u.avatar) {
+    return null;
+  }
   return `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png`;
 };
 
@@ -131,7 +141,9 @@ const fetchAllMessages = async (threadId: string): Promise<ApiMessage[]> => {
   let pageNo = 0;
   while (true) {
     const qs = new URLSearchParams();
-    if (before) qs.set("before", before);
+    if (before) {
+      qs.set("before", before);
+    }
     qs.set("limit", "100");
     try {
       const page = await restGet<ApiMessage[]>(
@@ -141,10 +153,14 @@ const fetchAllMessages = async (threadId: string): Promise<ApiMessage[]> => {
       console.info(
         `[BACKFILL] Thread ${threadId}: fetched ${page.length} messages (page ${pageNo}).`
       );
-      if (page.length === 0) break;
+      if (page.length === 0) {
+        break;
+      }
       for (const msg of page) all.push(msg);
       before = page[page.length - 1].id;
-      if (page.length < 100) break;
+      if (page.length < 100) {
+        break;
+      }
     } catch (e: any) {
       const message = e?.message || String(e);
       if (String(message).includes("403")) {
