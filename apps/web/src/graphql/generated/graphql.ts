@@ -119,25 +119,18 @@ export type AppEventSubscription = {
   appEvent?:
     | {
         __typename?: "MessageCreateEvent";
-        type?: DiscordEvent | null;
         message?: ({ __typename?: "Message" } & MessageFieldsFragment) | null;
       }
     | {
         __typename?: "MessageDeleteEvent";
-        type?: DiscordEvent | null;
         messageId?: string | null;
         threadId?: string | null;
       }
     | {
         __typename?: "ThreadCreateEvent";
-        type?: DiscordEvent | null;
         thread?: ({ __typename?: "Thread" } & ThreadFieldsFragment) | null;
       }
-    | {
-        __typename?: "ThreadDeleteEvent";
-        type?: DiscordEvent | null;
-        threadId?: string | null;
-      }
+    | { __typename?: "ThreadDeleteEvent"; threadId?: string | null }
     | null;
 };
 
@@ -729,7 +722,6 @@ export const AppEventDocument = {
                   selectionSet: {
                     kind: "SelectionSet",
                     selections: [
-                      { kind: "Field", name: { kind: "Name", value: "type" } },
                       {
                         kind: "Field",
                         name: { kind: "Name", value: "thread" },
@@ -755,7 +747,6 @@ export const AppEventDocument = {
                   selectionSet: {
                     kind: "SelectionSet",
                     selections: [
-                      { kind: "Field", name: { kind: "Name", value: "type" } },
                       {
                         kind: "Field",
                         name: { kind: "Name", value: "threadId" }
@@ -772,7 +763,6 @@ export const AppEventDocument = {
                   selectionSet: {
                     kind: "SelectionSet",
                     selections: [
-                      { kind: "Field", name: { kind: "Name", value: "type" } },
                       {
                         kind: "Field",
                         name: { kind: "Name", value: "message" },
@@ -798,7 +788,6 @@ export const AppEventDocument = {
                   selectionSet: {
                     kind: "SelectionSet",
                     selections: [
-                      { kind: "Field", name: { kind: "Name", value: "type" } },
                       {
                         kind: "Field",
                         name: { kind: "Name", value: "messageId" }
