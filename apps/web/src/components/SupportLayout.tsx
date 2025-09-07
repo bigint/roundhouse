@@ -8,6 +8,7 @@ import { MessageForm } from "@/components/MessageForm";
 import { MessageItem } from "@/components/MessageItem";
 import { Spinner } from "@/components/Spinner";
 import { useThreadUIStore } from "@/components/stores/thread";
+import { ChatBubbleLeftRightIcon, ClockIcon } from "@heroicons/react/24/outline";
 import {
   MessagesDocument,
   type MessagesQuery,
@@ -47,9 +48,18 @@ const ThreadListItem = ({
           <div className="truncate font-medium text-gray-900">
             {thread.title ?? "Untitled ticket"}
           </div>
-          <div className="mt-0.5 text-gray-500 text-xs">
-            Updated {formatDate(updatedAt, DATE_TIME_FORMAT)} •{" "}
-            {thread.messageCount ?? 0} msgs
+          <div className="mt-0.5 flex items-center gap-3 text-gray-500 text-xs">
+            <span className="inline-flex items-center gap-1">
+              <ClockIcon aria-hidden className="size-3" />
+              <time className="tabular-nums">
+                {formatDate(updatedAt, DATE_TIME_FORMAT)}
+              </time>
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <ChatBubbleLeftRightIcon aria-hidden className="size-3" />
+              <span className="tabular-nums">{thread.messageCount ?? 0}</span>
+              <span>msgs</span>
+            </span>
           </div>
         </div>
       </div>
@@ -174,17 +184,27 @@ export const SupportLayout = () => {
               <div className="truncate font-semibold text-gray-900">
                 {activeThread?.title ?? "Select a ticket"}
               </div>
-              <div className="mt-0.5 text-gray-500 text-xs">
-                {activeThread ? (
-                  <>
-                    Created{" "}
-                    {formatDate(activeThread.createdAt ?? "", DATE_TIME_FORMAT)}{" "}
-                    • {activeThread.messageCount ?? messages.length} messages
-                  </>
-                ) : (
-                  "Choose a ticket from the list"
-                )}
-              </div>
+              {activeThread ? (
+                <div className="mt-0.5 flex flex-wrap items-center gap-3 text-gray-500 text-xs">
+                  <span className="inline-flex items-center gap-1">
+                    <ClockIcon aria-hidden className="size-3" />
+                    <time className="tabular-nums">
+                      {formatDate(activeThread.createdAt ?? "", DATE_TIME_FORMAT)}
+                    </time>
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <ChatBubbleLeftRightIcon aria-hidden className="size-3" />
+                    <span className="tabular-nums">
+                      {activeThread.messageCount ?? messages.length}
+                    </span>
+                    <span>messages</span>
+                  </span>
+                </div>
+              ) : (
+                <div className="mt-0.5 text-gray-500 text-xs">
+                  Choose a ticket from the list
+                </div>
+              )}
             </div>
           </div>
           <section className="flex min-h-0 flex-1 flex-col">
