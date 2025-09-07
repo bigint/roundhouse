@@ -10,7 +10,6 @@ import { AppHeader } from "@/components/AppHeader";
 import { LoginPrompt } from "@/components/LoginPrompt";
 import { MessageForm } from "@/components/MessageForm";
 import { MessageItem } from "@/components/MessageItem";
-import { Spinner } from "@/components/Spinner";
 import { useThreadUIStore } from "@/components/stores/thread";
 import {
   MessagesDocument,
@@ -159,8 +158,10 @@ export const SupportLayout = () => {
                 Failed to load tickets
               </div>
             ) : loadingThreads ? (
-              <div className="flex items-center justify-center py-6 text-gray-600">
-                <Spinner className="mr-2" /> Loading tickets...
+              <div className="space-y-2 py-1">
+                {Array.from({ length: 8 }).map((_, i) => (
+                  <ThreadListItemSkeleton key={i} />
+                ))}
               </div>
             ) : filteredThreads.length === 0 ? (
               <div className="rounded-md border border-gray-200 border-dashed p-6 text-center text-gray-500">
@@ -235,9 +236,11 @@ export const SupportLayout = () => {
                   Select a ticket to view conversation
                 </div>
               )}
-              {loadingMessages ? (
-                <div className="flex items-center justify-center py-4 text-gray-600">
-                  <Spinner className="mr-2" /> Loading messages...
+              {loadingMessages && messages.length === 0 ? (
+                <div className="space-y-2 py-1">
+                  {Array.from({ length: 10 }).map((_, i) => (
+                    <MessageSkeleton key={i} />
+                  ))}
                 </div>
               ) : null}
               {activeThreadId && messages.length === 0 && !loadingMessages ? (
@@ -253,5 +256,37 @@ export const SupportLayout = () => {
     </div>
   );
 };
+
+const ThreadListItemSkeleton = () => (
+  <div className="w-full rounded-lg border border-gray-200 bg-white p-3">
+    <div className="shimmer h-4 w-3/4 rounded bg-gray-200" />
+    <div className="mt-2 flex items-center gap-3">
+      <span className="inline-flex items-center gap-1">
+        <span className="shimmer h-[14px] w-[14px] rounded bg-gray-200" />
+        <span className="shimmer h-3 w-20 rounded bg-gray-200" />
+      </span>
+      <span className="inline-flex items-center gap-1">
+        <span className="shimmer h-[14px] w-[14px] rounded bg-gray-200" />
+        <span className="shimmer h-3 w-10 rounded bg-gray-200" />
+      </span>
+    </div>
+  </div>
+);
+
+const MessageSkeleton = () => (
+  <div className="rounded-lg p-2">
+    <div className="flex items-start gap-3">
+      <div className="shimmer h-7 w-7 rounded-full bg-gray-200" />
+      <div className="flex-1">
+        <div className="flex items-center gap-2">
+          <div className="shimmer h-4 w-32 rounded bg-gray-200" />
+          <div className="shimmer h-3 w-24 rounded bg-gray-200" />
+        </div>
+        <div className="shimmer mt-1 h-3 w-64 rounded bg-gray-200" />
+        <div className="shimmer mt-1 h-3 w-80 rounded bg-gray-200" />
+      </div>
+    </div>
+  </div>
+);
 
 export default SupportLayout;
