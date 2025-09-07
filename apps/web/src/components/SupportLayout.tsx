@@ -107,8 +107,6 @@ export const SupportLayout = () => {
     [threads, activeThreadId]
   );
 
-  // scroller handled inside MessagesPanel
-
   if (!user) {
     return <LoginPrompt />;
   }
