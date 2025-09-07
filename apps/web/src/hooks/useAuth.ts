@@ -8,7 +8,7 @@ export const useAuth = () => {
   const client = useApolloClient();
   const userFromStore = useAuthStore((s) => s.user);
   const setUser = useAuthStore((s) => s.setUser);
-  const meQuery = useQuery(MeDocument, { fetchPolicy: "cache-first" });
+  const meQuery = useQuery(MeDocument);
 
   useEffect(() => {
     if (meQuery.data) setUser(meQuery.data.me ?? null);

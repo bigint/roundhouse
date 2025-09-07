@@ -23,7 +23,6 @@ export const SupportLayout = () => {
 
   const [query, setQuery] = useState("");
   const activeThreadId = useThreadUIStore((s) => s.activeThreadId);
-  const setActiveThreadId = useThreadUIStore((s) => s.setActiveThreadId);
 
   const {
     data: threadsData,
@@ -31,7 +30,6 @@ export const SupportLayout = () => {
     error: threadsError,
     fetchMore
   } = useQuery(ThreadsDocument, {
-    fetchPolicy: "cache-and-network",
     notifyOnNetworkStatusChange: true,
     skip: !user,
     variables: { cursor: null }
@@ -92,7 +90,6 @@ export const SupportLayout = () => {
   const { data: messagesData, loading: loadingMessages } = useQuery(
     MessagesDocument,
     {
-      fetchPolicy: "cache-and-network",
       skip: !activeThreadId,
       variables: { threadId: activeThreadId as string }
     }
@@ -116,14 +113,12 @@ export const SupportLayout = () => {
       <AppHeader />
       <div className="flex min-h-0 flex-1">
         <TicketsSidebar
-          activeThreadId={activeThreadId}
           error={threadsError}
           hasMore={hasMore}
           loading={loadingThreads && threads.length === 0}
           loadingMore={loadingMore}
           onLoadMore={loadMore}
           onQueryChange={setQuery}
-          onSelect={(id) => setActiveThreadId(id)}
           query={query}
           threads={filteredThreads}
           totalCount={threadsCountData?.threadsCount ?? null}

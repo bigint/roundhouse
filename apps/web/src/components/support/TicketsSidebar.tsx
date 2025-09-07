@@ -3,6 +3,7 @@ import { VList, type VListHandle } from "virtua";
 import { Spinner } from "@/components/Spinner";
 import TicketListItem from "@/components/support/TicketListItem";
 import type { ThreadFieldsFragment } from "@/graphql/generated/graphql";
+import { useThreadUIStore } from "../stores/thread";
 
 type Props = {
   threads: ThreadFieldsFragment[];
@@ -10,8 +11,6 @@ type Props = {
   error?: unknown;
   query: string;
   onQueryChange: (val: string) => void;
-  activeThreadId: string | null;
-  onSelect: (id: string) => void;
   totalCount?: number | null;
   hasMore?: boolean;
   loadingMore?: boolean;
@@ -24,14 +23,14 @@ export const TicketsSidebar = ({
   error,
   query,
   onQueryChange,
-  activeThreadId,
-  onSelect,
   totalCount,
   hasMore = false,
   loadingMore = false,
   onLoadMore
 }: Props) => {
   const vlistRef = useRef<VListHandle | null>(null);
+  const activeThreadId = useThreadUIStore((s) => s.activeThreadId);
+  const setActiveThreadId = useThreadUIStore((s) => s.setActiveThreadId);
 
   const handleScroll = () => {
     if (!hasMore || loading || loadingMore) return;
@@ -91,12 +90,13 @@ export const TicketsSidebar = ({
                 </div>
               );
             }
-            const t = threads[index]!;
+            const t = threads[index];
+            if (!t) return <div />;
             return (
               <div className="pb-2">
                 <TicketListItem
                   active={(t.id ?? "") === (activeThreadId ?? "")}
-                  onClick={() => onSelect((t.id as string) || "")}
+                  onClick={() => setActiveThreadId((t.id as string) || "")}
                   thread={t}
                 />
               </div>
