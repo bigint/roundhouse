@@ -81,7 +81,7 @@ export const TicketsSidebar = ({
         ) : (
           <Virtualizer overscan={6} scrollRef={listRef}>
             {threads.map((t) => (
-              <div key={t.id} className="pb-2">
+              <div className="pb-2" key={t.id}>
                 <TicketListItem
                   active={(t.id ?? "") === (activeThreadId ?? "")}
                   onClick={() => onSelect((t.id as string) || "")}
