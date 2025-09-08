@@ -64,6 +64,7 @@ Real-time support dashboard that ingests Discord threads/messages into a searcha
 ## Known Limitations / Risks
 
 - **Auth scope**: Any logged-in Discord user receives access; there’s no guild/role enforcement. Consider verifying guild membership/roles before granting API access.
+- **No Redis fan-out**: Subscriptions rely on in-memory PubSub only, so events are not shared across multiple API instances. This prevents horizontal scaling and drops all active subscriptions on server restarts.
 
 ## Getting Started
 
