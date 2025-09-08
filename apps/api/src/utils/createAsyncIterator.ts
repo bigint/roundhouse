@@ -1,33 +1,7 @@
-import type { Message } from "@roundhouse/data/discord";
-
-const mapAuthorFromDb = (
-  a: { id: string; username: string; avatarUrl: string | null } | null
-) => ({
-  avatarUrl: a?.avatarUrl ?? undefined,
-  id: a?.id ?? "",
-  username: a?.username ?? ""
-});
-
-export const mapMessageFromDb = (m: {
-  id: string;
-  threadId: string;
-  content: string;
-  createdAt: Date;
-  isBot: boolean | null;
-  author: { id: string; username: string; avatarUrl: string | null } | null;
-}): Message => ({
-  author: mapAuthorFromDb(m.author),
-  content: m.content,
-  createdAt: m.createdAt.toISOString(),
-  id: m.id,
-  isBot: Boolean(m.isBot),
-  threadId: m.threadId
-});
-
-export function createAsyncIterator<T>(
+const createAsyncIterator = <T>(
   add: (handler: (value: T) => void) => void,
   remove: (handler: (value: T) => void) => void
-) {
+) => {
   return {
     [Symbol.asyncIterator]() {
       const queue: T[] = [];
@@ -58,4 +32,6 @@ export function createAsyncIterator<T>(
       return { next, return: returnFn } as AsyncIterator<T>;
     }
   } as AsyncIterable<T>;
-}
+};
+
+export default createAsyncIterator;

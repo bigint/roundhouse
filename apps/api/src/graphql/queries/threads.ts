@@ -3,9 +3,9 @@ import { prisma } from "@roundhouse/db";
 import z from "zod";
 import { snowflakeSchema } from "@/utils/constants";
 import ensureAuth from "@/utils/ensureAuth";
+import mapMessageFromDb from "@/utils/mapMessageFromDb";
 import { builder } from "../builder";
 import { PriorityEnum, StatusEnum, ThreadsPageRef } from "../types";
-import { mapMessageFromDb } from "../utils";
 
 builder.queryFields((t) => ({
   threads: t.field({
