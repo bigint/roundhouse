@@ -24,7 +24,10 @@ builder.mutationFields((t) => ({
             data: { status: args.status },
             where: { id }
           }),
-          sendDiscordMessage(id, `*Status set to ${args.status}*`)
+          sendDiscordMessage(id, `*Status set to ${args.status}*`, {
+            description: `The thread status has been updated to ${args.status}.`,
+            title: "Thread Status Updated"
+          })
         ];
 
         if (args.status === Status.RESOLVED) {

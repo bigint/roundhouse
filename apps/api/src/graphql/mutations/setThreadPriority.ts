@@ -20,7 +20,10 @@ builder.mutationFields((t) => ({
             data: { priority: args.priority },
             where: { id }
           }),
-          sendDiscordMessage(id, `*Priority set to ${args.priority}*`)
+          sendDiscordMessage(id, `*Priority set to ${args.priority}*`, {
+            description: `The thread priority has been updated to ${args.priority}.`,
+            title: "Thread Priority Updated"
+          })
         ]);
 
         return true;
