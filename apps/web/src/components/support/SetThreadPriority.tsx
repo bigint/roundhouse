@@ -11,13 +11,6 @@ type SetThreadPriorityProps = {
   value: Priority | null | undefined;
 };
 
-const PRIORITY_OPTIONS: Priority[] = [
-  Priority.Low,
-  Priority.Medium,
-  Priority.High,
-  Priority.Urgent
-];
-
 const labelForPriority = (p: Priority) =>
   ({
     [Priority.Low]: "Low",
@@ -42,7 +35,7 @@ export const SetThreadPriority: FC<SetThreadPriorityProps> = ({
       <GenericSelect
         ariaLabel="Set thread priority"
         disabled={loading}
-        items={PRIORITY_OPTIONS.map((p) => ({
+        items={Object.values(Priority).map((p) => ({
           label: labelForPriority(p),
           value: p
         }))}

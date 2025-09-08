@@ -8,17 +8,6 @@ type SetThreadTopicProps = {
   value: Topic | null | undefined;
 };
 
-const TOPIC_OPTIONS: Topic[] = [
-  Topic.Feedback,
-  Topic.Community,
-  Topic.Templates,
-  Topic.Questions,
-  Topic.Privacy,
-  Topic.Abuse,
-  Topic.BugBounty,
-  Topic.Billing
-];
-
 const labelForTopic = (t: Topic) =>
   ({
     [Topic.Feedback]: "Feedback",
@@ -47,7 +36,7 @@ export const SetThreadTopic: FC<SetThreadTopicProps> = ({
       <GenericSelect
         ariaLabel="Set thread topic"
         disabled={loading}
-        items={TOPIC_OPTIONS.map((t) => ({
+        items={Object.values(Topic).map((t) => ({
           label: labelForTopic(t),
           value: t
         }))}

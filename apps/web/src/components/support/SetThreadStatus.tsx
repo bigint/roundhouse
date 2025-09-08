@@ -8,14 +8,6 @@ type SetThreadStatusProps = {
   value: Status | null | undefined;
 };
 
-const STATUS_OPTIONS: Status[] = [
-  Status.New,
-  Status.Triaged,
-  Status.InProgress,
-  Status.Resolved,
-  Status.Closed
-];
-
 const labelForStatus = (s: Status) =>
   ({
     [Status.New]: "New",
@@ -41,7 +33,7 @@ export const SetThreadStatus: FC<SetThreadStatusProps> = ({
       <GenericSelect
         ariaLabel="Set thread status"
         disabled={loading}
-        items={STATUS_OPTIONS.map((s) => ({
+        items={Object.values(Status).map((s) => ({
           label: labelForStatus(s),
           value: s
         }))}
