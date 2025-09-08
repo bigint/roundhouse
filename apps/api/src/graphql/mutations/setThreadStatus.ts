@@ -1,4 +1,6 @@
+import { Status } from "@roundhouse/data/discord";
 import { prisma } from "@roundhouse/db";
+import { getDiscordClient } from "@/services/discordClient";
 import { snowflakeSchema } from "@/utils/constants";
 import ensureAuth from "@/utils/ensureAuth";
 import sendDiscordMessage from "@/utils/sendDiscordMessage";
@@ -15,13 +17,25 @@ builder.mutationFields((t) => ({
       ensureAuth(ctx);
       try {
         const id = String(args.threadId);
-        await Promise.all([
+        const client = await getDiscordClient();
+
+        const ops: Promise<unknown>[] = [
           prisma.thread.update({
             data: { status: args.status },
             where: { id }
           }),
           sendDiscordMessage(id, `*Status set to ${args.status}*`)
-        ]);
+        ];
+
+        if (args.status === Status.RESOLVED) {
+          ops.push(client.rest.channels.update(id, { locked: true }));
+        }
+
+        if (args.status === Status.CLOSED) {
+          ops.push(client.rest.channels.update(id, { archived: true }));
+        }
+
+        await Promise.all(ops);
 
         return true;
       } catch {

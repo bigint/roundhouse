@@ -27,7 +27,12 @@ const createRestWrapper = () => {
         ): Promise<unknown> =>
           rest.delete(Routes.channelMessage(channelId, messageId)),
         get: async (id: string): Promise<APIChannel> =>
-          (await rest.get(Routes.channel(id))) as APIChannel
+          (await rest.get(Routes.channel(id))) as APIChannel,
+        update: async (
+          id: string,
+          body: Record<string, unknown>
+        ): Promise<APIChannel> =>
+          (await rest.patch(Routes.channel(id), { body })) as APIChannel
       }
     }
   } as const;
