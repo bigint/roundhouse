@@ -42,7 +42,7 @@ export const TicketListItem: FC<TicketListItemProps> = ({
           {last ? (
             <div className="mt-1 mb-2 flex items-center gap-2 text-gray-600 text-xs">
               <Avatar author={last.author ?? null} size="sm" />
-              <span className="line-clamp-1 truncate">
+              <span className="line-clamp-1">
                 <Markdown text={last.content ?? ""} />
               </span>
             </div>

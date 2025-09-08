@@ -56,26 +56,22 @@ export const SupportLayout: FC = () => {
     }
     setLoadingMore(true);
 
-    try {
-      await fetchMore({
-        updateQuery: (prev, { fetchMoreResult }) => {
-          const prevItems = prev.threads?.items ?? [];
-          const nextItems = fetchMoreResult?.threads?.items ?? [];
-          const nextCursor = fetchMoreResult?.threads?.cursor ?? null;
-          return {
-            ...prev,
-            threads: {
-              __typename: prev.threads?.__typename || "ThreadsPage",
-              cursor: nextCursor,
-              items: [...prevItems, ...nextItems]
-            }
-          };
-        },
-        variables: { cursor, query: debouncedQuery }
-      });
-    } finally {
-      setLoadingMore(false);
-    }
+    await fetchMore({
+      updateQuery: (prev, { fetchMoreResult }) => {
+        const prevItems = prev.threads?.items ?? [];
+        const nextItems = fetchMoreResult?.threads?.items ?? [];
+        const nextCursor = fetchMoreResult?.threads?.cursor ?? null;
+        return {
+          ...prev,
+          threads: {
+            __typename: prev.threads?.__typename || "ThreadsPage",
+            cursor: nextCursor,
+            items: [...prevItems, ...nextItems]
+          }
+        };
+      },
+      variables: { cursor, query: debouncedQuery }
+    }).finally(() => setLoadingMore(false));
   };
 
   const threads = useMemo(
