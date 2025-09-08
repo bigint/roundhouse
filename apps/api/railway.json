@@ -1,0 +1,21 @@
+{
+  "$schema": "https://railway.com/railway.schema.json",
+  "build": {
+    "buildCommand": "pnpm --filter @roundhouse/api build",
+    "builder": "RAILPACK"
+  },
+  "deploy": {
+    "healthcheckPath": "/ping",
+    "healthcheckTimeout": 200,
+    "limitOverride": {
+      "containers": {
+        "cpu": 5,
+        "memoryBytes": 5000000000
+      }
+    },
+    "restartPolicyType": "ALWAYS",
+    "runtime": "V2",
+    "sleepApplication": true,
+    "startCommand": "pnpm --filter @roundhouse/api start"
+  }
+}

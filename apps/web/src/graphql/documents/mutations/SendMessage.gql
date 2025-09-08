@@ -1,0 +1,3 @@
+mutation SendMessage($threadId: ID!, $content: String!) {
+  sendMessage(threadId: $threadId, content: $content)
+}

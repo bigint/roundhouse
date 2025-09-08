@@ -1,0 +1,3 @@
+mutation DeleteMessage($threadId: ID!, $messageId: ID!) {
+  deleteMessage(threadId: $threadId, messageId: $messageId)
+}

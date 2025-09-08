@@ -1,0 +1,26 @@
+subscription AppEvent {
+  appEvent {
+    ... on ThreadCreateEvent {
+      thread {
+        ...ThreadFields
+      }
+    }
+    ... on ThreadDeleteEvent {
+      threadId
+    }
+    ... on MessageCreateEvent {
+      message {
+        ...MessageFields
+      }
+    }
+    ... on MessageUpdateEvent {
+      message {
+        ...MessageFields
+      }
+    }
+    ... on MessageDeleteEvent {
+      messageId
+      threadId
+    }
+  }
+}

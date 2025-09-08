@@ -1,0 +1,3 @@
+subscription SummarizeThread($threadId: ID!) {
+  summarizeThread(threadId: $threadId)
+}
