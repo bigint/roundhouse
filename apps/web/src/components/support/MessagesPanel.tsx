@@ -1,23 +1,23 @@
+import { useQuery } from "@apollo/client/react";
 import { type FC, useEffect, useRef } from "react";
 import type { VirtualizerHandle } from "virtua";
 import { Virtualizer } from "virtua";
 import { MessageItem } from "@/components/MessageItem";
 import { Spinner } from "@/components/ui/Spinner";
-import type { MessagesQuery } from "@/graphql/generated/graphql";
+import { MessagesDocument } from "@/graphql/generated/graphql";
+import { useThreadUIStore } from "@/store/thread";
 
-type MessagesPanelProps = {
-  activeThreadId: string | null;
-  messages: NonNullable<MessagesQuery["messages"]>;
-  loading: boolean;
-};
-
-export const MessagesPanel: FC<MessagesPanelProps> = ({
-  activeThreadId,
-  messages,
-  loading
-}) => {
+export const MessagesPanel: FC = () => {
+  const { activeThreadId } = useThreadUIStore();
   const scrollBodyRef = useRef<HTMLDivElement | null>(null);
   const virtRef = useRef<VirtualizerHandle | null>(null);
+
+  const { data: messagesData, loading } = useQuery(MessagesDocument, {
+    skip: !activeThreadId,
+    variables: { threadId: activeThreadId as string }
+  });
+
+  const messages = messagesData?.messages ?? [];
 
   useEffect(() => {
     if (!activeThreadId) {

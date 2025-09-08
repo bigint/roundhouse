@@ -7,7 +7,6 @@ import MessagesPanel from "@/components/support/MessagesPanel";
 import ThreadHeader from "@/components/support/ThreadHeader";
 import TicketsSidebar from "@/components/support/TicketsSidebar";
 import {
-  MessagesDocument,
   ThreadsCountDocument,
   ThreadsDocument
 } from "@/graphql/generated/graphql";
@@ -84,13 +83,6 @@ export const SupportLayout: FC = () => {
     [threadsData]
   );
 
-  const { data: messagesData, loading: loadingMessages } = useQuery(
-    MessagesDocument,
-    { skip: !activeThreadId, variables: { threadId: activeThreadId as string } }
-  );
-
-  const messages = messagesData?.messages ?? [];
-
   const activeThread = useMemo(
     () => threads.find((t) => (t.id ?? "") === (activeThreadId ?? "")) ?? null,
     [threads, activeThreadId]
@@ -118,7 +110,7 @@ export const SupportLayout: FC = () => {
         />
         <main className="flex min-h-0 min-w-0 flex-1 flex-col">
           <ThreadHeader
-            messagesCount={messages.length}
+            messagesCount={activeThread?.messageCount ?? 0}
             onSummarize={
               activeThread ? () => setSummarizeRunId((n) => n + 1) : undefined
             }
@@ -128,11 +120,7 @@ export const SupportLayout: FC = () => {
             <AISummarizer key={summarizeRunId} threadId={activeThreadId} />
           ) : null}
           <section className="flex min-h-0 flex-1 flex-col">
-            <MessagesPanel
-              activeThreadId={activeThreadId}
-              loading={loadingMessages}
-              messages={messages}
-            />
+            <MessagesPanel />
             {activeThreadId ? <MessageForm /> : null}
           </section>
         </main>
