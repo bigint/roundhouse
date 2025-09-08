@@ -1,7 +1,7 @@
 import { getDiscordClient } from "@/services/discordClient";
 import { snowflakeSchema } from "@/utils/constants";
+import ensureAuth from "@/utils/ensureAuth";
 import { builder } from "../builder";
-import { ensureAuth } from "../utils";
 
 builder.mutationFields((t) => ({
   deleteMessage: t.field({

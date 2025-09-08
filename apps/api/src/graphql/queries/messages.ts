@@ -1,7 +1,8 @@
 import { prisma } from "@roundhouse/db";
+import ensureAuth from "@/utils/ensureAuth";
 import { builder } from "../builder";
 import { MessageRef } from "../types";
-import { ensureAuth, mapMessageFromDb } from "../utils";
+import { mapMessageFromDb } from "../utils";
 
 builder.queryFields((t) => ({
   messages: t.field({

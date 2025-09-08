@@ -2,9 +2,10 @@ import type { Priority, Status } from "@roundhouse/data/discord";
 import { prisma } from "@roundhouse/db";
 import z from "zod";
 import { snowflakeSchema } from "@/utils/constants";
+import ensureAuth from "@/utils/ensureAuth";
 import { builder } from "../builder";
 import { PriorityEnum, StatusEnum, ThreadsPageRef } from "../types";
-import { ensureAuth, mapMessageFromDb } from "../utils";
+import { mapMessageFromDb } from "../utils";
 
 builder.queryFields((t) => ({
   threads: t.field({

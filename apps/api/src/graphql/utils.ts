@@ -1,11 +1,4 @@
-import type { Author, Message } from "@roundhouse/data/discord";
-
-export const ensureAuth = (ctx: { user: Author | null }) => {
-  if (!ctx.user) {
-    throw new Error("Unauthorized");
-  }
-  return ctx.user;
-};
+import type { Message } from "@roundhouse/data/discord";
 
 const mapAuthorFromDb = (
   a: { id: string; username: string; avatarUrl: string | null } | null

@@ -1,6 +1,6 @@
 import { prisma } from "@roundhouse/db";
+import ensureAuth from "@/utils/ensureAuth";
 import { builder } from "../builder";
-import { ensureAuth } from "../utils";
 
 builder.queryFields((t) => ({
   threadsCount: t.field({

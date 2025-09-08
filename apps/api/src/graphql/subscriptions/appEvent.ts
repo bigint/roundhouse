@@ -1,8 +1,9 @@
 import type { AppEvent } from "@roundhouse/data/events";
 import getRealtimeEventBus from "@/services/realtimeEvents";
+import ensureAuth from "@/utils/ensureAuth";
 import { builder } from "../builder";
 import { AppEventUnion } from "../events";
-import { createAsyncIterator, ensureAuth } from "../utils";
+import { createAsyncIterator } from "../utils";
 
 builder.subscriptionFields((t) => ({
   appEvent: t.field({

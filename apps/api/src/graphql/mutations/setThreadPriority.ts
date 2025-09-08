@@ -1,9 +1,9 @@
 import { prisma } from "@roundhouse/db";
 import { snowflakeSchema } from "@/utils/constants";
+import ensureAuth from "@/utils/ensureAuth";
 import sendDiscordMessage from "@/utils/sendDiscordMessage";
 import { builder } from "../builder";
 import { PriorityEnum } from "../types";
-import { ensureAuth } from "../utils";
 
 builder.mutationFields((t) => ({
   setThreadPriority: t.field({

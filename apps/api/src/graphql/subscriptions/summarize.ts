@@ -2,8 +2,8 @@ import { prisma } from "@roundhouse/db";
 import OpenAI from "openai";
 import { env } from "@/env";
 import { snowflakeSchema } from "@/utils/constants";
+import ensureAuth from "@/utils/ensureAuth";
 import { builder } from "../builder";
-import { ensureAuth } from "../utils";
 
 builder.subscriptionFields((t) => ({
   summarizeThread: t.field({

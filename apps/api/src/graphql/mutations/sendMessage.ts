@@ -1,8 +1,8 @@
 import z from "zod";
 import { snowflakeSchema } from "@/utils/constants";
+import ensureAuth from "@/utils/ensureAuth";
 import sendDiscordMessage from "@/utils/sendDiscordMessage";
 import { builder } from "../builder";
-import { ensureAuth } from "../utils";
 
 builder.mutationFields((t) => ({
   sendMessage: t.field({
