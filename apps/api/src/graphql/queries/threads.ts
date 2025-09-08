@@ -2,12 +2,14 @@ import { prisma } from "@roundhouse/db";
 import { builder } from "../builder";
 import { ThreadsPageRef } from "../types";
 import { ensureAuth, mapMessageFromDb } from "../utils";
+import z from "zod";
+import { snowflakeSchema } from "@/utils/constants";
 
 builder.queryFields((t) => ({
   threads: t.field({
     args: {
-      cursor: t.arg.string({ required: false }),
-      query: t.arg.string({ required: false })
+      cursor: t.arg.string({ validate: snowflakeSchema }),
+      query: t.arg.string({ validate: z.string().max(50) })
     },
     resolve: async (_root, args, ctx) => {
       ensureAuth(ctx);

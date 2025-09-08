@@ -1,12 +1,13 @@
 import { getDiscordClient } from "@/services/discordClient";
+import { snowflakeSchema } from "@/utils/constants";
 import { builder } from "../builder";
 import { ensureAuth } from "../utils";
 
 builder.mutationFields((t) => ({
   deleteMessage: t.field({
     args: {
-      messageId: t.arg.id({ required: true }),
-      threadId: t.arg.id({ required: true })
+      messageId: t.arg.id({ required: true, validate: snowflakeSchema }),
+      threadId: t.arg.id({ required: true, validate: snowflakeSchema })
     },
     resolve: async (_root, args, ctx) => {
       ensureAuth(ctx);

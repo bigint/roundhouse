@@ -1,12 +1,15 @@
 import { prisma } from "@roundhouse/db";
 import OpenAI from "openai";
 import { env } from "@/env";
+import { snowflakeSchema } from "@/utils/constants";
 import { builder } from "../builder";
 import { ensureAuth } from "../utils";
 
 builder.subscriptionFields((t) => ({
   summarizeThread: t.field({
-    args: { threadId: t.arg.id({ required: true }) },
+    args: {
+      threadId: t.arg.id({ required: true, validate: snowflakeSchema })
+    },
     resolve: (chunk: string) => chunk,
     subscribe: async (_root, args, ctx) => {
       ensureAuth(ctx);

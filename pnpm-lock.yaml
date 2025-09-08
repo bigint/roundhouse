@@ -33,6 +33,9 @@ importers:
       '@pothos/core':
         specifier: ^4.9.0
         version: 4.9.0(graphql@16.11.0)
+      '@pothos/plugin-validation':
+        specifier: ^4.1.1
+        version: 4.1.1(@pothos/core@4.9.0(graphql@16.11.0))(graphql@16.11.0)
       '@roundhouse/data':
         specifier: workspace:*
         version: link:../../packages/data
@@ -958,6 +961,12 @@ packages:
   '@pothos/core@4.9.0':
     resolution: {integrity: sha512-gGRFqfi4/j8qYw5BvymAg/Iulw8CySyCaHDBnNN7KXzM+b5SwVGd02k5eC2bUV4XfP950voHk5dqBbF1g+2mCQ==}
     peerDependencies:
+      graphql: ^16.10.0
+
+  '@pothos/plugin-validation@4.1.1':
+    resolution: {integrity: sha512-+FpxdcrFutj3B/9x1FJE1iWfT+ZE7Dr5140IfKkvyTpNsAXJ9NzzwWVNjLHsp7sFH69UXJbUKdZ+VwRy6xuKFA==}
+    peerDependencies:
+      '@pothos/core': '*'
       graphql: ^16.10.0
 
   '@prisma/client@6.15.0':
@@ -4004,6 +4013,11 @@ snapshots:
 
   '@pothos/core@4.9.0(graphql@16.11.0)':
     dependencies:
+      graphql: 16.11.0
+
+  '@pothos/plugin-validation@4.1.1(@pothos/core@4.9.0(graphql@16.11.0))(graphql@16.11.0)':
+    dependencies:
+      '@pothos/core': 4.9.0(graphql@16.11.0)
       graphql: 16.11.0
 
   '@prisma/client@6.15.0(prisma@6.15.0(typescript@5.9.2))(typescript@5.9.2)':
