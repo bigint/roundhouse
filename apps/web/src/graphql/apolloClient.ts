@@ -4,6 +4,7 @@ import {
   HttpLink,
   InMemoryCache
 } from "@apollo/client/core";
+import { RetryLink } from "@apollo/client/link/retry";
 import { GraphQLWsLink } from "@apollo/client/link/subscriptions";
 import { getMainDefinition } from "@apollo/client/utilities";
 import { createClient as createWSClient } from "graphql-ws";
@@ -13,6 +14,11 @@ const httpLink = new HttpLink({
   credentials: "include",
   includeExtensions: false,
   uri: `${API_URL}/graphql`
+});
+
+const retryLink = new RetryLink({
+  attempts: { max: 3, retryIf: (error) => Boolean(error) },
+  delay: { initial: 200, jitter: true, max: Number.POSITIVE_INFINITY }
 });
 
 const wsUrl = `${API_URL.replace(/^http/, "ws")}/graphql`;
@@ -27,7 +33,7 @@ const splitLink = ApolloLink.split(
     );
   },
   wsLink,
-  httpLink
+  ApolloLink.from([retryLink, httpLink])
 );
 
 export const apolloClient = new ApolloClient({
