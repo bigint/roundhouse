@@ -1,5 +1,6 @@
 import { useMutation } from "@apollo/client/react";
 import type { FC } from "react";
+import GenericSelect from "@/components/ui/Select";
 import { SetThreadStatusDocument, Status } from "@/graphql/generated/graphql";
 
 type SetThreadStatusProps = {
@@ -47,25 +48,20 @@ export const SetThreadStatus: FC<SetThreadStatusProps> = ({
   };
 
   return (
-    <label className="inline-flex items-center gap-2 text-gray-600 text-xs">
+    <div className="inline-flex items-center gap-2 text-gray-600 text-xs">
       <span className="text-gray-500">Status</span>
-      <select
-        aria-label="Set thread status"
-        className="h-8 rounded-md border border-gray-300 bg-white px-2 text-xs focus:outline-none focus:ring-2 focus:ring-blue-100"
+      <GenericSelect
+        ariaLabel="Set thread status"
         disabled={loading}
-        onChange={(e) => onChange(e.target.value as Status)}
-        value={value ?? ""}
-      >
-        <option disabled value="">
-          Select
-        </option>
-        {STATUS_OPTIONS.map((s) => (
-          <option key={s} value={s}>
-            {labelForStatus(s)}
-          </option>
-        ))}
-      </select>
-    </label>
+        items={STATUS_OPTIONS.map((s) => ({
+          label: labelForStatus(s),
+          value: s
+        }))}
+        onValueChange={(v) => onChange(v as Status)}
+        placeholder="Select"
+        value={value ?? undefined}
+      />
+    </div>
   );
 };
 

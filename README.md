@@ -8,6 +8,7 @@ Real-time support dashboard that ingests Discord threads/messages into a searcha
 - **Live UI**: Keeps the web app in sync via GraphQL subscriptions backed by Redis.
 - **Reply From Web**: Send messages into Discord threads via API → Discord REST.
 - **AI Summaries**: Streamed thread summaries using OpenAI for quicker triage.
+- **Thread Triage Controls**: Set per-thread Status and Priority directly in the UI.
 
 ## Architecture Overview
 

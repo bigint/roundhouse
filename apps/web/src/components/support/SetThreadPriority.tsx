@@ -1,5 +1,6 @@
 import { useMutation } from "@apollo/client/react";
 import type { FC } from "react";
+import GenericSelect from "@/components/ui/Select";
 import {
   Priority,
   SetThreadPriorityDocument
@@ -48,25 +49,20 @@ export const SetThreadPriority: FC<SetThreadPriorityProps> = ({
   };
 
   return (
-    <label className="inline-flex items-center gap-2 text-gray-600 text-xs">
+    <div className="inline-flex items-center gap-2 text-gray-600 text-xs">
       <span className="text-gray-500">Priority</span>
-      <select
-        aria-label="Set thread priority"
-        className="h-8 rounded-md border border-gray-300 bg-white px-2 text-xs focus:outline-none focus:ring-2 focus:ring-blue-100"
+      <GenericSelect
+        ariaLabel="Set thread priority"
         disabled={loading}
-        onChange={(e) => onChange(e.target.value as Priority)}
-        value={value ?? ""}
-      >
-        <option disabled value="">
-          Select
-        </option>
-        {PRIORITY_OPTIONS.map((p) => (
-          <option key={p} value={p}>
-            {labelForPriority(p)}
-          </option>
-        ))}
-      </select>
-    </label>
+        items={PRIORITY_OPTIONS.map((p) => ({
+          label: labelForPriority(p),
+          value: p
+        }))}
+        onValueChange={(v) => onChange(v as Priority)}
+        placeholder="Select"
+        value={value ?? undefined}
+      />
+    </div>
   );
 };
 
