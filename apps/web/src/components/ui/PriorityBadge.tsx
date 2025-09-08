@@ -28,7 +28,7 @@ export const PriorityBadge: FC<PriorityBadgeProps> = ({ value, className }) => {
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded border px-1.5 py-0.5 text-[10px] uppercase tracking-wide",
+        "rounded border px-1.5 py-0.5 text-[8px] uppercase tracking-wide",
         classForPriority(value),
         className
       )}

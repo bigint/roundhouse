@@ -24,6 +24,7 @@ model Thread {
   updatedAt DateTime  @updatedAt
   status    Status    @default(NEW)
   priority  Priority  @default(MEDIUM)
+  topic     Topic     @default(QUESTIONS)
   messages  Message[]
 
   @@index([updatedAt(sort: Desc), id(sort: Desc)])
@@ -60,4 +61,15 @@ enum Status {
   IN_PROGRESS
   RESOLVED
   CLOSED
+}
+
+enum Topic {
+  FEEDBACK
+  COMMUNITY
+  TEMPLATES
+  QUESTIONS
+  PRIVACY
+  ABUSE
+  BUG_BOUNTY
+  BILLING
 }

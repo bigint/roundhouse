@@ -1,4 +1,4 @@
-import type { Priority, Status } from "@roundhouse/data/discord";
+import type { Priority, Status, Topic } from "@roundhouse/data/discord";
 import { prisma } from "@roundhouse/db";
 import z from "zod";
 import { snowflakeSchema } from "@/utils/constants";
@@ -72,7 +72,8 @@ builder.queryFields((t) => ({
           parentId: parentId ?? undefined,
           priority: rest.priority as Priority,
           status: rest.status as Status,
-          title: rest.title
+          title: rest.title,
+          topic: rest.topic as Topic
         }))
       };
     },

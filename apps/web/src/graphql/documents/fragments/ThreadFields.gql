@@ -6,6 +6,7 @@ fragment ThreadFields on Thread {
   messageCount
   status
   priority
+  topic
   latestMessage {
     ...MessageFields
   }

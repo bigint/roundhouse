@@ -51,6 +51,17 @@ export enum Status {
   Triaged = "TRIAGED"
 }
 
+export enum Topic {
+  Abuse = "ABUSE",
+  Billing = "BILLING",
+  BugBounty = "BUG_BOUNTY",
+  Community = "COMMUNITY",
+  Feedback = "FEEDBACK",
+  Privacy = "PRIVACY",
+  Questions = "QUESTIONS",
+  Templates = "TEMPLATES"
+}
+
 export type AuthorFieldsFragment = {
   __typename?: "Author";
   id?: string | null;
@@ -77,6 +88,7 @@ export type ThreadFieldsFragment = {
   messageCount?: number | null;
   status?: Status | null;
   priority?: Priority | null;
+  topic?: Topic | null;
   latestMessage?: ({ __typename?: "Message" } & MessageFieldsFragment) | null;
 };
 
@@ -118,6 +130,16 @@ export type SetThreadStatusMutationVariables = Exact<{
 export type SetThreadStatusMutation = {
   __typename?: "Mutation";
   setThreadStatus?: boolean | null;
+};
+
+export type SetThreadTopicMutationVariables = Exact<{
+  threadId: Scalars["ID"]["input"];
+  topic: Topic;
+}>;
+
+export type SetThreadTopicMutation = {
+  __typename?: "Mutation";
+  setThreadTopic?: boolean | null;
 };
 
 export type MeQueryVariables = Exact<{ [key: string]: never }>;
@@ -282,6 +304,7 @@ export const ThreadFieldsFragmentDoc = {
           { kind: "Field", name: { kind: "Name", value: "messageCount" } },
           { kind: "Field", name: { kind: "Name", value: "status" } },
           { kind: "Field", name: { kind: "Name", value: "priority" } },
+          { kind: "Field", name: { kind: "Name", value: "topic" } },
           {
             kind: "Field",
             name: { kind: "Name", value: "latestMessage" },
@@ -608,6 +631,67 @@ export const SetThreadStatusDocument = {
   SetThreadStatusMutation,
   SetThreadStatusMutationVariables
 >;
+export const SetThreadTopicDocument = {
+  definitions: [
+    {
+      kind: "OperationDefinition",
+      name: { kind: "Name", value: "SetThreadTopic" },
+      operation: "mutation",
+      selectionSet: {
+        kind: "SelectionSet",
+        selections: [
+          {
+            arguments: [
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "threadId" },
+                value: {
+                  kind: "Variable",
+                  name: { kind: "Name", value: "threadId" }
+                }
+              },
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "topic" },
+                value: {
+                  kind: "Variable",
+                  name: { kind: "Name", value: "topic" }
+                }
+              }
+            ],
+            kind: "Field",
+            name: { kind: "Name", value: "setThreadTopic" }
+          }
+        ]
+      },
+      variableDefinitions: [
+        {
+          kind: "VariableDefinition",
+          type: {
+            kind: "NonNullType",
+            type: { kind: "NamedType", name: { kind: "Name", value: "ID" } }
+          },
+          variable: {
+            kind: "Variable",
+            name: { kind: "Name", value: "threadId" }
+          }
+        },
+        {
+          kind: "VariableDefinition",
+          type: {
+            kind: "NonNullType",
+            type: { kind: "NamedType", name: { kind: "Name", value: "Topic" } }
+          },
+          variable: { kind: "Variable", name: { kind: "Name", value: "topic" } }
+        }
+      ]
+    }
+  ],
+  kind: "Document"
+} as unknown as DocumentNode<
+  SetThreadTopicMutation,
+  SetThreadTopicMutationVariables
+>;
 export const MeDocument = {
   definitions: [
     {
@@ -913,6 +997,7 @@ export const ThreadsDocument = {
           { kind: "Field", name: { kind: "Name", value: "messageCount" } },
           { kind: "Field", name: { kind: "Name", value: "status" } },
           { kind: "Field", name: { kind: "Name", value: "priority" } },
+          { kind: "Field", name: { kind: "Name", value: "topic" } },
           {
             kind: "Field",
             name: { kind: "Name", value: "latestMessage" },
@@ -1144,6 +1229,7 @@ export const AppEventDocument = {
           { kind: "Field", name: { kind: "Name", value: "messageCount" } },
           { kind: "Field", name: { kind: "Name", value: "status" } },
           { kind: "Field", name: { kind: "Name", value: "priority" } },
+          { kind: "Field", name: { kind: "Name", value: "topic" } },
           {
             kind: "Field",
             name: { kind: "Name", value: "latestMessage" },

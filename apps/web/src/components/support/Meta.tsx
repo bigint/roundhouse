@@ -14,7 +14,7 @@ type MetaRowProps = {
 export const MetaRow: FC<MetaRowProps> = ({ children, className }) => (
   <div
     className={cn(
-      "mt-0.5 flex flex-wrap items-center gap-3 text-gray-500 text-xs",
+      "mt-0.5 flex flex-wrap items-center gap-2 text-gray-500 text-xs",
       className
     )}
   >
