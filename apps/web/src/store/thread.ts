@@ -7,13 +7,9 @@ const getThreadIdFromUrl = (): string | null => {
   if (typeof window === "undefined") {
     return null;
   }
-  try {
-    const url = new URL(window.location.href);
-    const id = url.searchParams.get(THREAD_PARAM);
-    return id && id.length > 0 ? id : null;
-  } catch {
-    return null;
-  }
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get(THREAD_PARAM);
+  return id && id.length > 0 ? id : null;
 };
 
 const setThreadIdInUrl = (
@@ -23,19 +19,21 @@ const setThreadIdInUrl = (
   if (typeof window === "undefined") {
     return;
   }
-  try {
-    const url = new URL(window.location.href);
-    if (id && id.length > 0) {
-      url.searchParams.set(THREAD_PARAM, id);
-    } else {
-      url.searchParams.delete(THREAD_PARAM);
-    }
-    if (mode === "replace") {
-      window.history.replaceState({}, "", url);
-    } else {
-      window.history.pushState({}, "", url);
-    }
-  } catch {}
+  const params = new URLSearchParams(window.location.search);
+  if (id && id.length > 0) {
+    params.set(THREAD_PARAM, id);
+  } else {
+    params.delete(THREAD_PARAM);
+  }
+  const search = params.toString();
+  const nextUrl = search
+    ? `${window.location.pathname}?${search}`
+    : window.location.pathname;
+  if (mode === "replace") {
+    window.history.replaceState({}, "", nextUrl);
+  } else {
+    window.history.pushState({}, "", nextUrl);
+  }
 };
 
 type ThreadUIState = {

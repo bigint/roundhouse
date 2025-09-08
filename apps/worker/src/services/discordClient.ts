@@ -21,13 +21,8 @@ const createDiscordClient = async (): Promise<Client> => {
   });
 
   discordClient.once("clientReady", () => {
-    try {
-      console.info(
-        `[WORKER] Discord client ready as ${discordClient.user?.tag}`
-      );
-    } catch {
-      console.info("[WORKER] Discord client ready");
-    }
+    const tag = discordClient.user?.tag ?? "unknown";
+    console.info(`[WORKER] Discord client ready as ${tag}`);
   });
 
   await discordClient.login(env.DISCORD_TOKEN);

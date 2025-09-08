@@ -27,21 +27,15 @@ export const useAuth = () => {
   )}`;
 
   const logout = async () => {
-    try {
-      await fetch(`${API_URL}/auth/logout`, {
-        credentials: "include",
-        method: "POST"
-      });
-    } catch {}
+    await fetch(`${API_URL}/auth/logout`, {
+      credentials: "include",
+      method: "POST"
+    }).catch(() => {});
 
     setUser(null);
-    try {
-      await client.resetStore();
-    } catch {}
+    await client.resetStore().catch(() => {});
 
-    try {
-      await client.refetchQueries({ include: [MeDocument] });
-    } catch {}
+    await client.refetchQueries({ include: [MeDocument] }).catch(() => {});
   };
 
   return { ...meQuery, loginUrl, logout, user } as const;
