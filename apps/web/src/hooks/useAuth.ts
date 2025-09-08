@@ -34,7 +34,6 @@ export const useAuth = () => {
 
     setUser(null);
     await client.resetStore().catch(() => {});
-
     await client.refetchQueries({ include: [MeDocument] }).catch(() => {});
   };
 
