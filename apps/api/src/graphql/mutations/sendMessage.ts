@@ -1,6 +1,6 @@
 import z from "zod";
-import { getDiscordClient } from "@/services/discordClient";
 import { snowflakeSchema } from "@/utils/constants";
+import sendDiscordMessage from "@/utils/sendDiscordMessage";
 import { builder } from "../builder";
 import { ensureAuth } from "../utils";
 
@@ -17,8 +17,7 @@ builder.mutationFields((t) => ({
       ensureAuth(ctx);
       const id = String(args.threadId);
       const content = args.content;
-      const client = await getDiscordClient();
-      await client.rest.channels.createMessage(id, { content });
+      await sendDiscordMessage(id, content);
 
       return true;
     },

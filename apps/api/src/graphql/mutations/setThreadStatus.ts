@@ -1,5 +1,6 @@
 import { prisma } from "@roundhouse/db";
 import { snowflakeSchema } from "@/utils/constants";
+import sendDiscordMessage from "@/utils/sendDiscordMessage";
 import { builder } from "../builder";
 import { StatusEnum } from "../types";
 import { ensureAuth } from "../utils";
@@ -13,10 +14,13 @@ builder.mutationFields((t) => ({
     resolve: async (_root, args, ctx) => {
       ensureAuth(ctx);
       try {
+        const id = String(args.threadId);
         await prisma.thread.update({
           data: { status: args.status },
-          where: { id: String(args.threadId) }
+          where: { id }
         });
+
+        sendDiscordMessage(id, `*Status set to ${args.status}*`);
 
         return true;
       } catch {
