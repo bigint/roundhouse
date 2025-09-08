@@ -1,4 +1,5 @@
 import { useQuery } from "@apollo/client/react";
+import { TicketIcon } from "@heroicons/react/24/outline";
 import { type FC, useEffect, useRef } from "react";
 import type { VirtualizerHandle } from "virtua";
 import { Virtualizer } from "virtua";
@@ -23,6 +24,7 @@ export const MessagesPanel: FC = () => {
     if (!activeThreadId) {
       return;
     }
+
     requestAnimationFrame(() => {
       const idx = messages.length > 0 ? messages.length - 1 : 0;
       virtRef.current?.scrollToIndex(idx, { align: "end" });
@@ -56,8 +58,9 @@ export const MessagesPanel: FC = () => {
           </div>
         )
       ) : (
-        <div className="flex h-full items-center justify-center text-gray-500">
-          Select a ticket to view conversation
+        <div className="flex h-full flex-col items-center justify-center gap-y-3 font-bold text-gray-500 text-xl">
+          <TicketIcon className="size-16" />
+          <div>Select a ticket to view conversation</div>
         </div>
       )}
     </div>
