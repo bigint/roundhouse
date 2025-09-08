@@ -5,6 +5,11 @@ subscription AppEvent {
         ...ThreadFields
       }
     }
+    ... on ThreadUpdateEvent {
+      thread {
+        ...ThreadFields
+      }
+    }
     ... on ThreadDeleteEvent {
       threadId
     }

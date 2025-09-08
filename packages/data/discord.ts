@@ -13,6 +13,7 @@ export type Thread = {
   latestMessage?: Message;
   status: Status;
   priority: Priority;
+  topic: Topic;
 };
 
 export type Message = {
@@ -67,4 +68,15 @@ export enum Status {
   IN_PROGRESS = "IN_PROGRESS",
   RESOLVED = "RESOLVED",
   CLOSED = "CLOSED"
+}
+
+export enum Topic {
+  FEEDBACK = "FEEDBACK",
+  COMMUNITY = "COMMUNITY",
+  TEMPLATES = "TEMPLATES",
+  QUESTIONS = "QUESTIONS",
+  PRIVACY = "PRIVACY",
+  ABUSE = "ABUSE",
+  BUG_BOUNTY = "BUG_BOUNTY",
+  BILLING = "BILLING"
 }

@@ -1,3 +1,12 @@
+-- CreateEnum
+CREATE TYPE "public"."Priority" AS ENUM ('LOW', 'MEDIUM', 'HIGH', 'URGENT');
+
+-- CreateEnum
+CREATE TYPE "public"."Status" AS ENUM ('NEW', 'TRIAGED', 'IN_PROGRESS', 'RESOLVED', 'CLOSED');
+
+-- CreateEnum
+CREATE TYPE "public"."Topic" AS ENUM ('FEEDBACK', 'COMMUNITY', 'TEMPLATES', 'QUESTIONS', 'PRIVACY', 'ABUSE', 'BUG_BOUNTY', 'BILLING');
+
 -- CreateTable
 CREATE TABLE "public"."Author" (
     "id" TEXT NOT NULL,
@@ -16,6 +25,9 @@ CREATE TABLE "public"."Thread" (
     "title" TEXT NOT NULL,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
+    "status" "public"."Status" NOT NULL DEFAULT 'NEW',
+    "priority" "public"."Priority" NOT NULL DEFAULT 'MEDIUM',
+    "topic" "public"."Topic" NOT NULL DEFAULT 'QUESTIONS',
 
     CONSTRAINT "Thread_pkey" PRIMARY KEY ("id")
 );

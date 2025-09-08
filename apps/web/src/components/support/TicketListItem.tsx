@@ -4,6 +4,7 @@ import { Avatar } from "@/components/ui/Avatar";
 import Markdown from "@/components/ui/Markdown";
 import PriorityBadge from "@/components/ui/PriorityBadge";
 import StatusBadge from "@/components/ui/StatusBadge";
+import TopicBadge from "@/components/ui/TopicBadge";
 import type { ThreadFieldsFragment } from "@/graphql/generated/graphql";
 import { cn } from "@/utils";
 
@@ -53,6 +54,7 @@ export const TicketListItem: FC<TicketListItemProps> = ({
           <MetaRow className="mt-2">
             <StatusBadge value={thread.status} />
             <PriorityBadge value={thread.priority} />
+            <TopicBadge value={thread.topic} />
           </MetaRow>
         </div>
       </div>

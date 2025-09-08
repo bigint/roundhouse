@@ -32,17 +32,7 @@ export const SetThreadStatus: FC<SetThreadStatusProps> = ({
   const [mutate, { loading }] = useMutation(SetThreadStatusDocument);
 
   const onChange = async (next: Status) => {
-    await mutate({
-      update: (cache) => {
-        const id = cache.identify({ __typename: "Thread", id: threadId });
-        if (!id) return;
-        cache.modify({
-          fields: { status: () => next },
-          id
-        });
-      },
-      variables: { status: next, threadId }
-    });
+    await mutate({ variables: { status: next, threadId } });
   };
 
   return (

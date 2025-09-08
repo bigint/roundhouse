@@ -1,6 +1,6 @@
 import { DiscordEvent } from "@roundhouse/data/constants";
 import type { Author, Message, Thread } from "@roundhouse/data/discord";
-import { Priority, Status } from "@roundhouse/data/discord";
+import { Priority, Status, Topic } from "@roundhouse/data/discord";
 import { builder } from "./builder";
 
 export const DiscordEventEnum = builder.enumType(DiscordEvent, {
@@ -17,6 +17,7 @@ export const AuthorRef = builder.objectRef<Author>("Author").implement({
 
 export const PriorityEnum = builder.enumType(Priority, { name: "Priority" });
 export const StatusEnum = builder.enumType(Status, { name: "Status" });
+export const TopicEnum = builder.enumType(Topic, { name: "Topic" });
 
 export const MessageRef = builder.objectRef<Message>("Message").implement({
   fields: (t) => ({
@@ -42,7 +43,8 @@ export const ThreadRef = builder.objectRef<Thread>("Thread").implement({
     parentId: t.exposeString("parentId", { nullable: true }),
     priority: t.field({ resolve: (r) => r.priority, type: PriorityEnum }),
     status: t.field({ resolve: (r) => r.status, type: StatusEnum }),
-    title: t.exposeString("title")
+    title: t.exposeString("title"),
+    topic: t.field({ resolve: (r) => r.topic, type: TopicEnum })
   })
 });
 
