@@ -3,16 +3,12 @@ import { type FC, useEffect } from "react";
 import { SummarizeThreadDocument } from "@/graphql/generated/graphql";
 import { useThreadUIStore } from "@/store/thread";
 
-type AISummarizerProps = {
-  threadId: string;
-};
-
-export const AISummarizer: FC<AISummarizerProps> = ({ threadId }) => {
-  const { draft, setDraft } = useThreadUIStore();
+export const AISummarizer: FC = () => {
+  const { draft, setDraft, activeThreadId } = useThreadUIStore();
 
   useEffect(() => {
     setDraft("");
-  }, [setDraft, threadId]);
+  }, [setDraft, activeThreadId]);
 
   useSubscription(SummarizeThreadDocument, {
     onData: ({ data }) => {
@@ -21,7 +17,7 @@ export const AISummarizer: FC<AISummarizerProps> = ({ threadId }) => {
         setDraft(draft + chunk);
       }
     },
-    variables: { threadId }
+    variables: { threadId: activeThreadId as string }
   });
 
   return null;

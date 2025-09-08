@@ -117,7 +117,7 @@ export const SupportLayout: FC = () => {
             thread={activeThread}
           />
           {activeThreadId && summarizeRunId > 0 ? (
-            <AISummarizer key={summarizeRunId} threadId={activeThreadId} />
+            <AISummarizer key={summarizeRunId} />
           ) : null}
           <section className="flex min-h-0 flex-1 flex-col">
             <MessagesPanel />
