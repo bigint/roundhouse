@@ -26,3 +26,5 @@ sequenceDiagram
   DB-->>API: Result
   API-->>Web: Query result
 ```
+
+[Open In Playground](https://is.gd/ZOutWX)
