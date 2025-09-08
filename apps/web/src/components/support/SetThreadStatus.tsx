@@ -37,9 +37,7 @@ export const SetThreadStatus: FC<SetThreadStatusProps> = ({
         const id = cache.identify({ __typename: "Thread", id: threadId });
         if (!id) return;
         cache.modify({
-          fields: {
-            status: () => next
-          },
+          fields: { status: () => next },
           id
         });
       },

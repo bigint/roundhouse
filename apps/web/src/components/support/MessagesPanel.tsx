@@ -42,7 +42,10 @@ export const MessagesPanel: FC<MessagesPanelProps> = ({
         ) : messages.length > 0 ? (
           <Virtualizer overscan={6} ref={virtRef} scrollRef={scrollBodyRef}>
             {messages.map((m) => (
-              <div className="rounded-lg p-2" key={m.id}>
+              <div
+                className="group rounded-lg border border-transparent p-2 transition-colors hover:border-gray-200"
+                key={m.id}
+              >
                 <MessageItem message={m} />
               </div>
             ))}

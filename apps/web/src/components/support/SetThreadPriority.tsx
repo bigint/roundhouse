@@ -38,9 +38,7 @@ export const SetThreadPriority: FC<SetThreadPriorityProps> = ({
         const id = cache.identify({ __typename: "Thread", id: threadId });
         if (!id) return;
         cache.modify({
-          fields: {
-            priority: () => next
-          },
+          fields: { priority: () => next },
           id
         });
       },
