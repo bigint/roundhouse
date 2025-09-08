@@ -2,12 +2,12 @@ import { useSubscription } from "@apollo/client/react";
 import { useEffect, useRef } from "react";
 import { AppEventDocument } from "@/graphql/generated/graphql";
 import { useEventsStore } from "@/store/events";
-import { handleMessageCreate } from "./globalEvents/handlers/MessageCreateEvent";
-import { handleMessageDelete } from "./globalEvents/handlers/MessageDeleteEvent";
-import { handleMessageUpdate } from "./globalEvents/handlers/MessageUpdateEvent";
-import { handleThreadCreate } from "./globalEvents/handlers/ThreadCreateEvent";
-import { handleThreadDelete } from "./globalEvents/handlers/ThreadDeleteEvent";
-import { handleThreadUpdate } from "./globalEvents/handlers/ThreadUpdateEvent";
+import { handleMessageCreate } from "./globalEvents/handlers/handleMessageCreate";
+import { handleMessageDelete } from "./globalEvents/handlers/handleMessageDelete";
+import { handleMessageUpdate } from "./globalEvents/handlers/handleMessageUpdate";
+import { handleThreadCreate } from "./globalEvents/handlers/handleThreadCreate";
+import { handleThreadDelete } from "./globalEvents/handlers/handleThreadDelete";
+import { handleThreadUpdate } from "./globalEvents/handlers/handleThreadUpdate";
 
 export const useGlobalEvents = (enabled: boolean) => {
   const { setGlobalConnected } = useEventsStore();
