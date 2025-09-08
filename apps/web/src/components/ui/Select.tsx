@@ -29,7 +29,7 @@ export const GenericSelect: FC<GenericSelectProps> = ({
   >
     <Select.Trigger
       aria-label={ariaLabel}
-      className="inline-flex h-8 items-center gap-1 rounded-md border border-gray-300 bg-white px-2 text-gray-900 text-xs hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-100"
+      className="inline-flex h-7 items-center gap-1 rounded-md border border-gray-300 bg-white px-2 text-gray-900 text-xs hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-100"
     >
       <Select.Value placeholder={placeholder} />
       <Select.Icon>
