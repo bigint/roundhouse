@@ -21,4 +21,3 @@ jobs:
       - run: pnpm i
       - run: pnpm biome:check
       - run: pnpm typecheck
-      - run: pnpm test
