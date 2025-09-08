@@ -13,7 +13,7 @@
   "dependencies": {
     "@discordjs/rest": "^2.6.0",
     "@hono/node-server": "^1.19.1",
-    "@pothos/core": "^4.9.0",
+    "@pothos/core": "^4.9.1",
     "@pothos/plugin-validation": "^4.1.1",
     "@roundhouse/data": "workspace:*",
     "@roundhouse/db": "workspace:*",
