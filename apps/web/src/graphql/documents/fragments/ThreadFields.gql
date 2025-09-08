@@ -1,0 +1,12 @@
+fragment ThreadFields on Thread {
+  id
+  title
+  createdAt
+  parentId
+  messageCount
+  status
+  priority
+  latestMessage {
+    ...MessageFields
+  }
+}

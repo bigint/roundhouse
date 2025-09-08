@@ -1,0 +1,25 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/aspect-ratio";
+@plugin "@tailwindcss/forms";
+
+@theme {
+  --font-sofia-pro: "Sofia Pro", sans-serif;
+}
+
+@layer base {
+  :root {
+    @apply font-sofia-pro text-black;
+  }
+
+  html {
+    @apply overflow-y-scroll;
+  }
+
+  body {
+    @apply bg-gray-50;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}

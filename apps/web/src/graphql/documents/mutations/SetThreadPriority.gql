@@ -1,0 +1,3 @@
+mutation SetThreadPriority($threadId: ID!, $priority: Priority!) {
+  setThreadPriority(threadId: $threadId, priority: $priority)
+}

@@ -1,0 +1,3 @@
+mutation SetThreadStatus($threadId: ID!, $status: Status!) {
+  setThreadStatus(threadId: $threadId, status: $status)
+}
