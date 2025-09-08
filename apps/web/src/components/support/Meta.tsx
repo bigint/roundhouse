@@ -50,7 +50,7 @@ export const CountMeta: FC<CountMetaProps> = ({
 }) => (
   <span className="inline-flex items-center gap-1">
     <ChatBubbleLeftRightIcon aria-hidden className="size-3" />
-    <span className="tabular-nums">{count ?? 0}</span>
+    <span>{count ?? 0}</span>
     <span>{label}</span>
   </span>
 );
