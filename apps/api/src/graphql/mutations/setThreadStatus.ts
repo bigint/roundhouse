@@ -15,12 +15,13 @@ builder.mutationFields((t) => ({
       ensureAuth(ctx);
       try {
         const id = String(args.threadId);
-        await prisma.thread.update({
-          data: { status: args.status },
-          where: { id }
-        });
-
-        sendDiscordMessage(id, `*Status set to ${args.status}*`);
+        await Promise.all([
+          prisma.thread.update({
+            data: { status: args.status },
+            where: { id }
+          }),
+          sendDiscordMessage(id, `*Status set to ${args.status}*`)
+        ]);
 
         return true;
       } catch {

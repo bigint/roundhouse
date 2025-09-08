@@ -15,12 +15,13 @@ builder.mutationFields((t) => ({
       ensureAuth(ctx);
       try {
         const id = String(args.threadId);
-        await prisma.thread.update({
-          data: { priority: args.priority },
-          where: { id }
-        });
-
-        sendDiscordMessage(id, `*Priority set to ${args.priority}*`);
+        await Promise.all([
+          prisma.thread.update({
+            data: { priority: args.priority },
+            where: { id }
+          }),
+          sendDiscordMessage(id, `*Priority set to ${args.priority}*`)
+        ]);
 
         return true;
       } catch {
