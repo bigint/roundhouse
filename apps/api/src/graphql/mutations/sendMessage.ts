@@ -9,7 +9,7 @@ builder.mutationFields((t) => ({
     args: {
       content: t.arg.string({
         required: true,
-        validate: z.string().min(1).max(1000)
+        validate: z.string().min(1).max(10000)
       }),
       threadId: t.arg.id({ required: true, validate: snowflakeSchema })
     },
