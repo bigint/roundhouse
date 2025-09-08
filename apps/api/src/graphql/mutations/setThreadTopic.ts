@@ -6,7 +6,7 @@ import ensureAuth from "@/utils/ensureAuth";
 import mapThreadFromDb from "@/utils/mapThreadFromDb";
 import sendDiscordMessage from "@/utils/sendDiscordMessage";
 import { builder } from "../builder";
-import { TopicEnum } from "../types";
+import { ThreadRef, TopicEnum } from "../types";
 
 builder.mutationFields((t) => ({
   setThreadTopic: t.field({
@@ -14,6 +14,7 @@ builder.mutationFields((t) => ({
       threadId: t.arg.id({ required: true, validate: snowflakeSchema }),
       topic: t.arg({ required: true, type: TopicEnum })
     },
+    nullable: true,
     resolve: async (_root, args, ctx) => {
       ensureAuth(ctx);
       try {
@@ -38,17 +39,19 @@ builder.mutationFields((t) => ({
         });
 
         if (updated) {
+          const thread = mapThreadFromDb(updated as any);
           await publishToRedis({
-            thread: mapThreadFromDb(updated as any),
+            thread,
             type: RoundhouseEvent.ThreadUpdate
           });
+          return thread;
         }
 
-        return true;
+        return null;
       } catch {
-        return false;
+        return null;
       }
     },
-    type: "Boolean"
+    type: ThreadRef
   })
 }));

@@ -119,7 +119,7 @@ export type SetThreadPriorityMutationVariables = Exact<{
 
 export type SetThreadPriorityMutation = {
   __typename?: "Mutation";
-  setThreadPriority?: boolean | null;
+  setThreadPriority?: ({ __typename?: "Thread" } & ThreadFieldsFragment) | null;
 };
 
 export type SetThreadStatusMutationVariables = Exact<{
@@ -129,7 +129,7 @@ export type SetThreadStatusMutationVariables = Exact<{
 
 export type SetThreadStatusMutation = {
   __typename?: "Mutation";
-  setThreadStatus?: boolean | null;
+  setThreadStatus?: ({ __typename?: "Thread" } & ThreadFieldsFragment) | null;
 };
 
 export type SetThreadTopicMutationVariables = Exact<{
@@ -139,7 +139,7 @@ export type SetThreadTopicMutationVariables = Exact<{
 
 export type SetThreadTopicMutation = {
   __typename?: "Mutation";
-  setThreadTopic?: boolean | null;
+  setThreadTopic?: ({ __typename?: "Thread" } & ThreadFieldsFragment) | null;
 };
 
 export type MeQueryVariables = Exact<{ [key: string]: never }>;
@@ -203,11 +203,11 @@ export type AppEventSubscription = {
         __typename?: "ThreadCreateEvent";
         thread?: ({ __typename?: "Thread" } & ThreadFieldsFragment) | null;
       }
+    | { __typename?: "ThreadDeleteEvent"; threadId?: string | null }
     | {
         __typename?: "ThreadUpdateEvent";
         thread?: ({ __typename?: "Thread" } & ThreadFieldsFragment) | null;
       }
-    | { __typename?: "ThreadDeleteEvent"; threadId?: string | null }
     | null;
 };
 
@@ -533,7 +533,16 @@ export const SetThreadPriorityDocument = {
               }
             ],
             kind: "Field",
-            name: { kind: "Name", value: "setThreadPriority" }
+            name: { kind: "Name", value: "setThreadPriority" },
+            selectionSet: {
+              kind: "SelectionSet",
+              selections: [
+                {
+                  kind: "FragmentSpread",
+                  name: { kind: "Name", value: "ThreadFields" }
+                }
+              ]
+            }
           }
         ]
       },
@@ -564,6 +573,87 @@ export const SetThreadPriorityDocument = {
           }
         }
       ]
+    },
+    {
+      kind: "FragmentDefinition",
+      name: { kind: "Name", value: "AuthorFields" },
+      selectionSet: {
+        kind: "SelectionSet",
+        selections: [
+          { kind: "Field", name: { kind: "Name", value: "id" } },
+          { kind: "Field", name: { kind: "Name", value: "username" } },
+          { kind: "Field", name: { kind: "Name", value: "avatarUrl" } }
+        ]
+      },
+      typeCondition: {
+        kind: "NamedType",
+        name: { kind: "Name", value: "Author" }
+      }
+    },
+    {
+      kind: "FragmentDefinition",
+      name: { kind: "Name", value: "MessageFields" },
+      selectionSet: {
+        kind: "SelectionSet",
+        selections: [
+          { kind: "Field", name: { kind: "Name", value: "id" } },
+          { kind: "Field", name: { kind: "Name", value: "threadId" } },
+          { kind: "Field", name: { kind: "Name", value: "content" } },
+          { kind: "Field", name: { kind: "Name", value: "createdAt" } },
+          { kind: "Field", name: { kind: "Name", value: "isBot" } },
+          {
+            kind: "Field",
+            name: { kind: "Name", value: "author" },
+            selectionSet: {
+              kind: "SelectionSet",
+              selections: [
+                {
+                  kind: "FragmentSpread",
+                  name: { kind: "Name", value: "AuthorFields" }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      typeCondition: {
+        kind: "NamedType",
+        name: { kind: "Name", value: "Message" }
+      }
+    },
+    {
+      kind: "FragmentDefinition",
+      name: { kind: "Name", value: "ThreadFields" },
+      selectionSet: {
+        kind: "SelectionSet",
+        selections: [
+          { kind: "Field", name: { kind: "Name", value: "id" } },
+          { kind: "Field", name: { kind: "Name", value: "title" } },
+          { kind: "Field", name: { kind: "Name", value: "createdAt" } },
+          { kind: "Field", name: { kind: "Name", value: "parentId" } },
+          { kind: "Field", name: { kind: "Name", value: "messageCount" } },
+          { kind: "Field", name: { kind: "Name", value: "status" } },
+          { kind: "Field", name: { kind: "Name", value: "priority" } },
+          { kind: "Field", name: { kind: "Name", value: "topic" } },
+          {
+            kind: "Field",
+            name: { kind: "Name", value: "latestMessage" },
+            selectionSet: {
+              kind: "SelectionSet",
+              selections: [
+                {
+                  kind: "FragmentSpread",
+                  name: { kind: "Name", value: "MessageFields" }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      typeCondition: {
+        kind: "NamedType",
+        name: { kind: "Name", value: "Thread" }
+      }
     }
   ],
   kind: "Document"
@@ -600,7 +690,16 @@ export const SetThreadStatusDocument = {
               }
             ],
             kind: "Field",
-            name: { kind: "Name", value: "setThreadStatus" }
+            name: { kind: "Name", value: "setThreadStatus" },
+            selectionSet: {
+              kind: "SelectionSet",
+              selections: [
+                {
+                  kind: "FragmentSpread",
+                  name: { kind: "Name", value: "ThreadFields" }
+                }
+              ]
+            }
           }
         ]
       },
@@ -628,6 +727,87 @@ export const SetThreadStatusDocument = {
           }
         }
       ]
+    },
+    {
+      kind: "FragmentDefinition",
+      name: { kind: "Name", value: "AuthorFields" },
+      selectionSet: {
+        kind: "SelectionSet",
+        selections: [
+          { kind: "Field", name: { kind: "Name", value: "id" } },
+          { kind: "Field", name: { kind: "Name", value: "username" } },
+          { kind: "Field", name: { kind: "Name", value: "avatarUrl" } }
+        ]
+      },
+      typeCondition: {
+        kind: "NamedType",
+        name: { kind: "Name", value: "Author" }
+      }
+    },
+    {
+      kind: "FragmentDefinition",
+      name: { kind: "Name", value: "MessageFields" },
+      selectionSet: {
+        kind: "SelectionSet",
+        selections: [
+          { kind: "Field", name: { kind: "Name", value: "id" } },
+          { kind: "Field", name: { kind: "Name", value: "threadId" } },
+          { kind: "Field", name: { kind: "Name", value: "content" } },
+          { kind: "Field", name: { kind: "Name", value: "createdAt" } },
+          { kind: "Field", name: { kind: "Name", value: "isBot" } },
+          {
+            kind: "Field",
+            name: { kind: "Name", value: "author" },
+            selectionSet: {
+              kind: "SelectionSet",
+              selections: [
+                {
+                  kind: "FragmentSpread",
+                  name: { kind: "Name", value: "AuthorFields" }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      typeCondition: {
+        kind: "NamedType",
+        name: { kind: "Name", value: "Message" }
+      }
+    },
+    {
+      kind: "FragmentDefinition",
+      name: { kind: "Name", value: "ThreadFields" },
+      selectionSet: {
+        kind: "SelectionSet",
+        selections: [
+          { kind: "Field", name: { kind: "Name", value: "id" } },
+          { kind: "Field", name: { kind: "Name", value: "title" } },
+          { kind: "Field", name: { kind: "Name", value: "createdAt" } },
+          { kind: "Field", name: { kind: "Name", value: "parentId" } },
+          { kind: "Field", name: { kind: "Name", value: "messageCount" } },
+          { kind: "Field", name: { kind: "Name", value: "status" } },
+          { kind: "Field", name: { kind: "Name", value: "priority" } },
+          { kind: "Field", name: { kind: "Name", value: "topic" } },
+          {
+            kind: "Field",
+            name: { kind: "Name", value: "latestMessage" },
+            selectionSet: {
+              kind: "SelectionSet",
+              selections: [
+                {
+                  kind: "FragmentSpread",
+                  name: { kind: "Name", value: "MessageFields" }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      typeCondition: {
+        kind: "NamedType",
+        name: { kind: "Name", value: "Thread" }
+      }
     }
   ],
   kind: "Document"
@@ -664,7 +844,16 @@ export const SetThreadTopicDocument = {
               }
             ],
             kind: "Field",
-            name: { kind: "Name", value: "setThreadTopic" }
+            name: { kind: "Name", value: "setThreadTopic" },
+            selectionSet: {
+              kind: "SelectionSet",
+              selections: [
+                {
+                  kind: "FragmentSpread",
+                  name: { kind: "Name", value: "ThreadFields" }
+                }
+              ]
+            }
           }
         ]
       },
@@ -689,6 +878,87 @@ export const SetThreadTopicDocument = {
           variable: { kind: "Variable", name: { kind: "Name", value: "topic" } }
         }
       ]
+    },
+    {
+      kind: "FragmentDefinition",
+      name: { kind: "Name", value: "AuthorFields" },
+      selectionSet: {
+        kind: "SelectionSet",
+        selections: [
+          { kind: "Field", name: { kind: "Name", value: "id" } },
+          { kind: "Field", name: { kind: "Name", value: "username" } },
+          { kind: "Field", name: { kind: "Name", value: "avatarUrl" } }
+        ]
+      },
+      typeCondition: {
+        kind: "NamedType",
+        name: { kind: "Name", value: "Author" }
+      }
+    },
+    {
+      kind: "FragmentDefinition",
+      name: { kind: "Name", value: "MessageFields" },
+      selectionSet: {
+        kind: "SelectionSet",
+        selections: [
+          { kind: "Field", name: { kind: "Name", value: "id" } },
+          { kind: "Field", name: { kind: "Name", value: "threadId" } },
+          { kind: "Field", name: { kind: "Name", value: "content" } },
+          { kind: "Field", name: { kind: "Name", value: "createdAt" } },
+          { kind: "Field", name: { kind: "Name", value: "isBot" } },
+          {
+            kind: "Field",
+            name: { kind: "Name", value: "author" },
+            selectionSet: {
+              kind: "SelectionSet",
+              selections: [
+                {
+                  kind: "FragmentSpread",
+                  name: { kind: "Name", value: "AuthorFields" }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      typeCondition: {
+        kind: "NamedType",
+        name: { kind: "Name", value: "Message" }
+      }
+    },
+    {
+      kind: "FragmentDefinition",
+      name: { kind: "Name", value: "ThreadFields" },
+      selectionSet: {
+        kind: "SelectionSet",
+        selections: [
+          { kind: "Field", name: { kind: "Name", value: "id" } },
+          { kind: "Field", name: { kind: "Name", value: "title" } },
+          { kind: "Field", name: { kind: "Name", value: "createdAt" } },
+          { kind: "Field", name: { kind: "Name", value: "parentId" } },
+          { kind: "Field", name: { kind: "Name", value: "messageCount" } },
+          { kind: "Field", name: { kind: "Name", value: "status" } },
+          { kind: "Field", name: { kind: "Name", value: "priority" } },
+          { kind: "Field", name: { kind: "Name", value: "topic" } },
+          {
+            kind: "Field",
+            name: { kind: "Name", value: "latestMessage" },
+            selectionSet: {
+              kind: "SelectionSet",
+              selections: [
+                {
+                  kind: "FragmentSpread",
+                  name: { kind: "Name", value: "MessageFields" }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      typeCondition: {
+        kind: "NamedType",
+        name: { kind: "Name", value: "Thread" }
+      }
     }
   ],
   kind: "Document"

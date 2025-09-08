@@ -1,3 +1,5 @@
 mutation SetThreadTopic($threadId: ID!, $topic: Topic!) {
-  setThreadTopic(threadId: $threadId, topic: $topic)
+  setThreadTopic(threadId: $threadId, topic: $topic) {
+    ...ThreadFields
+  }
 }
