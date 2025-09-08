@@ -41,7 +41,7 @@ export const SupportLayout: FC = () => {
     fetchMore
   } = useQuery(ThreadsDocument, {
     skip: !user,
-    variables: { cursor: null, query: debouncedQuery }
+    variables: { cursor: null, query: debouncedQuery || undefined }
   });
 
   const { data: threadsCountData } = useQuery(ThreadsCountDocument, {

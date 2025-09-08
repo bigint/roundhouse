@@ -29,10 +29,10 @@ builder.mutationFields((t) => ({
 
         if (args.status === Status.RESOLVED) {
           ops.push(client.rest.channels.update(id, { locked: true }));
-        }
-
-        if (args.status === Status.CLOSED) {
+        } else if (args.status === Status.CLOSED) {
           ops.push(client.rest.channels.update(id, { archived: true }));
+        } else {
+          ops.push(client.rest.channels.update(id, { locked: false }));
         }
 
         await Promise.all(ops);
