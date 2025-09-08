@@ -8,6 +8,7 @@ app.get("/", (ctx) => {
   const state = encodeURIComponent(
     new URL(ctx.req.query("redirect") || env.WEB_ORIGIN).toString()
   );
+
   const params = new URLSearchParams({
     client_id: env.DISCORD_CLIENT_ID,
     redirect_uri: env.DISCORD_REDIRECT_URI,
