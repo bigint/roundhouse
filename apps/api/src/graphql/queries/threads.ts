@@ -29,9 +29,7 @@ builder.queryFields((t) => ({
                 { title: { contains: query, mode: "insensitive" } },
                 {
                   messages: {
-                    some: {
-                      content: { contains: query, mode: "insensitive" }
-                    }
+                    some: { content: { contains: query, mode: "insensitive" } }
                   }
                 }
               ]
