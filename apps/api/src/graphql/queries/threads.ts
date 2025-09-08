@@ -1,3 +1,4 @@
+import type { Priority, Status } from "@roundhouse/data/discord";
 import { prisma } from "@roundhouse/db";
 import z from "zod";
 import { snowflakeSchema } from "@/utils/constants";
@@ -35,7 +36,8 @@ builder.queryFields((t) => ({
               ]
             }
           : {};
-      if (status) where.status = status as any;
+
+      if (status) where.status = status;
       if (priority) where.priority = priority;
 
       const threads = await prisma.thread.findMany({
@@ -69,8 +71,8 @@ builder.queryFields((t) => ({
             : undefined,
           messageCount: _count.messages ?? 0,
           parentId: parentId ?? undefined,
-          priority: rest.priority as any,
-          status: (rest as any).status as any,
+          priority: rest.priority as Priority,
+          status: rest.status as Status,
           title: rest.title
         }))
       };

@@ -14,7 +14,7 @@ builder.mutationFields((t) => ({
       ensureAuth(ctx);
       try {
         await prisma.thread.update({
-          data: { priority: args.priority as any },
+          data: { priority: args.priority },
           where: { id: String(args.threadId) }
         });
 
