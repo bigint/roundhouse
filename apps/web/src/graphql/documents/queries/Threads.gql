@@ -1,5 +1,15 @@
-query Threads($cursor: String, $query: String) {
-  threads(cursor: $cursor, query: $query) {
+query Threads(
+  $cursor: String
+  $query: String
+  $status: Status
+  $priority: Priority
+) {
+  threads(
+    cursor: $cursor
+    query: $query
+    status: $status
+    priority: $priority
+  ) {
     items {
       ...ThreadFields
     }

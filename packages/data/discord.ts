@@ -11,6 +11,8 @@ export type Thread = {
   createdAt: string;
   messageCount: number;
   latestMessage?: Message;
+  status: Status;
+  priority: Priority;
 };
 
 export type Message = {
@@ -51,3 +53,18 @@ export const toMessage = (m: DiscordLikeMessage): Message => ({
   isBot: Boolean(m.author.bot),
   threadId: m.channelID
 });
+
+export enum Priority {
+  LOW = "LOW",
+  MEDIUM = "MEDIUM",
+  HIGH = "HIGH",
+  URGENT = "URGENT"
+}
+
+export enum Status {
+  NEW = "NEW",
+  TRIAGED = "TRIAGED",
+  IN_PROGRESS = "IN_PROGRESS",
+  RESOLVED = "RESOLVED",
+  CLOSED = "CLOSED"
+}

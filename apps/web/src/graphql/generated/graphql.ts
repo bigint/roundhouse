@@ -36,6 +36,21 @@ export enum DiscordEvent {
   ThreadDelete = "ThreadDelete"
 }
 
+export enum Priority {
+  High = "HIGH",
+  Low = "LOW",
+  Medium = "MEDIUM",
+  Urgent = "URGENT"
+}
+
+export enum Status {
+  Closed = "CLOSED",
+  InProgress = "IN_PROGRESS",
+  New = "NEW",
+  Resolved = "RESOLVED",
+  Triaged = "TRIAGED"
+}
+
 export type AuthorFieldsFragment = {
   __typename?: "Author";
   id?: string | null;
@@ -60,6 +75,8 @@ export type ThreadFieldsFragment = {
   createdAt?: string | null;
   parentId?: string | null;
   messageCount?: number | null;
+  status?: Status | null;
+  priority?: Priority | null;
   latestMessage?: ({ __typename?: "Message" } & MessageFieldsFragment) | null;
 };
 
@@ -83,6 +100,26 @@ export type SendMessageMutation = {
   sendMessage?: boolean | null;
 };
 
+export type SetThreadPriorityMutationVariables = Exact<{
+  threadId: Scalars["ID"]["input"];
+  priority: Priority;
+}>;
+
+export type SetThreadPriorityMutation = {
+  __typename?: "Mutation";
+  setThreadPriority?: boolean | null;
+};
+
+export type SetThreadStatusMutationVariables = Exact<{
+  threadId: Scalars["ID"]["input"];
+  status: Status;
+}>;
+
+export type SetThreadStatusMutation = {
+  __typename?: "Mutation";
+  setThreadStatus?: boolean | null;
+};
+
 export type MeQueryVariables = Exact<{ [key: string]: never }>;
 
 export type MeQuery = {
@@ -102,6 +139,8 @@ export type MessagesQuery = {
 export type ThreadsQueryVariables = Exact<{
   cursor?: InputMaybe<Scalars["String"]["input"]>;
   query?: InputMaybe<Scalars["String"]["input"]>;
+  status?: InputMaybe<Status>;
+  priority?: InputMaybe<Priority>;
 }>;
 
 export type ThreadsQuery = {
@@ -113,7 +152,10 @@ export type ThreadsQuery = {
   } | null;
 };
 
-export type ThreadsCountQueryVariables = Exact<{ [key: string]: never }>;
+export type ThreadsCountQueryVariables = Exact<{
+  status?: InputMaybe<Status>;
+  priority?: InputMaybe<Priority>;
+}>;
 
 export type ThreadsCountQuery = {
   __typename?: "Query";
@@ -241,6 +283,8 @@ export const ThreadFieldsFragmentDoc = {
           { kind: "Field", name: { kind: "Name", value: "createdAt" } },
           { kind: "Field", name: { kind: "Name", value: "parentId" } },
           { kind: "Field", name: { kind: "Name", value: "messageCount" } },
+          { kind: "Field", name: { kind: "Name", value: "status" } },
+          { kind: "Field", name: { kind: "Name", value: "priority" } },
           {
             kind: "Field",
             name: { kind: "Name", value: "latestMessage" },
@@ -436,6 +480,137 @@ export const SendMessageDocument = {
   ],
   kind: "Document"
 } as unknown as DocumentNode<SendMessageMutation, SendMessageMutationVariables>;
+export const SetThreadPriorityDocument = {
+  definitions: [
+    {
+      kind: "OperationDefinition",
+      name: { kind: "Name", value: "SetThreadPriority" },
+      operation: "mutation",
+      selectionSet: {
+        kind: "SelectionSet",
+        selections: [
+          {
+            arguments: [
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "threadId" },
+                value: {
+                  kind: "Variable",
+                  name: { kind: "Name", value: "threadId" }
+                }
+              },
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "priority" },
+                value: {
+                  kind: "Variable",
+                  name: { kind: "Name", value: "priority" }
+                }
+              }
+            ],
+            kind: "Field",
+            name: { kind: "Name", value: "setThreadPriority" }
+          }
+        ]
+      },
+      variableDefinitions: [
+        {
+          kind: "VariableDefinition",
+          type: {
+            kind: "NonNullType",
+            type: { kind: "NamedType", name: { kind: "Name", value: "ID" } }
+          },
+          variable: {
+            kind: "Variable",
+            name: { kind: "Name", value: "threadId" }
+          }
+        },
+        {
+          kind: "VariableDefinition",
+          type: {
+            kind: "NonNullType",
+            type: {
+              kind: "NamedType",
+              name: { kind: "Name", value: "Priority" }
+            }
+          },
+          variable: {
+            kind: "Variable",
+            name: { kind: "Name", value: "priority" }
+          }
+        }
+      ]
+    }
+  ],
+  kind: "Document"
+} as unknown as DocumentNode<
+  SetThreadPriorityMutation,
+  SetThreadPriorityMutationVariables
+>;
+export const SetThreadStatusDocument = {
+  definitions: [
+    {
+      kind: "OperationDefinition",
+      name: { kind: "Name", value: "SetThreadStatus" },
+      operation: "mutation",
+      selectionSet: {
+        kind: "SelectionSet",
+        selections: [
+          {
+            arguments: [
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "threadId" },
+                value: {
+                  kind: "Variable",
+                  name: { kind: "Name", value: "threadId" }
+                }
+              },
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "status" },
+                value: {
+                  kind: "Variable",
+                  name: { kind: "Name", value: "status" }
+                }
+              }
+            ],
+            kind: "Field",
+            name: { kind: "Name", value: "setThreadStatus" }
+          }
+        ]
+      },
+      variableDefinitions: [
+        {
+          kind: "VariableDefinition",
+          type: {
+            kind: "NonNullType",
+            type: { kind: "NamedType", name: { kind: "Name", value: "ID" } }
+          },
+          variable: {
+            kind: "Variable",
+            name: { kind: "Name", value: "threadId" }
+          }
+        },
+        {
+          kind: "VariableDefinition",
+          type: {
+            kind: "NonNullType",
+            type: { kind: "NamedType", name: { kind: "Name", value: "Status" } }
+          },
+          variable: {
+            kind: "Variable",
+            name: { kind: "Name", value: "status" }
+          }
+        }
+      ]
+    }
+  ],
+  kind: "Document"
+} as unknown as DocumentNode<
+  SetThreadStatusMutation,
+  SetThreadStatusMutationVariables
+>;
 export const MeDocument = {
   definitions: [
     {
@@ -604,6 +779,22 @@ export const ThreadsDocument = {
                   kind: "Variable",
                   name: { kind: "Name", value: "query" }
                 }
+              },
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "status" },
+                value: {
+                  kind: "Variable",
+                  name: { kind: "Name", value: "status" }
+                }
+              },
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "priority" },
+                value: {
+                  kind: "Variable",
+                  name: { kind: "Name", value: "priority" }
+                }
               }
             ],
             kind: "Field",
@@ -643,6 +834,25 @@ export const ThreadsDocument = {
           kind: "VariableDefinition",
           type: { kind: "NamedType", name: { kind: "Name", value: "String" } },
           variable: { kind: "Variable", name: { kind: "Name", value: "query" } }
+        },
+        {
+          kind: "VariableDefinition",
+          type: { kind: "NamedType", name: { kind: "Name", value: "Status" } },
+          variable: {
+            kind: "Variable",
+            name: { kind: "Name", value: "status" }
+          }
+        },
+        {
+          kind: "VariableDefinition",
+          type: {
+            kind: "NamedType",
+            name: { kind: "Name", value: "Priority" }
+          },
+          variable: {
+            kind: "Variable",
+            name: { kind: "Name", value: "priority" }
+          }
         }
       ]
     },
@@ -704,6 +914,8 @@ export const ThreadsDocument = {
           { kind: "Field", name: { kind: "Name", value: "createdAt" } },
           { kind: "Field", name: { kind: "Name", value: "parentId" } },
           { kind: "Field", name: { kind: "Name", value: "messageCount" } },
+          { kind: "Field", name: { kind: "Name", value: "status" } },
+          { kind: "Field", name: { kind: "Name", value: "priority" } },
           {
             kind: "Field",
             name: { kind: "Name", value: "latestMessage" },
@@ -736,9 +948,51 @@ export const ThreadsCountDocument = {
       selectionSet: {
         kind: "SelectionSet",
         selections: [
-          { kind: "Field", name: { kind: "Name", value: "threadsCount" } }
+          {
+            arguments: [
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "status" },
+                value: {
+                  kind: "Variable",
+                  name: { kind: "Name", value: "status" }
+                }
+              },
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "priority" },
+                value: {
+                  kind: "Variable",
+                  name: { kind: "Name", value: "priority" }
+                }
+              }
+            ],
+            kind: "Field",
+            name: { kind: "Name", value: "threadsCount" }
+          }
         ]
-      }
+      },
+      variableDefinitions: [
+        {
+          kind: "VariableDefinition",
+          type: { kind: "NamedType", name: { kind: "Name", value: "Status" } },
+          variable: {
+            kind: "Variable",
+            name: { kind: "Name", value: "status" }
+          }
+        },
+        {
+          kind: "VariableDefinition",
+          type: {
+            kind: "NamedType",
+            name: { kind: "Name", value: "Priority" }
+          },
+          variable: {
+            kind: "Variable",
+            name: { kind: "Name", value: "priority" }
+          }
+        }
+      ]
     }
   ],
   kind: "Document"
@@ -933,6 +1187,8 @@ export const AppEventDocument = {
           { kind: "Field", name: { kind: "Name", value: "createdAt" } },
           { kind: "Field", name: { kind: "Name", value: "parentId" } },
           { kind: "Field", name: { kind: "Name", value: "messageCount" } },
+          { kind: "Field", name: { kind: "Name", value: "status" } },
+          { kind: "Field", name: { kind: "Name", value: "priority" } },
           {
             kind: "Field",
             name: { kind: "Name", value: "latestMessage" },

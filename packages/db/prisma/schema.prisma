@@ -22,6 +22,8 @@ model Thread {
   title     String
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
+  status    Status    @default(NEW)
+  priority  Priority  @default(MEDIUM)
   messages  Message[]
 
   @@index([updatedAt(sort: Desc), id(sort: Desc)])
@@ -43,4 +45,19 @@ model Message {
 
   @@index([threadId, createdAt])
   @@index([content])
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum Status {
+  NEW
+  TRIAGED
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
 }

@@ -1,5 +1,6 @@
 import type { DiscordEvent } from "./constants";
 import type { Message, Thread } from "./discord";
+import { Priority, Status } from "./discord";
 
 export type AppEvent =
   | { type: DiscordEvent.ThreadCreate; thread: Thread }
@@ -22,5 +23,7 @@ export const toThread = (
   id: ch.id,
   messageCount: 0,
   parentId: ch.parentID ?? undefined,
+  priority: Priority.MEDIUM,
+  status: Status.NEW,
   title: ch.name ?? "Untitled"
 });

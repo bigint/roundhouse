@@ -2,20 +2,42 @@ import { prisma } from "@roundhouse/db";
 import z from "zod";
 import { snowflakeSchema } from "@/utils/constants";
 import { builder } from "../builder";
-import { ThreadsPageRef } from "../types";
+import { PriorityEnum, StatusEnum, ThreadsPageRef } from "../types";
 import { ensureAuth, mapMessageFromDb } from "../utils";
 
 builder.queryFields((t) => ({
   threads: t.field({
     args: {
       cursor: t.arg.string({ validate: snowflakeSchema }),
-      query: t.arg.string({ validate: z.string().max(50) })
+      priority: t.arg({ type: PriorityEnum }),
+      query: t.arg.string({ validate: z.string().max(50) }),
+      status: t.arg({ type: StatusEnum })
     },
     resolve: async (_root, args, ctx) => {
       ensureAuth(ctx);
       const cursor = args.cursor ?? undefined;
       const query = (args.query || "").trim();
+      const status = args.status;
+      const priority = args.priority;
       const take = 20;
+      const where: any =
+        query.length > 0
+          ? {
+              OR: [
+                { title: { contains: query, mode: "insensitive" } },
+                {
+                  messages: {
+                    some: {
+                      content: { contains: query, mode: "insensitive" }
+                    }
+                  }
+                }
+              ]
+            }
+          : {};
+      if (status) where.status = status as any;
+      if (priority) where.priority = priority;
+
       const threads = await prisma.thread.findMany({
         cursor: cursor ? { id: cursor } : undefined,
         include: {
@@ -29,21 +51,7 @@ builder.queryFields((t) => ({
         orderBy: [{ updatedAt: "desc" }, { id: "desc" }],
         skip: cursor ? 1 : 0,
         take,
-        where:
-          query.length > 0
-            ? {
-                OR: [
-                  { title: { contains: query, mode: "insensitive" } },
-                  {
-                    messages: {
-                      some: {
-                        content: { contains: query, mode: "insensitive" }
-                      }
-                    }
-                  }
-                ]
-              }
-            : undefined
+        where: Object.keys(where).length ? where : undefined
       });
 
       return {
@@ -61,6 +69,8 @@ builder.queryFields((t) => ({
             : undefined,
           messageCount: _count.messages ?? 0,
           parentId: parentId ?? undefined,
+          priority: rest.priority as any,
+          status: (rest as any).status as any,
           title: rest.title
         }))
       };
