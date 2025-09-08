@@ -105,7 +105,7 @@ export const TicketsSidebar: FC<TicketsSidebarProps> = ({
               <div className="py-2">
                 <TicketListItem
                   active={(t.id ?? "") === (activeThreadId ?? "")}
-                  onClick={() => setActiveThreadId((t.id as string) || "")}
+                  onClick={() => setActiveThreadId(t.id || "")}
                   thread={t}
                 />
               </div>

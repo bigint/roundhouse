@@ -38,14 +38,8 @@ export const ThreadHeader: FC<ThreadHeaderProps> = ({
     </div>
     {thread ? (
       <div className="ml-3 flex shrink-0 items-center gap-3">
-        <SetThreadStatus
-          threadId={(thread.id as string) || ""}
-          value={thread.status}
-        />
-        <SetThreadPriority
-          threadId={(thread.id as string) || ""}
-          value={thread.priority}
-        />
+        <SetThreadStatus threadId={thread.id || ""} value={thread.status} />
+        <SetThreadPriority threadId={thread.id || ""} value={thread.priority} />
         {onSummarize ? (
           <button
             className="inline-flex h-8 w-8 items-center justify-center rounded-md text-gray-500 hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"

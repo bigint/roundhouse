@@ -27,8 +27,8 @@ export const MessageItem: FC<MessageItemProps> = ({ message }) => (
     </div>
     <div className="mt-0.5 ml-auto opacity-0 transition-opacity group-hover:opacity-100">
       <DeleteMessageButton
-        messageId={(message.id as string) || ""}
-        threadId={(message.threadId as string) || ""}
+        messageId={message.id || ""}
+        threadId={message.threadId || ""}
       />
     </div>
   </div>
