@@ -4,6 +4,8 @@ import { CountMeta, MetaRow, TimestampMeta } from "@/components/support/Meta";
 import SetThreadPriority from "@/components/support/SetThreadPriority";
 import SetThreadStatus from "@/components/support/SetThreadStatus";
 import type { ThreadFieldsFragment } from "@/graphql/generated/graphql";
+import PriorityBadge from "../ui/PriorityBadge";
+import StatusBadge from "../ui/StatusBadge";
 
 type ThreadHeaderProps = {
   thread: ThreadFieldsFragment | null;
@@ -25,6 +27,8 @@ export const ThreadHeader: FC<ThreadHeaderProps> = ({
         <MetaRow>
           <TimestampMeta iso={thread.createdAt} />
           <CountMeta count={thread.messageCount ?? messagesCount} />
+          <StatusBadge value={thread.status} />
+          <PriorityBadge value={thread.priority} />
         </MetaRow>
       ) : (
         <div className="mt-0.5 text-gray-500 text-xs">

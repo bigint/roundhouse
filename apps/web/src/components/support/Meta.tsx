@@ -3,14 +3,21 @@ import {
   ClockIcon
 } from "@heroicons/react/24/outline";
 import type { FC, ReactNode } from "react";
+import { cn } from "@/utils";
 import { formatTimeAgo } from "@/utils/date";
 
 type MetaRowProps = {
   children: ReactNode;
+  className?: string;
 };
 
-export const MetaRow: FC<MetaRowProps> = ({ children }) => (
-  <div className="mt-0.5 flex flex-wrap items-center gap-3 text-gray-500 text-xs">
+export const MetaRow: FC<MetaRowProps> = ({ children, className }) => (
+  <div
+    className={cn(
+      "mt-0.5 flex flex-wrap items-center gap-3 text-gray-500 text-xs",
+      className
+    )}
+  >
     {children}
   </div>
 );
