@@ -33,17 +33,7 @@ export const SetThreadPriority: FC<SetThreadPriorityProps> = ({
   const [mutate, { loading }] = useMutation(SetThreadPriorityDocument);
 
   const onChange = async (next: Priority) => {
-    await mutate({
-      update: (cache) => {
-        const id = cache.identify({ __typename: "Thread", id: threadId });
-        if (!id) return;
-        cache.modify({
-          fields: { priority: () => next },
-          id
-        });
-      },
-      variables: { priority: next, threadId }
-    });
+    await mutate({ variables: { priority: next, threadId } });
   };
 
   return (

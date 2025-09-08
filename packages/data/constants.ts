@@ -7,3 +7,7 @@ export enum DiscordEvent {
   MessageUpdate = "messageUpdate",
   MessageDelete = "messageDelete"
 }
+
+export enum RoundhouseEvent {
+  ThreadUpdate = "roundhouseThreadUpdate"
+}

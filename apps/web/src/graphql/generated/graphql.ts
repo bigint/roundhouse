@@ -203,6 +203,10 @@ export type AppEventSubscription = {
         __typename?: "ThreadCreateEvent";
         thread?: ({ __typename?: "Thread" } & ThreadFieldsFragment) | null;
       }
+    | {
+        __typename?: "ThreadUpdateEvent";
+        thread?: ({ __typename?: "Thread" } & ThreadFieldsFragment) | null;
+      }
     | { __typename?: "ThreadDeleteEvent"; threadId?: string | null }
     | null;
 };
@@ -1075,6 +1079,31 @@ export const AppEventDocument = {
                   typeCondition: {
                     kind: "NamedType",
                     name: { kind: "Name", value: "ThreadCreateEvent" }
+                  }
+                },
+                {
+                  kind: "InlineFragment",
+                  selectionSet: {
+                    kind: "SelectionSet",
+                    selections: [
+                      {
+                        kind: "Field",
+                        name: { kind: "Name", value: "thread" },
+                        selectionSet: {
+                          kind: "SelectionSet",
+                          selections: [
+                            {
+                              kind: "FragmentSpread",
+                              name: { kind: "Name", value: "ThreadFields" }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  typeCondition: {
+                    kind: "NamedType",
+                    name: { kind: "Name", value: "ThreadUpdateEvent" }
                   }
                 },
                 {

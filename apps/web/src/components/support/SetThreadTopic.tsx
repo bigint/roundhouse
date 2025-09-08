@@ -38,17 +38,7 @@ export const SetThreadTopic: FC<SetThreadTopicProps> = ({
   const [mutate, { loading }] = useMutation(SetThreadTopicDocument);
 
   const onChange = async (next: Topic) => {
-    await mutate({
-      update: (cache) => {
-        const id = cache.identify({ __typename: "Thread", id: threadId });
-        if (!id) return;
-        cache.modify({
-          fields: { topic: () => next },
-          id
-        });
-      },
-      variables: { threadId, topic: next }
-    });
+    await mutate({ variables: { threadId, topic: next } });
   };
 
   return (

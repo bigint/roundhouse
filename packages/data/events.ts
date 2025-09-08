@@ -1,4 +1,4 @@
-import type { DiscordEvent } from "./constants";
+import type { DiscordEvent, RoundhouseEvent } from "./constants";
 import type { Message, Thread } from "./discord";
 import { Priority, Status, Topic } from "./discord";
 
@@ -7,7 +7,9 @@ export type AppEvent =
   | { type: DiscordEvent.ThreadDelete; threadId: string }
   | { type: DiscordEvent.MessageCreate; message: Message }
   | { type: DiscordEvent.MessageUpdate; message: Message }
-  | { type: DiscordEvent.MessageDelete; messageId: string; threadId: string };
+  | { type: DiscordEvent.MessageDelete; messageId: string; threadId: string }
+  // App-internal events (non-Discord): thread metadata changed
+  | { type: RoundhouseEvent.ThreadUpdate; thread: Thread };
 
 type DiscordLikeThreadChannel = {
   id: string;

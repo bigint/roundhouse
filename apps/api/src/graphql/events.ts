@@ -1,4 +1,4 @@
-import { DiscordEvent } from "@roundhouse/data/constants";
+import { DiscordEvent, RoundhouseEvent } from "@roundhouse/data/constants";
 import type { Message, Thread } from "@roundhouse/data/discord";
 import type { AppEvent } from "@roundhouse/data/events";
 import { builder } from "./builder";
@@ -56,6 +56,16 @@ const AppEventMessageDeleteRef = builder
     })
   });
 
+const AppEventThreadUpdateRef = builder
+  .objectRef<{
+    thread: Thread;
+  }>("ThreadUpdateEvent")
+  .implement({
+    fields: (t) => ({
+      thread: t.field({ resolve: (r) => r.thread, type: ThreadRef })
+    })
+  });
+
 export const AppEventUnion = builder.unionType("AppEvent", {
   resolveType: (value: AppEvent | unknown) => {
     const v = value as AppEvent;
@@ -70,6 +80,8 @@ export const AppEventUnion = builder.unionType("AppEvent", {
         return AppEventMessageUpdateRef;
       case DiscordEvent.MessageDelete:
         return AppEventMessageDeleteRef;
+      case RoundhouseEvent.ThreadUpdate:
+        return AppEventThreadUpdateRef;
       default:
         return null;
     }
@@ -79,6 +91,7 @@ export const AppEventUnion = builder.unionType("AppEvent", {
     AppEventThreadDeleteRef,
     AppEventMessageCreateRef,
     AppEventMessageUpdateRef,
-    AppEventMessageDeleteRef
+    AppEventMessageDeleteRef,
+    AppEventThreadUpdateRef
   ] as const
 });

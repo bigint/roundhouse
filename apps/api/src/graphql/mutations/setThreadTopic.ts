@@ -1,6 +1,9 @@
+import { RoundhouseEvent } from "@roundhouse/data/constants";
 import { prisma } from "@roundhouse/db";
+import { publish as publishToRedis } from "@roundhouse/redis";
 import { snowflakeSchema } from "@/utils/constants";
 import ensureAuth from "@/utils/ensureAuth";
+import mapThreadFromDb from "@/utils/mapThreadFromDb";
 import sendDiscordMessage from "@/utils/sendDiscordMessage";
 import { builder } from "../builder";
 import { TopicEnum } from "../types";
@@ -15,16 +18,31 @@ builder.mutationFields((t) => ({
       ensureAuth(ctx);
       try {
         const id = String(args.threadId);
-        await Promise.all([
-          prisma.thread.update({
-            data: { topic: args.topic },
-            where: { id }
-          }),
-          sendDiscordMessage(id, `*Topic set to ${args.topic}*`, {
-            description: `The thread topic has been updated to ${args.topic}.`,
-            title: "Thread Topic Updated"
-          })
-        ]);
+
+        await sendDiscordMessage(id, `*Topic set to ${args.topic}*`, {
+          description: `The thread topic has been updated to ${args.topic}.`,
+          title: "Thread Topic Updated"
+        });
+
+        const updated = await prisma.thread.update({
+          data: { topic: args.topic },
+          include: {
+            _count: { select: { messages: true } },
+            messages: {
+              include: { author: true },
+              orderBy: { createdAt: "desc" },
+              take: 1
+            }
+          },
+          where: { id }
+        });
+
+        if (updated) {
+          await publishToRedis({
+            thread: mapThreadFromDb(updated as any),
+            type: RoundhouseEvent.ThreadUpdate
+          });
+        }
 
         return true;
       } catch {
