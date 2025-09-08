@@ -2,6 +2,8 @@ import type { FC } from "react";
 import { CountMeta, MetaRow, TimestampMeta } from "@/components/support/Meta";
 import { Avatar } from "@/components/ui/Avatar";
 import Markdown from "@/components/ui/Markdown";
+import PriorityBadge from "@/components/ui/PriorityBadge";
+import StatusBadge from "@/components/ui/StatusBadge";
 import type { ThreadFieldsFragment } from "@/graphql/generated/graphql";
 import { cn } from "@/utils";
 
@@ -47,6 +49,8 @@ export const TicketListItem: FC<TicketListItemProps> = ({
           <MetaRow>
             <TimestampMeta iso={updatedAt} />
             <CountMeta count={thread.messageCount ?? 0} label="msgs" />
+            <StatusBadge value={thread.status} />
+            <PriorityBadge value={thread.priority} />
           </MetaRow>
         </div>
       </div>

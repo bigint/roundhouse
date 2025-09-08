@@ -1,3 +1,3 @@
-query ThreadsCount($status: Status, $priority: Priority) {
-  threadsCount(status: $status, priority: $priority)
+query ThreadsCount {
+  threadsCount
 }

@@ -161,7 +161,7 @@ export const useGlobalEvents = (enabled: boolean) => {
           const { threadId } = event;
           if (!threadId) return;
 
-          // De
+          // Delete the thread from the list
           patchThreads(client, (threads) =>
             threads.filter((thread) => thread?.id !== threadId)
           );

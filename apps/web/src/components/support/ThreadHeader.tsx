@@ -1,6 +1,8 @@
 import { SparklesIcon } from "@heroicons/react/24/outline";
 import type { FC } from "react";
 import { CountMeta, MetaRow, TimestampMeta } from "@/components/support/Meta";
+import SetThreadPriority from "@/components/support/SetThreadPriority";
+import SetThreadStatus from "@/components/support/SetThreadStatus";
 import type { ThreadFieldsFragment } from "@/graphql/generated/graphql";
 
 type ThreadHeaderProps = {
@@ -30,16 +32,26 @@ export const ThreadHeader: FC<ThreadHeaderProps> = ({
         </div>
       )}
     </div>
-    {thread && onSummarize ? (
-      <div className="ml-3 shrink-0">
-        <button
-          className="inline-flex h-8 w-8 items-center justify-center rounded-md text-gray-500 hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
-          onClick={onSummarize}
-          title="Summarize thread"
-          type="button"
-        >
-          <SparklesIcon className="h-5 w-5" />
-        </button>
+    {thread ? (
+      <div className="ml-3 flex shrink-0 items-center gap-3">
+        <SetThreadStatus
+          threadId={(thread.id as string) || ""}
+          value={thread.status}
+        />
+        <SetThreadPriority
+          threadId={(thread.id as string) || ""}
+          value={thread.priority}
+        />
+        {onSummarize ? (
+          <button
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md text-gray-500 hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            onClick={onSummarize}
+            title="Summarize thread"
+            type="button"
+          >
+            <SparklesIcon className="h-5 w-5" />
+          </button>
+        ) : null}
       </div>
     ) : null}
   </div>

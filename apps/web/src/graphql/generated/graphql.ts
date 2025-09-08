@@ -152,10 +152,7 @@ export type ThreadsQuery = {
   } | null;
 };
 
-export type ThreadsCountQueryVariables = Exact<{
-  status?: InputMaybe<Status>;
-  priority?: InputMaybe<Priority>;
-}>;
+export type ThreadsCountQueryVariables = Exact<{ [key: string]: never }>;
 
 export type ThreadsCountQuery = {
   __typename?: "Query";
@@ -948,51 +945,9 @@ export const ThreadsCountDocument = {
       selectionSet: {
         kind: "SelectionSet",
         selections: [
-          {
-            arguments: [
-              {
-                kind: "Argument",
-                name: { kind: "Name", value: "status" },
-                value: {
-                  kind: "Variable",
-                  name: { kind: "Name", value: "status" }
-                }
-              },
-              {
-                kind: "Argument",
-                name: { kind: "Name", value: "priority" },
-                value: {
-                  kind: "Variable",
-                  name: { kind: "Name", value: "priority" }
-                }
-              }
-            ],
-            kind: "Field",
-            name: { kind: "Name", value: "threadsCount" }
-          }
+          { kind: "Field", name: { kind: "Name", value: "threadsCount" } }
         ]
-      },
-      variableDefinitions: [
-        {
-          kind: "VariableDefinition",
-          type: { kind: "NamedType", name: { kind: "Name", value: "Status" } },
-          variable: {
-            kind: "Variable",
-            name: { kind: "Name", value: "status" }
-          }
-        },
-        {
-          kind: "VariableDefinition",
-          type: {
-            kind: "NamedType",
-            name: { kind: "Name", value: "Priority" }
-          },
-          variable: {
-            kind: "Variable",
-            name: { kind: "Name", value: "priority" }
-          }
-        }
-      ]
+      }
     }
   ],
   kind: "Document"
