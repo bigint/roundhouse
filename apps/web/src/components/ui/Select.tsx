@@ -40,7 +40,7 @@ const GenericSelect: FC<GenericSelectProps> = ({
       <Select.Content
         align="start"
         avoidCollisions={false}
-        className="z-50 min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-md border border-gray-200 bg-white shadow-sm ring-1 ring-black/5"
+        className="z-50 min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-md border border-gray-200 bg-white"
         position="popper"
         side="bottom"
         sideOffset={6}
