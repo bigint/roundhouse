@@ -10,10 +10,6 @@ overrides:
 importers:
 
   .:
-    dependencies:
-      react-tracked:
-        specifier: ^2.0.1
-        version: 2.0.1(react@19.1.1)(scheduler@0.26.0)
     devDependencies:
       '@biomejs/biome':
         specifier: ^2.2.3
