@@ -22,15 +22,15 @@ export function handleMessageCreate(
 
   // Update the thread with the new message and count
   patchThreads(client, (threads) => {
-    const index = threads.findIndex((t) => t?.id === threadId);
-    if (index < 0) return;
-    const thread = threads[index];
+    const found = threads.find((t) => t?.id === threadId);
+    if (!found) return threads;
+
     const updated = {
-      ...thread,
+      ...found,
       latestMessage: msg,
-      messageCount: (thread?.messageCount ?? 0) + 1
+      messageCount: (found.messageCount ?? 0) + 1
     };
-    const rest = threads.filter((_, idx) => idx !== index);
-    return [updated, ...rest];
+
+    return [updated, ...threads.filter((t) => t?.id !== threadId)];
   });
 }
