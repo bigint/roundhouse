@@ -63,14 +63,12 @@ type MarkdownProps = {
 
 const Markdown: FC<MarkdownProps> = ({ text }) => {
   return (
-    <span>
-      <ReactMarkdown
-        components={components}
-        remarkPlugins={[remarkGfm, remarkBreaks]}
-      >
-        {text}
-      </ReactMarkdown>
-    </span>
+    <ReactMarkdown
+      components={components}
+      remarkPlugins={[remarkGfm, remarkBreaks]}
+    >
+      {text}
+    </ReactMarkdown>
   );
 };
 

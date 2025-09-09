@@ -45,7 +45,7 @@ const MessagesPanel: FC = () => {
           <Virtualizer overscan={6} ref={virtRef} scrollRef={scrollBodyRef}>
             {messages.map((m) => (
               <div
-                className="rounded-lg border border-transparent p-2 transition-colors hover:border-gray-200"
+                className="rounded-lg border border-transparent px-2 py-3 transition-colors hover:border-gray-200"
                 key={m.id}
               >
                 <MessageItem message={m} />
