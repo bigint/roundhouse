@@ -13,12 +13,10 @@ export function handleThreadUpdate(client: ApolloClient, event: ThreadUpdate) {
 
   // Update the thread's metadata in the list
   patchThreads(client, (threads) => {
-    const index = threads.findIndex((t) => t?.id === thread.id);
-    if (index < 0) return threads;
-    const copy = threads.slice();
-    copy[index] = { ...copy[index], ...thread };
-    // move updated thread to top to reflect recent activity
-    const rest = copy.filter((_, idx) => idx !== index);
-    return [copy[index], ...rest];
+    const found = threads.find((t) => t?.id === thread.id);
+    if (!found) return threads;
+
+    const updated = { ...found, ...thread };
+    return [updated, ...threads.filter((t) => t?.id !== thread.id)];
   });
 }
