@@ -64,6 +64,14 @@ const PublicTicketForm: FC = () => {
   return (
     <div className="mx-auto max-w-2xl p-6">
       <header className="mb-6 text-center">
+        <img
+          alt="Roundhouse"
+          className="mx-auto mb-3 size-10"
+          height={40}
+          loading="lazy"
+          src="/roundhouse-logo.svg"
+          width={40}
+        />
         <h1 className="font-bold text-2xl">Submit a Support Ticket</h1>
         <p className="mt-1 text-gray-600 text-sm">
           No sign-in required. We’ll create a Discord thread for your case.

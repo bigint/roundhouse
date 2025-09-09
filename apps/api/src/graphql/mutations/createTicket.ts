@@ -32,8 +32,7 @@ builder.mutationFields((t) => ({
         body: JSON.stringify({
           allowed_mentions: { parse: [] },
           content: contentLines.join("\n"),
-          thread_name: args.title,
-          username: "Roundhouse Support"
+          thread_name: args.title
         }),
         headers: { "Content-Type": "application/json" },
         method: "POST"
