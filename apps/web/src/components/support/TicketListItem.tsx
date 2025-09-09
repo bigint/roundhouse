@@ -36,7 +36,7 @@ const TicketListItem: FC<TicketListItemProps> = ({
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <div className="truncate text-gray-900">
+          <div className="truncate font-semibold text-gray-900">
             {thread.title ?? "Untitled ticket"}
           </div>
           {last ? (

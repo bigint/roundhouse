@@ -3,12 +3,12 @@
 @plugin "@tailwindcss/forms";
 
 @theme {
-  --font-sofia-pro: "Sofia Pro", sans-serif;
+  --font-outfit: "Outfit", sans-serif;
 }
 
 @layer base {
   :root {
-    @apply font-sofia-pro text-black;
+    @apply font-outfit text-black;
   }
 
   html {
