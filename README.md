@@ -62,6 +62,10 @@ Real-time support dashboard that ingests Discord threads/messages into a searcha
 - **App topology**: A monolithic Next.js app (API routes + app router) instead of separate web/api processes.
 - **Auth**: Provider-managed auth (Clerk/Auth0) or NextAuth instead of custom JWT cookie.
 
+## Features Considered
+
+- **AI Knowledge Base**: Integrate OpenAI’s vector store and Assistant API to build a knowledge base that can automatically answer user questions.
+
 ## Known Limitations / Risks
 
 - **Auth scope**: Any logged-in Discord user receives access; there’s no guild/role enforcement. Consider verifying guild membership/roles before granting API access.
