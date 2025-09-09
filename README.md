@@ -9,6 +9,7 @@ Real-time support dashboard that ingests Discord threads/messages into a searcha
 - **Reply From Web**: Send messages into Discord threads via API → Discord REST.
 - **AI Summaries**: Streamed thread summaries using OpenAI for quicker triage.
 - **Thread Triage Controls**: Set per-thread Status and Priority directly in the UI.
+- **Public Ticket Form**: A logged-out friendly `/form` page to create new tickets.
 
 ## Architecture Overview
 

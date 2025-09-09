@@ -28,14 +28,6 @@ export type Scalars = {
   Float: { input: number; output: number };
 };
 
-export enum DiscordEvent {
-  MessageCreate = "MessageCreate",
-  MessageDelete = "MessageDelete",
-  MessageUpdate = "MessageUpdate",
-  ThreadCreate = "ThreadCreate",
-  ThreadDelete = "ThreadDelete"
-}
-
 export enum Priority {
   High = "HIGH",
   Low = "LOW",
@@ -61,6 +53,18 @@ export enum Topic {
   Questions = "QUESTIONS",
   Templates = "TEMPLATES"
 }
+
+export type CreateTicketMutationVariables = Exact<{
+  name: Scalars["String"]["input"];
+  email: Scalars["String"]["input"];
+  title: Scalars["String"]["input"];
+  issue: Scalars["String"]["input"];
+}>;
+
+export type CreateTicketMutation = {
+  __typename?: "Mutation";
+  createTicket?: boolean | null;
+};
 
 export type AuthorFieldsFragment = {
   __typename?: "Author";
@@ -379,6 +383,96 @@ export const ThreadFieldsFragmentDoc = {
   ],
   kind: "Document"
 } as unknown as DocumentNode<ThreadFieldsFragment, unknown>;
+export const CreateTicketDocument = {
+  definitions: [
+    {
+      kind: "OperationDefinition",
+      name: { kind: "Name", value: "CreateTicket" },
+      operation: "mutation",
+      selectionSet: {
+        kind: "SelectionSet",
+        selections: [
+          {
+            arguments: [
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "name" },
+                value: {
+                  kind: "Variable",
+                  name: { kind: "Name", value: "name" }
+                }
+              },
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "email" },
+                value: {
+                  kind: "Variable",
+                  name: { kind: "Name", value: "email" }
+                }
+              },
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "title" },
+                value: {
+                  kind: "Variable",
+                  name: { kind: "Name", value: "title" }
+                }
+              },
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "issue" },
+                value: {
+                  kind: "Variable",
+                  name: { kind: "Name", value: "issue" }
+                }
+              }
+            ],
+            kind: "Field",
+            name: { kind: "Name", value: "createTicket" }
+          }
+        ]
+      },
+      variableDefinitions: [
+        {
+          kind: "VariableDefinition",
+          type: {
+            kind: "NonNullType",
+            type: { kind: "NamedType", name: { kind: "Name", value: "String" } }
+          },
+          variable: { kind: "Variable", name: { kind: "Name", value: "name" } }
+        },
+        {
+          kind: "VariableDefinition",
+          type: {
+            kind: "NonNullType",
+            type: { kind: "NamedType", name: { kind: "Name", value: "String" } }
+          },
+          variable: { kind: "Variable", name: { kind: "Name", value: "email" } }
+        },
+        {
+          kind: "VariableDefinition",
+          type: {
+            kind: "NonNullType",
+            type: { kind: "NamedType", name: { kind: "Name", value: "String" } }
+          },
+          variable: { kind: "Variable", name: { kind: "Name", value: "title" } }
+        },
+        {
+          kind: "VariableDefinition",
+          type: {
+            kind: "NonNullType",
+            type: { kind: "NamedType", name: { kind: "Name", value: "String" } }
+          },
+          variable: { kind: "Variable", name: { kind: "Name", value: "issue" } }
+        }
+      ]
+    }
+  ],
+  kind: "Document"
+} as unknown as DocumentNode<
+  CreateTicketMutation,
+  CreateTicketMutationVariables
+>;
 export const DeleteMessageDocument = {
   definitions: [
     {
