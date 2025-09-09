@@ -27,7 +27,5 @@
       "ox": "0.6.9"
     }
   },
-  "dependencies": {
-    "react-tracked": "^2.0.1"
-  }
+  "dependencies": {}
 }

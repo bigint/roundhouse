@@ -17,7 +17,7 @@ type TicketsSidebarProps = {
   onQueryChange: (value: string) => void;
 };
 
-export const TicketsSidebar: FC<TicketsSidebarProps> = ({
+const TicketsSidebar: FC<TicketsSidebarProps> = ({
   threads,
   loading,
   error,

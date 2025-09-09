@@ -8,7 +8,7 @@ type DeleteMessageButtonProps = {
   messageId: string;
 };
 
-export const DeleteMessageButton: FC<DeleteMessageButtonProps> = ({
+const DeleteMessageButton: FC<DeleteMessageButtonProps> = ({
   threadId,
   messageId
 }) => {

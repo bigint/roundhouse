@@ -5,7 +5,7 @@ const clients = new Map<"pub" | "sub", Redis>();
 export const redisChannel = "roundhouse:events";
 const redisUrl = process.env.REDIS_URL ?? "";
 
-export const createRedisClient = (type: "pub" | "sub"): Redis | null => {
+const createRedisClient = (type: "pub" | "sub"): Redis | null => {
   if (!redisUrl) {
     return null;
   }

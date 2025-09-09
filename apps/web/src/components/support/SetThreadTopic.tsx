@@ -20,10 +20,7 @@ const labelForTopic = (t: Topic) =>
     [Topic.Billing]: "Billing"
   })[t];
 
-export const SetThreadTopic: FC<SetThreadTopicProps> = ({
-  threadId,
-  value
-}) => {
+const SetThreadTopic: FC<SetThreadTopicProps> = ({ threadId, value }) => {
   const [mutate, { loading }] = useMutation(SetThreadTopicDocument);
 
   const onChange = async (next: Topic) => {

@@ -23,7 +23,7 @@ const classForPriority = (p: Priority) =>
     [Priority.Urgent]: "bg-red-50 text-red-700 border-red-200"
   })[p];
 
-export const PriorityBadge: FC<PriorityBadgeProps> = ({ value, className }) => {
+const PriorityBadge: FC<PriorityBadgeProps> = ({ value, className }) => {
   if (!value) return null;
   return (
     <span

@@ -19,10 +19,7 @@ const labelForPriority = (p: Priority) =>
     [Priority.Urgent]: "Urgent"
   })[p];
 
-export const SetThreadPriority: FC<SetThreadPriorityProps> = ({
-  threadId,
-  value
-}) => {
+const SetThreadPriority: FC<SetThreadPriorityProps> = ({ threadId, value }) => {
   const [mutate, { loading }] = useMutation(SetThreadPriorityDocument);
 
   const onChange = async (next: Priority) => {

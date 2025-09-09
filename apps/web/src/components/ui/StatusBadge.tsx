@@ -25,7 +25,7 @@ const classForStatus = (s: Status) =>
     [Status.Closed]: "bg-slate-100 text-slate-700 border-slate-200"
   })[s];
 
-export const StatusBadge: FC<StatusBadgeProps> = ({ value, className }) => {
+const StatusBadge: FC<StatusBadgeProps> = ({ value, className }) => {
   if (!value) return null;
   return (
     <span

@@ -14,7 +14,7 @@ type TicketListItemProps = {
   onClick: () => void;
 };
 
-export const TicketListItem: FC<TicketListItemProps> = ({
+const TicketListItem: FC<TicketListItemProps> = ({
   thread,
   active = false,
   onClick

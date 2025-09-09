@@ -6,12 +6,10 @@ import {
   type ThreadsQuery
 } from "@/graphql/generated/graphql";
 
-export type MessageList = NonNullable<MessagesQuery["messages"]>;
-export type ThreadItems = NonNullable<
-  NonNullable<ThreadsQuery["threads"]>["items"]
->;
+type MessageList = NonNullable<MessagesQuery["messages"]>;
+type ThreadItems = NonNullable<NonNullable<ThreadsQuery["threads"]>["items"]>;
 
-export const patchQuery = <Q>(
+const patchQuery = <Q>(
   client: ApolloClient,
   opts: { query: any; variables?: any },
   updater: (prev: Q) => Q | null | undefined

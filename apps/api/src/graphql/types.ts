@@ -1,11 +1,6 @@
-import { DiscordEvent } from "@roundhouse/data/constants";
 import type { Author, Message, Thread } from "@roundhouse/data/discord";
 import { Priority, Status, Topic } from "@roundhouse/data/discord";
 import { builder } from "./builder";
-
-export const DiscordEventEnum = builder.enumType(DiscordEvent, {
-  name: "DiscordEvent"
-});
 
 export const AuthorRef = builder.objectRef<Author>("Author").implement({
   fields: (t) => ({

@@ -14,7 +14,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useGlobalEvents } from "@/hooks/useGlobalEvents";
 import { useThreadUIStore } from "@/store/thread";
 
-export const SupportLayout: FC = () => {
+const SupportLayout: FC = () => {
   const { user } = useAuth();
   const { activeThreadId, setDraft } = useThreadUIStore();
   const [loadingMore, setLoadingMore] = useState(false);

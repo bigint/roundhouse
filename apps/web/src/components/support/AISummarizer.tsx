@@ -3,7 +3,7 @@ import { type FC, useEffect } from "react";
 import { SummarizeThreadDocument } from "@/graphql/generated/graphql";
 import { useThreadUIStore } from "@/store/thread";
 
-export const AISummarizer: FC = () => {
+const AISummarizer: FC = () => {
   const { draft, setDraft, activeThreadId } = useThreadUIStore();
 
   useEffect(() => {

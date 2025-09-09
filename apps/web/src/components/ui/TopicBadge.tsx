@@ -32,7 +32,7 @@ const classForTopic = (t: Topic) =>
     [Topic.Billing]: "bg-teal-50 text-teal-700 border-teal-200"
   })[t];
 
-export const TopicBadge: FC<TopicBadgeProps> = ({ value, className }) => {
+const TopicBadge: FC<TopicBadgeProps> = ({ value, className }) => {
   if (!value) return null;
   return (
     <span

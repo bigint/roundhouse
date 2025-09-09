@@ -3,7 +3,7 @@ import * as Select from "@radix-ui/react-select";
 import type { FC, ReactNode } from "react";
 import { cn } from "@/utils";
 
-export type SelectOption = { value: string; label: ReactNode };
+type SelectOption = { value: string; label: ReactNode };
 
 type GenericSelectProps = {
   value?: string;
@@ -14,7 +14,7 @@ type GenericSelectProps = {
   ariaLabel?: string;
 };
 
-export const GenericSelect: FC<GenericSelectProps> = ({
+const GenericSelect: FC<GenericSelectProps> = ({
   value,
   onValueChange,
   placeholder = "Select",

@@ -15,7 +15,7 @@ type ThreadHeaderProps = {
   onSummarize?: () => void;
 };
 
-export const ThreadHeader: FC<ThreadHeaderProps> = ({
+const ThreadHeader: FC<ThreadHeaderProps> = ({
   thread,
   messagesCount,
   onSummarize

@@ -17,10 +17,7 @@ const labelForStatus = (s: Status) =>
     [Status.Closed]: "Closed"
   })[s];
 
-export const SetThreadStatus: FC<SetThreadStatusProps> = ({
-  threadId,
-  value
-}) => {
+const SetThreadStatus: FC<SetThreadStatusProps> = ({ threadId, value }) => {
   const [mutate, { loading }] = useMutation(SetThreadStatusDocument);
 
   const onChange = async (next: Status) => {

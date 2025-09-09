@@ -8,7 +8,7 @@ import { Spinner } from "@/components/ui/Spinner";
 import { MessagesDocument } from "@/graphql/generated/graphql";
 import { useThreadUIStore } from "@/store/thread";
 
-export const MessagesPanel: FC = () => {
+const MessagesPanel: FC = () => {
   const { activeThreadId } = useThreadUIStore();
   const scrollBodyRef = useRef<HTMLDivElement | null>(null);
   const virtRef = useRef<VirtualizerHandle | null>(null);
