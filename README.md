@@ -2,6 +2,8 @@
 
 Real-time support dashboard that ingests Discord threads and messages into a searchable UI. The system consists of a React web app, a Hono + GraphQL Yoga + Pothos API, and a Discord worker that listens to gateway events, persists them via Prisma, and broadcasts real-time updates over GraphQL subscriptions.
 
+This is a pnpm monorepo Project
+
 ## Key Capabilities
 
 - **Ingest Discord**: Listens to thread/message events from Discord, normalizes and stores them.
@@ -32,7 +34,7 @@ Real-time support dashboard that ingests Discord threads and messages into a sea
   - Prisma client against Postgres
   - Redis subscriber for real-time events; `ws` for WebSocket server
   - Discord REST via `@discordjs/rest` and `discord-api-types`
-  - JWT session cookie; Hono middlewares (CORS, request logging)
+  - JWT session cookie; Hono middlewares (CORS)
 - **Worker (`apps/worker`)**
   - `discord.js` gateway client
   - Prisma for persistence (Author/Thread/Message models)
