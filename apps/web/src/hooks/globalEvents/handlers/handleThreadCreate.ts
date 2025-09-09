@@ -12,8 +12,7 @@ export function handleThreadCreate(client: ApolloClient, event: ThreadCreate) {
   if (!thread?.id) return;
 
   // Create the thread in the list
-  patchThreads(client, (threads) => {
-    if (threads.some((t) => t?.id === thread.id)) return;
-    return [thread, ...threads];
-  });
+  patchThreads(client, (threads) =>
+    threads.some((t) => t?.id === thread.id) ? threads : [thread, ...threads]
+  );
 }
