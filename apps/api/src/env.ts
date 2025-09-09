@@ -8,6 +8,7 @@ const EnvSchema = z.object({
   DISCORD_CLIENT_SECRET: z.string().min(1),
   DISCORD_REDIRECT_URI: z.string().url().min(1),
   DISCORD_TOKEN: z.string().min(1),
+  DISCORD_WEBHOOK_URL: z.string().url().optional(),
   OPENAI_API_KEY: z.string().min(1).optional(),
   PORT: z.coerce.number().int().positive().default(4784),
   REDIS_URL: z.string().optional(),

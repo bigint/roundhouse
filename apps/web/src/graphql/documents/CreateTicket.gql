@@ -1,0 +1,8 @@
+mutation CreateTicket(
+  $name: String!
+  $email: String!
+  $title: String!
+  $issue: String!
+) {
+  createTicket(name: $name, email: $email, title: $title, issue: $issue)
+}

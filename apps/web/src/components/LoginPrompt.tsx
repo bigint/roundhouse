@@ -1,4 +1,5 @@
 import type { FC } from "react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/Button";
 import { useAuth } from "@/hooks/useAuth";
 
@@ -24,6 +25,13 @@ export const LoginPrompt: FC = () => {
           <Button onClick={() => (window.location.href = loginUrl)}>
             Sign in with Discord
           </Button>
+          <p className="mt-4 text-gray-500 text-sm">
+            Or,{" "}
+            <Link className="underline" to="/form">
+              submit a ticket without signing in
+            </Link>
+            .
+          </p>
         </div>
       </div>
     </section>
