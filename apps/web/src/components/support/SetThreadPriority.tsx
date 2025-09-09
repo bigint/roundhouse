@@ -28,7 +28,7 @@ const SetThreadPriority: FC<SetThreadPriorityProps> = ({ threadId, value }) => {
 
   return (
     <div className="inline-flex items-center gap-2 text-gray-600 text-xs">
-      <span className="text-gray-500">Priority</span>
+      <span className="hidden text-gray-500 sm:inline">Priority</span>
       <GenericSelect
         ariaLabel="Set thread priority"
         disabled={loading}

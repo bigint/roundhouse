@@ -9,10 +9,14 @@ export const AuthControls: FC = () => {
   if (loading || !user) return null;
 
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-2 sm:gap-3">
       <Avatar author={user} />
-      <span className="text-sm">{user.username}</span>
-      <Button onClick={logout} size="sm">
+      <span className="hidden truncate text-sm sm:inline">{user.username}</span>
+      <Button
+        className="h-7 px-2 text-xs sm:h-8 sm:px-3 sm:text-sm"
+        onClick={logout}
+        size="sm"
+      >
         Logout
       </Button>
     </div>

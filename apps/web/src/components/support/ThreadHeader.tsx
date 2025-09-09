@@ -20,7 +20,7 @@ const ThreadHeader: FC<ThreadHeaderProps> = ({
   messagesCount,
   onSummarize
 }) => (
-  <div className="flex items-center justify-between border-gray-200 border-b bg-white px-5 py-3">
+  <div className="flex flex-col gap-2 border-gray-200 border-b bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
     <div className="min-w-0">
       <div className="truncate font-semibold text-gray-900">
         {thread?.title ?? "Select a ticket"}
@@ -40,7 +40,7 @@ const ThreadHeader: FC<ThreadHeaderProps> = ({
       )}
     </div>
     {thread ? (
-      <div className="ml-3 flex shrink-0 items-center gap-3">
+      <div className="ml-0 flex shrink-0 flex-wrap items-center gap-2 sm:ml-3 sm:gap-3">
         <SetThreadStatus threadId={thread.id || ""} value={thread.status} />
         <SetThreadPriority threadId={thread.id || ""} value={thread.priority} />
         <SetThreadTopic threadId={thread.id || ""} value={thread.topic} />
