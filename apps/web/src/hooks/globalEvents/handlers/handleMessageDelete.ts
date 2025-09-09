@@ -20,15 +20,11 @@ export function handleMessageDelete(
   );
 
   // Update the thread with the new message and count after removing
-  patchThreads(client, (threads) => {
-    const index = threads.findIndex((t) => t?.id === threadId);
-    if (index < 0) return;
-    const copy = threads.slice();
-    const thread = copy[index];
-    copy[index] = {
-      ...thread,
-      messageCount: Math.max(0, (thread?.messageCount ?? 0) - 1)
-    };
-    return copy;
-  });
+  patchThreads(client, (threads) =>
+    threads.map((t) =>
+      t?.id === threadId
+        ? { ...t, messageCount: (t?.messageCount ?? 0) - 1 }
+        : t
+    )
+  );
 }
