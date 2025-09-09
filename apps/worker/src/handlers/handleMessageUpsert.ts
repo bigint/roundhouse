@@ -80,10 +80,13 @@ export const handleMessageUpsert = async (evt: MessageCreateEvent) => {
         },
         update: {
           content: m.content,
-          isBot: m.isBot,
-          thread: { update: { updatedAt: new Date() } }
+          isBot: m.isBot
         },
         where: { id: m.id }
+      }),
+      prisma.thread.update({
+        data: { updatedAt: new Date() },
+        where: { id: m.threadId }
       })
     ])
     .catch((e) => {
