@@ -1,6 +1,6 @@
 # Roundhouse
 
-Real-time support dashboard that ingests Discord threads/messages into a searchable UI. The system consists of a React web app, a Hono + GraphQL Yoga + Pothos API, and a Discord worker that listens to gateway events, persists them via Prisma, and broadcasts real-time updates over GraphQL subscriptions.
+Real-time support dashboard that ingests Discord threads and messages into a searchable UI. The system consists of a React web app, a Hono + GraphQL Yoga + Pothos API, and a Discord worker that listens to gateway events, persists them via Prisma, and broadcasts real-time updates over GraphQL subscriptions.
 
 ## Key Capabilities
 
@@ -25,7 +25,7 @@ Real-time support dashboard that ingests Discord threads/messages into a searcha
   - Zustand + `react-tracked` (global state with tracked selectors)
   - GraphQL Codegen (typed operations)
   - Tailwind CSS (via `@tailwindcss/vite`) and `tailwind-merge`
-  - Vitest for tests; Biome for lint/format
+  - Biome for lint/format
 - **API (`apps/api`)**
   - Hono server with GraphQL Yoga and `graphql-ws`
   - Pothos schema builder
@@ -65,6 +65,7 @@ Real-time support dashboard that ingests Discord threads/messages into a searcha
 ## Features Considered
 
 - **AI Knowledge Base**: Integrate OpenAI’s vector store and Assistant API to build a knowledge base that can automatically answer user questions.
+- **Selective Subscriptions**: Subscribe only to the tickets currently visible on the paginated page. This reduces overhead but introduces extra complexity, since you need to re-subscribe when scrolling back and ensure the latest updates are reflected.
 
 ## Known Limitations / Risks
 

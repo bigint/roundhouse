@@ -7,7 +7,6 @@
     "build": "vite build",
     "dev": "vite dev --port 4783",
     "start": "vite preview --port 4783",
-    "test": "vitest",
     "typecheck": "tsc --pretty",
     "codegen": "graphql-codegen"
   },
@@ -49,7 +48,6 @@
     "tailwindcss": "^4.1.13",
     "typescript": "^5.9.2",
     "vite": "^7.1.5",
-    "vite-tsconfig-paths": "^5.1.4",
-    "vitest": "^3.2.4"
+    "vite-tsconfig-paths": "^5.1.4"
   }
 }
