@@ -16,23 +16,16 @@ export function handleMessageUpdate(
   if (!msg || !threadId) return;
 
   // Update the message in the list
-  patchMessages(client, threadId, (list) => {
-    const index = list.findIndex((m) => m?.id === msg.id);
-    if (index < 0) return list;
-    const copy = list.slice();
-    copy[index] = msg;
-    return copy;
-  });
+  patchMessages(client, threadId, (list) =>
+    list.map((m) => (m?.id === msg.id ? msg : m))
+  );
 
   // Rename the latest message if it is the updated message
-  patchThreads(client, (threads) => {
-    const index = threads.findIndex((t) => t?.id === threadId);
-    if (index < 0) return;
-    const copy = threads.slice();
-    const thread = copy[index];
-    const isLatest = thread?.latestMessage?.id === msg.id;
-    if (!isLatest) return copy;
-    copy[index] = { ...thread, latestMessage: msg };
-    return copy;
-  });
+  patchThreads(client, (threads) =>
+    threads.map((t) =>
+      t?.id === threadId && t?.latestMessage?.id === msg.id
+        ? { ...t, latestMessage: msg }
+        : t
+    )
+  );
 }
