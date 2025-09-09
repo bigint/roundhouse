@@ -1,37 +1,24 @@
 const createAsyncIterator = <T>(
   add: (handler: (value: T) => void) => void,
   remove: (handler: (value: T) => void) => void
-) => {
-  return {
-    [Symbol.asyncIterator]() {
-      const queue: T[] = [];
-      const pending: ((value: IteratorResult<T>) => void)[] = [];
-
-      const handler = (value: T) => {
-        const next = pending.shift();
-        if (next) {
-          next({ done: false, value });
-        } else queue.push(value);
-      };
-
-      add(handler);
-
-      const next = () =>
-        new Promise<IteratorResult<T>>((resolve) => {
-          const value = queue.shift();
-          if (value !== undefined) {
-            resolve({ done: false, value });
-          } else pending.push(resolve);
-        });
-
-      const returnFn = () => {
-        remove(handler);
-        return Promise.resolve({ done: true } as IteratorReturnResult<T>);
-      };
-
-      return { next, return: returnFn } as AsyncIterator<T>;
+): AsyncIterable<T> => ({
+  [Symbol.asyncIterator]: async function* () {
+    const queue: T[] = [];
+    const waiting: ((value: T) => void)[] = [];
+    const handler = (value: T) => {
+      const r = waiting.shift();
+      r ? r(value) : queue.push(value);
+    };
+    add(handler);
+    try {
+      for (;;)
+        yield queue.length
+          ? (queue.shift() as T)
+          : await new Promise<T>((r) => waiting.push(r));
+    } finally {
+      remove(handler);
     }
-  } as AsyncIterable<T>;
-};
+  }
+});
 
 export default createAsyncIterator;
