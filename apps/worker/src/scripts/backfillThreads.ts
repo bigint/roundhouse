@@ -210,27 +210,31 @@ const upsertMessages = async (threadId: string, msgs: ApiMessage[]) => {
     }
 
     try {
-      await prisma.message
-        .upsert({
-          create: {
-            authorId: apiMsg.author.id,
-            content: adapted.content,
-            createdAt: new Date(adapted.timestamp),
-            id: adapted.id,
-            isBot: Boolean(apiMsg.author.bot),
-            threadId
-          },
-          update: {
-            content: adapted.content,
-            isBot: Boolean(apiMsg.author.bot)
-          },
-          where: { id: adapted.id }
-        })
-        .then((res) => {
-          if (res.createdAt.getTime() === new Date(adapted.timestamp).getTime())
-            inserted++;
-          else updated++;
-        });
+      const adaptedCreatedAt = new Date(adapted.timestamp);
+      const upsertedMessage = await prisma.message.upsert({
+        create: {
+          authorId: apiMsg.author.id,
+          content: adapted.content,
+          createdAt: adaptedCreatedAt,
+          id: adapted.id,
+          isBot: Boolean(apiMsg.author.bot),
+          threadId
+        },
+        update: {
+          content: adapted.content,
+          isBot: Boolean(apiMsg.author.bot)
+        },
+        where: { id: adapted.id }
+      });
+
+      const isNewMessage =
+        upsertedMessage.createdAt.getTime() === adaptedCreatedAt.getTime();
+
+      if (isNewMessage) {
+        inserted++;
+      } else {
+        updated++;
+      }
     } catch (e) {
       console.error(`[BACKFILL] Failed message upsert ${apiMsg.id}`, e);
     }
@@ -243,20 +247,21 @@ const upsertThreads = async (threads: DiscordThread[]) => {
   let updated = 0;
   for (const t of threads) {
     const row = toThreadRow(t);
-    await prisma.thread
-      .upsert({
+    try {
+      const upsertedThread = await prisma.thread.upsert({
         create: row,
         update: { parentId: row.parentId, title: row.title },
         where: { id: row.id }
-      })
-      .then((res) => {
-        if (res.createdAt.getTime() === row.createdAt.getTime()) {
-          inserted++;
-        } else updated++;
-      })
-      .catch((e) => {
-        console.error(`[BACKFILL] Failed upsert for thread ${t.id}`, e);
       });
+
+      if (upsertedThread.createdAt.getTime() === row.createdAt.getTime()) {
+        inserted++;
+      } else {
+        updated++;
+      }
+    } catch (e) {
+      console.error(`[BACKFILL] Failed upsert for thread ${t.id}`, e);
+    }
   }
   return { inserted, updated };
 };
