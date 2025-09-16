@@ -14,12 +14,16 @@ import { getSessionUserFromRequest } from "./services/auth";
 
 const app = new Hono();
 
+const allowedOrigins = Array.from(
+  new Set(["http://localhost:4783", env.WEB_ORIGIN])
+);
+
 app.use(
   cors({
     allowHeaders: ["Content-Type"],
     allowMethods: ["GET", "POST", "DELETE", "OPTIONS"],
     credentials: true,
-    origin: ["http://localhost:4783", "https://round.up.railway.app"]
+    origin: allowedOrigins
   })
 );
 

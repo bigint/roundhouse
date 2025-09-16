@@ -81,10 +81,6 @@ This is a pnpm monorepo Project
 - Ensure `DATABASE_URL`, `REDIS_URL`, Discord OAuth creds, and OpenAI key where required.
 - `pnpm dev` to run web (4783) and api (4784); `pnpm -F @roundhouse/worker dev` to run the worker.
 
-## Railway Screenshot
-
-![Roundhouse on Railway](https://github.com/user-attachments/assets/b29a35c4-83dd-4fe9-b3f6-8b997c2426d4)
-
 ## Community
 
 - Read the [Code of Conduct](CODE_OF_CONDUCT.md) to help keep our community welcoming.
