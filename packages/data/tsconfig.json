@@ -2,7 +2,8 @@
   "compilerOptions": {
     "baseUrl": ".",
     "module": "ESNext",
-    "noEmit": true
+    "noEmit": true,
+    "types": ["vitest/globals"]
   },
   "extends": "@roundhouse/config/base.tsconfig.json",
   "include": ["src", "**/*.ts"]
