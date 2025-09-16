@@ -1,6 +1,14 @@
 import { Hono } from "hono";
 import { env } from "@/env";
 import { createSession } from "@/services/auth";
+import createErrorResponse from "@/utils/createErrorResponse";
+
+const OAuthErrorCode = {
+  CallbackFailed: "OAUTH_CALLBACK_FAILED",
+  MissingCode: "OAUTH_MISSING_CODE",
+  TokenExchangeFailed: "OAUTH_TOKEN_EXCHANGE_FAILED",
+  UserFetchFailed: "OAUTH_USER_FETCH_FAILED"
+} as const;
 
 const app = new Hono();
 
@@ -27,7 +35,10 @@ app.get("/callback", async (ctx) => {
   const code = ctx.req.query("code");
   const state = ctx.req.query("state");
   if (!code) {
-    return ctx.json({ error: "Missing code" }, 400);
+    return ctx.json(
+      createErrorResponse("Missing code", { code: OAuthErrorCode.MissingCode }),
+      400
+    );
   }
 
   try {
@@ -46,7 +57,12 @@ app.get("/callback", async (ctx) => {
     });
 
     if (!tokenRes.ok) {
-      return ctx.json({ error: "Token exchange failed" }, 502);
+      return ctx.json(
+        createErrorResponse("Token exchange failed", {
+          code: OAuthErrorCode.TokenExchangeFailed
+        }),
+        502
+      );
     }
 
     const tokenJson = (await tokenRes.json()) as {
@@ -58,7 +74,12 @@ app.get("/callback", async (ctx) => {
     });
 
     if (!meRes.ok) {
-      return ctx.json({ error: "Failed to fetch user" }, 502);
+      return ctx.json(
+        createErrorResponse("Failed to fetch user", {
+          code: OAuthErrorCode.UserFetchFailed
+        }),
+        502
+      );
     }
 
     const me = (await meRes.json()) as {
@@ -87,7 +108,12 @@ app.get("/callback", async (ctx) => {
 
     return ctx.redirect(redirectTo, 302);
   } catch {
-    return ctx.json({ error: "OAuth callback failed" }, 500);
+    return ctx.json(
+      createErrorResponse("OAuth callback failed", {
+        code: OAuthErrorCode.CallbackFailed
+      }),
+      500
+    );
   }
 });
 

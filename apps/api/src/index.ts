@@ -7,6 +7,7 @@ import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { WebSocketServer } from "ws";
 import { env } from "@/env";
+import createErrorResponse from "@/utils/createErrorResponse";
 import { schema } from "./graphql/schema";
 import authRouter from "./routes/auth";
 import ping from "./routes/ping";
@@ -37,7 +38,9 @@ const yoga = createYoga<{ user: Author | null }>({
 app.get("/ping", ping);
 app.all("/graphql", async (c) => yoga.fetch(c.req.raw));
 app.route("/auth", authRouter);
-app.notFound((ctx) => ctx.json({ error: "Not Found" }, 404));
+app.notFound((ctx) =>
+  ctx.json(createErrorResponse("Not Found", { code: "NOT_FOUND" }), 404)
+);
 
 const server = serve({ fetch: app.fetch, port: env.PORT }, (info) => {
   console.info(`Server running on port ${info.port}`);
