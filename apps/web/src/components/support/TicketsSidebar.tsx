@@ -114,7 +114,7 @@ const TicketsSidebar: FC<TicketsSidebarProps> = ({
         </VList>
       )}
       <div className="mt-3 text-gray-500 text-xs">
-        Showing {threads.length} of {totalCount} total
+        Showing {threads.length} of {totalCount ?? threads.length} total tickets
       </div>
     </aside>
   );

@@ -54,7 +54,7 @@ export const MessageForm: FC = () => {
           resizeTextarea();
         }}
         onFocus={resizeTextarea}
-        placeholder="Type a message to send as bot..."
+        placeholder="Type a message to send as the bot..."
         ref={textareaRef}
         rows={1}
         value={draft}
@@ -64,7 +64,7 @@ export const MessageForm: FC = () => {
           sendState.loading ||
           !messageInputSchema.safeParse({ content: draft }).success
         }
-        title="Send as Bot"
+        title="Send as the bot"
         type="submit"
       >
         {sendState.loading ? "Sending" : "Send"}

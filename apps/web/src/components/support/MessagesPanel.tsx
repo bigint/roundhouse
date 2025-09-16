@@ -60,7 +60,7 @@ const MessagesPanel: FC = () => {
       ) : (
         <div className="flex h-full flex-col items-center justify-center gap-y-3 font-bold text-gray-500 text-xl">
           <TicketIcon className="size-16" />
-          <div>Select a ticket to view conversation</div>
+          <div>Select a ticket to view the conversation.</div>
         </div>
       )}
     </div>

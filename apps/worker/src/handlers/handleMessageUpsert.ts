@@ -94,7 +94,7 @@ export const handleMessageUpsert = async (evt: MessageCreateEvent) => {
     });
 
   console.info(
-    `[WORKER] author and message upserted: ${m.id} - ${m.author.id}`
+    `[WORKER] Author and message upserted: ${m.id} - ${m.author.id}`
   );
   await publishToRedis(evt);
 };
