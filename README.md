@@ -2,7 +2,7 @@
 
 Real-time support dashboard that ingests Discord threads and messages into a searchable UI. The system consists of a React web app, a Hono + GraphQL Yoga + Pothos API, and a Discord worker that listens to gateway events, persists them via Prisma, and broadcasts real-time updates over GraphQL subscriptions.
 
-This is a pnpm monorepo Project
+This is a pnpm monorepo project.
 
 ## Key Capabilities
 
@@ -78,7 +78,7 @@ This is a pnpm monorepo Project
 
 - `pnpm i` (Node 20 per `.nvmrc`)
 - Copy `.env.example` → `.env` in: `apps/api`, `apps/worker`, `packages/db`, `packages/redis`; set `VITE_API_URL` in `apps/web`.
-- Ensure `DATABASE_URL`, `REDIS_URL`, Discord OAuth creds, and OpenAI key where required.
+- Ensure that `DATABASE_URL`, `REDIS_URL`, Discord OAuth credentials, and the OpenAI key are set where required.
 - `pnpm dev` to run web (4783) and api (4784); `pnpm -F @roundhouse/worker dev` to run the worker.
 
 ## Railway Screenshot
