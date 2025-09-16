@@ -11,13 +11,20 @@ builder.mutationFields((t) => ({
     },
     resolve: async (_root, args, ctx) => {
       ensureAuth(ctx);
-      const client = await getDiscordClient();
-      await client.rest.channels.deleteMessage(
-        String(args.threadId),
-        String(args.messageId)
-      );
-
-      return true;
+      try {
+        const client = await getDiscordClient();
+        await client.rest.channels.deleteMessage(
+          String(args.threadId),
+          String(args.messageId)
+        );
+        return true;
+      } catch (error) {
+        console.error(
+          `[API] Failed to delete message ${String(args.messageId)}`,
+          error
+        );
+        return false;
+      }
     },
     type: "Boolean"
   })

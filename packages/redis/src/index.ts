@@ -27,5 +27,9 @@ export const publish = async (message: unknown): Promise<void> => {
   if (!client) {
     return;
   }
-  await client.publish(redisChannel, JSON.stringify(message));
+  try {
+    await client.publish(redisChannel, JSON.stringify(message));
+  } catch (error) {
+    console.warn("[Redis] Failed to publish message", error);
+  }
 };

@@ -21,7 +21,11 @@ const SetThreadStatus: FC<SetThreadStatusProps> = ({ threadId, value }) => {
   const [mutate, { loading }] = useMutation(SetThreadStatusDocument);
 
   const onChange = async (next: Status) => {
-    await mutate({ variables: { status: next, threadId } });
+    try {
+      await mutate({ variables: { status: next, threadId } });
+    } catch (error) {
+      console.error("Failed to update thread status", error);
+    }
   };
 
   return (

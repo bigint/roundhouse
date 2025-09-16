@@ -15,11 +15,18 @@ builder.mutationFields((t) => ({
     },
     resolve: async (_root, args, ctx) => {
       ensureAuth(ctx);
-      const id = String(args.threadId);
-      const content = args.content;
-      await sendDiscordMessage(id, content);
-
-      return true;
+      try {
+        const id = String(args.threadId);
+        const content = args.content;
+        await sendDiscordMessage(id, content);
+        return true;
+      } catch (error) {
+        console.error(
+          `[API] Failed to send message for thread ${String(args.threadId)}`,
+          error
+        );
+        return false;
+      }
     },
     type: "Boolean"
   })

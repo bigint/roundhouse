@@ -35,10 +35,15 @@ export const getDiscordClient = async (): Promise<Client> => {
   }
 
   if (!clientInitPromise) {
-    clientInitPromise = createDiscordClient().then((createdClient) => {
-      cachedDiscordClient = createdClient;
-      return createdClient;
-    });
+    clientInitPromise = createDiscordClient()
+      .then((createdClient) => {
+        cachedDiscordClient = createdClient;
+        return createdClient;
+      })
+      .catch((error) => {
+        clientInitPromise = null;
+        throw error;
+      });
   }
 
   return clientInitPromise;

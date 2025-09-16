@@ -24,7 +24,11 @@ const SetThreadTopic: FC<SetThreadTopicProps> = ({ threadId, value }) => {
   const [mutate, { loading }] = useMutation(SetThreadTopicDocument);
 
   const onChange = async (next: Topic) => {
-    await mutate({ variables: { threadId, topic: next } });
+    try {
+      await mutate({ variables: { threadId, topic: next } });
+    } catch (error) {
+      console.error("Failed to update thread topic", error);
+    }
   };
 
   return (

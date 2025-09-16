@@ -56,22 +56,28 @@ const SupportLayout: FC = () => {
     }
     setLoadingMore(true);
 
-    await fetchMore({
-      updateQuery: (prev, { fetchMoreResult }) => {
-        const prevItems = prev.threads?.items ?? [];
-        const nextItems = fetchMoreResult?.threads?.items ?? [];
-        const nextCursor = fetchMoreResult?.threads?.cursor ?? null;
-        return {
-          ...prev,
-          threads: {
-            __typename: prev.threads?.__typename || "ThreadsPage",
-            cursor: nextCursor,
-            items: [...prevItems, ...nextItems]
-          }
-        };
-      },
-      variables: { cursor, query: debouncedQuery }
-    }).finally(() => setLoadingMore(false));
+    try {
+      await fetchMore({
+        updateQuery: (prev, { fetchMoreResult }) => {
+          const prevItems = prev.threads?.items ?? [];
+          const nextItems = fetchMoreResult?.threads?.items ?? [];
+          const nextCursor = fetchMoreResult?.threads?.cursor ?? null;
+          return {
+            ...prev,
+            threads: {
+              __typename: prev.threads?.__typename || "ThreadsPage",
+              cursor: nextCursor,
+              items: [...prevItems, ...nextItems]
+            }
+          };
+        },
+        variables: { cursor, query: debouncedQuery }
+      });
+    } catch (error) {
+      console.error("Failed to load additional threads", error);
+    } finally {
+      setLoadingMore(false);
+    }
   };
 
   const threads = useMemo(

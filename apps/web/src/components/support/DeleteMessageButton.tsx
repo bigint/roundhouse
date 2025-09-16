@@ -15,7 +15,11 @@ const DeleteMessageButton: FC<DeleteMessageButtonProps> = ({
   const [mutate, { loading }] = useMutation(DeleteMessageDocument);
 
   const onDelete = async () => {
-    await mutate({ variables: { messageId, threadId } });
+    try {
+      await mutate({ variables: { messageId, threadId } });
+    } catch (error) {
+      console.error("Failed to delete message", error);
+    }
   };
 
   return (

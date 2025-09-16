@@ -23,7 +23,11 @@ const SetThreadPriority: FC<SetThreadPriorityProps> = ({ threadId, value }) => {
   const [mutate, { loading }] = useMutation(SetThreadPriorityDocument);
 
   const onChange = async (next: Priority) => {
-    await mutate({ variables: { priority: next, threadId } });
+    try {
+      await mutate({ variables: { priority: next, threadId } });
+    } catch (error) {
+      console.error("Failed to update thread priority", error);
+    }
   };
 
   return (

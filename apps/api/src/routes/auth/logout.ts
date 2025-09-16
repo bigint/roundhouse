@@ -4,8 +4,13 @@ import { clearSession } from "@/services/auth";
 const app = new Hono();
 
 app.post("/", async (ctx) => {
-  await clearSession(ctx);
-  return ctx.json({ ok: true });
+  try {
+    await clearSession(ctx);
+    return ctx.json({ ok: true });
+  } catch (error) {
+    console.error("[API] Failed to clear session", error);
+    return ctx.json({ error: "Failed to log out" }, 500);
+  }
 });
 
 export default app;
