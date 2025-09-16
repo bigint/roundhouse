@@ -24,13 +24,8 @@ importers:
         specifier: ^2.6.0
         version: 2.6.0
       '@hono/node-server':
-<<<<<<< HEAD
-        specifier: ^1.19.1
-        version: 1.19.1(hono@4.9.7)
-=======
         specifier: ^1.19.3
         version: 1.19.3(hono@4.9.7)
->>>>>>> 8f8106b (chore: update dependencies across all packages)
       '@pothos/core':
         specifier: ^4.9.1
         version: 4.9.1(graphql@16.11.0)
@@ -4219,11 +4214,7 @@ snapshots:
     dependencies:
       react: 19.1.1
 
-<<<<<<< HEAD
-  '@hono/node-server@1.19.1(hono@4.9.7)':
-=======
   '@hono/node-server@1.19.3(hono@4.9.7)':
->>>>>>> 8f8106b (chore: update dependencies across all packages)
     dependencies:
       hono: 4.9.7
 
