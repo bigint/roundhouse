@@ -84,3 +84,13 @@ This is a pnpm monorepo Project
 ## Railway Screenshot
 
 ![Roundhouse on Railway](https://github.com/user-attachments/assets/b29a35c4-83dd-4fe9-b3f6-8b997c2426d4)
+
+## Community
+
+- Read the [Code of Conduct](CODE_OF_CONDUCT.md) to help keep our community welcoming.
+- Review the [Contributing Guide](CONTRIBUTING.md) for environment setup, workflow expectations, and tips on submitting great pull requests.
+- Security issues? Please follow our [Security Policy](SECURITY.md).
+
+## Support
+
+Issues and feature requests are tracked on GitHub. Check the [issue templates](.github/ISSUE_TEMPLATE) for guidance before filing a new report.

@@ -1,4 +1,4 @@
-import { EmbedBuilder } from "discord.js";
+import type { APIEmbed } from "discord-api-types/v10";
 import { getDiscordClient } from "@/services/discordClient";
 
 const sendDiscordMessage = async (
@@ -10,10 +10,10 @@ const sendDiscordMessage = async (
 
   const embeds = embedOptions
     ? [
-        new EmbedBuilder()
-          .setTitle(embedOptions.title ?? "")
-          .setDescription(embedOptions.description ?? "")
-          .toJSON()
+        {
+          description: embedOptions.description,
+          title: embedOptions.title
+        } satisfies APIEmbed
       ]
     : undefined;
 
