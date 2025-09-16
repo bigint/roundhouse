@@ -24,7 +24,7 @@ const handleEvent = async (evt: AppEvent) => {
         await handleMessageUpsert(evt);
         break;
       default:
-        break;
+        throw new Error(`[WORKER] Received unexpected event type: ${evt.type}`);
     }
   } catch (e) {
     console.error("[WORKER] Failed to persist event", evt, e);

@@ -32,7 +32,9 @@ export const useGlobalEvents = (enabled: boolean) => {
         case "ThreadDeleteEvent":
           return handleThreadDelete(client, event);
         default:
-          return;
+          throw new Error(
+            `Unhandled global event type received: ${event.__typename}`
+          );
       }
     },
     skip: !enabled

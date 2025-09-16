@@ -82,8 +82,10 @@ export const AppEventUnion = builder.unionType("AppEvent", {
         return AppEventMessageDeleteRef;
       case RoundhouseEvent.ThreadUpdate:
         return AppEventThreadUpdateRef;
-      default:
-        return null;
+      default: {
+        const unexpectedType = (value as { type?: string }).type ?? "unknown";
+        throw new Error(`Unhandled AppEvent type received: ${unexpectedType}`);
+      }
     }
   },
   types: [
