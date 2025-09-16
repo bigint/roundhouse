@@ -41,7 +41,6 @@ type ThreadUIState = {
   draft: string;
   setActiveThreadId: (id: string | null) => void;
   setDraft: (value: string) => void;
-  closeModal: () => void;
 };
 
 const store = create<ThreadUIState>((set, get) => {
@@ -53,10 +52,6 @@ const store = create<ThreadUIState>((set, get) => {
 
   return {
     activeThreadId: initial,
-    closeModal: () => {
-      set({ activeThreadId: null, draft: "" });
-      setThreadIdInUrl(null);
-    },
     draft: "",
     setActiveThreadId: (id) => {
       const next = id && id.length > 0 ? id : null;
