@@ -1,4 +1,9 @@
 import { DISCORD_PARENT_CHANNEL_ID } from "./constants";
 
-export const isAllowedParentId = (parentId?: string | null) =>
-  !DISCORD_PARENT_CHANNEL_ID || parentId === DISCORD_PARENT_CHANNEL_ID;
+export const createIsAllowedParentId =
+  (configuredParentId?: string | null) => (parentId?: string | null) =>
+    !configuredParentId || parentId === configuredParentId;
+
+export const isAllowedParentId = createIsAllowedParentId(
+  DISCORD_PARENT_CHANNEL_ID
+);
