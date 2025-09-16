@@ -18,11 +18,11 @@
     "discord.js": "^14.22.1",
     "dotenv": "^17.2.2",
     "tsx": "^4.20.5",
-    "zod": "4.1.5"
+    "zod": "4.1.8"
   },
   "devDependencies": {
     "@roundhouse/config": "workspace:*",
-    "@types/node": "^24.3.1",
+    "@types/node": "^24.5.0",
     "typescript": "^5.9.2"
   }
 }

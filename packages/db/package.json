@@ -14,11 +14,11 @@
     "prisma:reset": "prisma migrate reset"
   },
   "dependencies": {
-    "@prisma/client": "^6.15.0"
+    "@prisma/client": "^6.16.1"
   },
   "devDependencies": {
     "@roundhouse/config": "workspace:*",
-    "prisma": "^6.15.0",
+    "prisma": "^6.16.1",
     "typescript": "^5.9.2"
   }
 }
