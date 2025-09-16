@@ -1,9 +1,15 @@
+/**
+ * Normalized metadata describing a Discord author participating in a thread.
+ */
 export type Author = {
   id: string;
   username: string;
   avatarUrl?: string;
 };
 
+/**
+ * Canonical representation of a Discord thread tracked by Roundhouse.
+ */
 export type Thread = {
   id: string;
   parentId?: string;
@@ -16,6 +22,9 @@ export type Thread = {
   topic: Topic;
 };
 
+/**
+ * Normalized message payload stored and consumed by Roundhouse services.
+ */
 export type Message = {
   id: string;
   threadId: string;
@@ -32,6 +41,9 @@ type DiscordLikeUser = {
   avatarURL: () => string | null | undefined;
 };
 
+/**
+ * Subset of the Discord.js message shape that can be adapted into a Roundhouse message.
+ */
 export type DiscordLikeMessage = {
   id: string;
   channelID: string;
@@ -46,6 +58,12 @@ const toAuthor = (m: DiscordLikeMessage): Author => ({
   username: m.author.username
 });
 
+/**
+ * Converts a Discord-like gateway message into the normalized Roundhouse message structure.
+ *
+ * @param m - The raw Discord message payload received from Discord.js.
+ * @returns The normalized message entity used across the application.
+ */
 export const toMessage = (m: DiscordLikeMessage): Message => ({
   author: toAuthor(m),
   content: m.content ?? "",
@@ -55,6 +73,9 @@ export const toMessage = (m: DiscordLikeMessage): Message => ({
   threadId: m.channelID
 });
 
+/**
+ * Priority levels used to triage threads within Roundhouse.
+ */
 export enum Priority {
   LOW = "LOW",
   MEDIUM = "MEDIUM",
@@ -62,6 +83,9 @@ export enum Priority {
   URGENT = "URGENT"
 }
 
+/**
+ * Workflow statuses that describe the lifecycle of a support thread.
+ */
 export enum Status {
   NEW = "NEW",
   TRIAGED = "TRIAGED",
@@ -70,6 +94,9 @@ export enum Status {
   CLOSED = "CLOSED"
 }
 
+/**
+ * Supported topics that categorize the subject matter of a thread.
+ */
 export enum Topic {
   FEEDBACK = "FEEDBACK",
   COMMUNITY = "COMMUNITY",
